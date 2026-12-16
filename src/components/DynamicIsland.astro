@@ -1,0 +1,453 @@
+---
+import Icon from './Icon.astro';
+import type { SiteDictionary } from '../i18n';
+
+interface Props {
+  t: SiteDictionary;
+}
+
+const { t } = Astro.props;
+const d = t.islandDemo;
+---
+
+<div class="island-stage" aria-label="Dynamic Island interactive preview">
+  <div class="island-shell" id="live-island" tabindex="0" role="region" aria-label="Sonivitra Dynamic Island">
+    <!-- Collapsed pill bar -->
+    <div class="island-collapsed">
+      <div class="island-mini-cover" aria-hidden="true">
+        <span class="mini-sun"></span>
+        <span class="mini-ridge"></span>
+      </div>
+
+      <span class="island-collapsed-lyric">
+        <span class="lyric-sweep">{d.collapsedLyric}</span>
+      </span>
+
+      <span class="island-mini-eq" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i>
+      </span>
+    </div>
+
+    <!-- Expanded widget content -->
+    <div class="island-expanded">
+      <div class="island-exp-top">
+        <div class="island-exp-cover" aria-hidden="true">
+          <span class="exp-sun"></span>
+          <span class="exp-ridge-far"></span>
+          <span class="exp-ridge-near"></span>
+        </div>
+
+        <div class="island-exp-meta">
+          <div class="island-exp-title">{d.trackTitle}</div>
+          <div class="island-exp-artist">{d.trackArtist}</div>
+          <div class="island-exp-lyric">
+            {d.lyricLead}<span class="lyric-glow">{d.lyricActive}</span>
+          </div>
+        </div>
+
+        <div class="island-exp-controls">
+          <button type="button" class="isl-ctrl-btn" aria-label={d.prevLabel} data-isl-action="prev">
+            <Icon name="prev" size={14} />
+          </button>
+          <button type="button" class="isl-ctrl-btn isl-ctrl-play" aria-label={d.playLabel} data-isl-action="play" aria-pressed="false">
+            <Icon name="pause" size={15} class="isl-icon-pause" />
+            <Icon name="play" size={15} class="isl-icon-play" />
+          </button>
+          <button type="button" class="isl-ctrl-btn" aria-label={d.nextLabel} data-isl-action="next">
+            <Icon name="next" size={14} />
+          </button>
+        </div>
+      </div>
+
+      <div class="island-exp-progress">
+        <span class="isl-time">1:48</span>
+        <div class="isl-track" aria-hidden="true">
+          <div class="isl-fill"></div>
+        </div>
+        <span class="isl-time">3:12</span>
+      </div>
+    </div>
+  </div>
+  <p class="island-hint">
+    <span class="hint-pointer">{d.hint}</span>
+    <span class="hint-touch">{d.hintTouch}</span>
+  </p>
+</div>
+
+<style>
+  .island-stage {
+    position: relative;
+    z-index: 30;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 14px;
+    padding-inline: 16px;
+    min-height: 76px;
+  }
+
+  .island-shell {
+    position: relative;
+    width: min(312px, calc(100vw - 32px));
+    background: #0d0e16;
+    color: #ffffff;
+    border: 1px solid rgba(198, 180, 255, 0.22);
+    border-radius: 24px;
+    box-shadow:
+      0 10px 30px rgba(0, 0, 0, 0.42),
+      0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+    overflow: hidden;
+    cursor: pointer;
+    transition:
+      width 380ms cubic-bezier(0.22, 1.25, 0.36, 1),
+      border-radius 340ms cubic-bezier(0.22, 1.25, 0.36, 1),
+      border-color 220ms ease,
+      box-shadow 260ms ease;
+  }
+
+  .island-shell:hover,
+  .island-shell:focus-within,
+  .island-shell.is-open {
+    width: min(444px, calc(100vw - 32px));
+    border-radius: 22px;
+    border-color: rgba(198, 180, 255, 0.44);
+    box-shadow:
+      0 18px 44px rgba(0, 0, 0, 0.54),
+      0 0 28px rgba(139, 108, 255, 0.22);
+  }
+
+  /* Collapsed pill */
+  .island-collapsed {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 7px 12px 7px 8px;
+    height: 40px;
+    transition: opacity 160ms ease, height 280ms ease, padding 280ms ease;
+  }
+
+  .island-shell:hover .island-collapsed,
+  .island-shell:focus-within .island-collapsed,
+  .island-shell.is-open .island-collapsed {
+    opacity: 0;
+    height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    pointer-events: none;
+  }
+
+  .island-mini-cover {
+    position: relative;
+    flex: 0 0 24px;
+    width: 24px;
+    height: 24px;
+    border-radius: 999px;
+    overflow: hidden;
+    background: linear-gradient(180deg, #1b1448 0%, #6d3a8a 60%, #ec8ea8 100%);
+  }
+
+  .mini-sun {
+    position: absolute;
+    right: 4px;
+    bottom: 6px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #ffe1b8;
+  }
+
+  .mini-ridge {
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 8px;
+    background: #241744;
+    clip-path: polygon(0 100%, 0 40%, 36% 10%, 66% 55%, 100% 25%, 100% 100%);
+  }
+
+  .island-collapsed-lyric {
+    flex: 1 1 auto;
+    min-width: 0;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: rgba(255, 255, 255, 0.92);
+  }
+
+  .lyric-sweep {
+    background: linear-gradient(90deg, #ffffff 0%, #c6b4ff 48%, rgba(255, 255, 255, 0.56) 58%, rgba(255, 255, 255, 0.56) 100%);
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: isl-sweep 4.6s ease-in-out infinite;
+  }
+
+  .island-mini-eq {
+    display: inline-flex;
+    align-items: center;
+    gap: 2.5px;
+    height: 16px;
+    flex: 0 0 auto;
+  }
+
+  .island-mini-eq i {
+    display: block;
+    width: 2.5px;
+    height: 100%;
+    border-radius: 2px;
+    background: #c6b4ff;
+    transform-origin: center;
+    animation: isl-eq 1.1s ease-in-out infinite;
+  }
+
+  .island-mini-eq i:nth-child(1) { animation-delay: 0s; height: 9px; }
+  .island-mini-eq i:nth-child(2) { animation-delay: -0.25s; height: 15px; }
+  .island-mini-eq i:nth-child(3) { animation-delay: -0.5s; height: 11px; }
+  .island-mini-eq i:nth-child(4) { animation-delay: -0.75s; height: 16px; }
+  .island-mini-eq i:nth-child(5) { animation-delay: -0.35s; height: 8px; }
+
+  /* Expanded panel */
+  .island-expanded {
+    max-height: 0;
+    opacity: 0;
+    padding: 0 16px;
+    transition:
+      max-height 360ms cubic-bezier(0.22, 1.18, 0.36, 1),
+      opacity 220ms ease 60ms,
+      padding 320ms cubic-bezier(0.22, 1.18, 0.36, 1);
+  }
+
+  .island-shell:hover .island-expanded,
+  .island-shell:focus-within .island-expanded,
+  .island-shell.is-open .island-expanded {
+    max-height: 168px;
+    opacity: 1;
+    padding: 15px 16px 14px;
+  }
+
+  .island-exp-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .island-exp-cover {
+    position: relative;
+    flex: 0 0 66px;
+    width: 66px;
+    height: 66px;
+    border-radius: 14px;
+    overflow: hidden;
+    background: linear-gradient(180deg, #151038 0%, #4e2f82 54%, #e582a0 100%);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.36);
+  }
+
+  .exp-sun {
+    position: absolute;
+    right: 12px;
+    bottom: 20px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #ffe1b8;
+    box-shadow: 0 0 18px rgba(255, 194, 138, 0.85);
+  }
+
+  .exp-ridge-far {
+    position: absolute;
+    inset: auto 0 10px 0;
+    height: 22px;
+    background: #5a3a7e;
+    clip-path: polygon(0 100%, 0 55%, 24% 18%, 54% 58%, 78% 26%, 100% 48%, 100% 100%);
+  }
+
+  .exp-ridge-near {
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 18px;
+    background: #241744;
+    clip-path: polygon(0 100%, 0 42%, 34% 14%, 64% 64%, 92% 30%, 100% 46%, 100% 100%);
+  }
+
+  .island-exp-meta {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .island-exp-title {
+    font-family: var(--font-display);
+    font-size: 0.98rem;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.2;
+  }
+
+  .island-exp-artist {
+    font-size: 0.8rem;
+    color: #a9aabc;
+    margin-top: 2px;
+  }
+
+  .island-exp-lyric {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.82);
+    margin-top: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .lyric-glow {
+    color: #c6b4ff;
+    text-shadow: 0 0 14px rgba(198, 180, 255, 0.72);
+  }
+
+  .island-exp-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 0 0 auto;
+  }
+
+  .isl-ctrl-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    border: none;
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    cursor: pointer;
+    transition: background-color 140ms ease, transform 120ms ease;
+  }
+
+  .isl-ctrl-btn:hover {
+    background: rgba(255, 255, 255, 0.16);
+  }
+
+  .isl-ctrl-play {
+    width: 36px;
+    height: 36px;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #161431;
+  }
+
+  .isl-ctrl-play:hover {
+    background: #ebe4ff;
+  }
+
+  .isl-icon-play {
+    display: none;
+  }
+
+  .island-shell.is-paused .isl-icon-pause {
+    display: none;
+  }
+
+  .island-shell.is-paused .isl-icon-play {
+    display: block;
+  }
+
+  .island-shell.is-paused .island-mini-eq i,
+  .island-shell.is-paused .lyric-sweep,
+  .island-shell.is-paused .isl-fill {
+    animation-play-state: paused;
+  }
+
+  .island-exp-progress {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .isl-time {
+    font-size: 0.72rem;
+    color: #9395ab;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .isl-track {
+    flex: 1 1 auto;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.15);
+    overflow: hidden;
+  }
+
+  .isl-fill {
+    width: 58%;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #82cfff, #c6b4ff);
+    animation: isl-progress 16s linear infinite;
+  }
+
+  .island-hint {
+    margin-top: 8px;
+    font-size: 0.76rem;
+    color: var(--text-3);
+    text-align: center;
+  }
+
+  .hint-touch {
+    display: none;
+  }
+
+  @media (hover: none) {
+    .hint-pointer { display: none; }
+    .hint-touch { display: inline; }
+  }
+
+  @keyframes isl-eq {
+    0%, 100% { transform: scaleY(0.35); }
+    50% { transform: scaleY(1); }
+  }
+
+  @keyframes isl-sweep {
+    0% { background-position: 100% 0; }
+    55%, 100% { background-position: 0% 0; }
+  }
+
+  @keyframes isl-progress {
+    0% { width: 32%; }
+    100% { width: 88%; }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    var shell = document.getElementById('live-island');
+    if (!shell) return;
+
+    shell.addEventListener('click', function (e) {
+      var target = e.target;
+      if (target && target.closest && target.closest('[data-isl-action="play"]')) {
+        var paused = shell.classList.toggle('is-paused');
+        var btn = target.closest('[data-isl-action="play"]');
+        btn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+        e.stopPropagation();
+        return;
+      }
+      if (target && target.closest && target.closest('.isl-ctrl-btn')) {
+        e.stopPropagation();
+        return;
+      }
+      shell.classList.toggle('is-open');
+    });
+
+    document.addEventListener('click', function (e) {
+      if (shell.classList.contains('is-open') && !shell.contains(e.target)) {
+        shell.classList.remove('is-open');
+      }
+    });
+  })();
+</script>

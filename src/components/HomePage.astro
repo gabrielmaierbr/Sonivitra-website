@@ -1,0 +1,1279 @@
+---
+import DynamicIsland from './DynamicIsland.astro';
+import Icon from './Icon.astro';
+import PresetPreview from './PresetPreview.astro';
+import { getFeaturedPresets } from '../data/presets';
+import { formatBytes, formatDate, getLatestRelease } from '../data/releases';
+import { getDictionary, routeFor, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const h = t.home;
+const latest = await getLatestRelease();
+const featured = getFeaturedPresets();
+const zipSize = latest.zipAsset ? formatBytes(latest.zipAsset.size, locale) : '~4 MB';
+const releaseDate = formatDate(latest.publishedAt, locale);
+const zipHref = latest.zipAsset?.downloadUrl ?? latest.htmlUrl;
+---
+
+<!-- 1. Signature Live Dynamic Island at top of page -->
+<DynamicIsland t={t} />
+
+<!-- 2. Hero -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <div class="badge">
+        <Icon name="sparkles" size={14} />
+        <span>v{latest.version} · {h.heroBadge}</span>
+      </div>
+
+      <h1 class="hero-title">
+        {h.heroTitle}
+        <span class="hero-accent">{h.heroTitleAccent}</span>
+      </h1>
+
+      <p class="hero-lead">{h.heroLead}</p>
+
+      <div class="btn-row">
+        <a class="btn btn-primary btn-lg" href={routeFor(locale, 'download')}>
+          <Icon name="download" size={18} />
+          <span>{h.heroCtaDownload}</span>
+        </a>
+        <a class="btn btn-secondary btn-lg" href={routeFor(locale, 'styles')}>
+          <Icon name="palette" size={18} />
+          <span>{h.heroCtaStyles}</span>
+        </a>
+      </div>
+
+      <p class="hero-meta">{h.heroMeta} · {zipSize}</p>
+    </div>
+
+    <!-- Desktop showcase over Aurora scenery -->
+    <div class="hero-stage" aria-hidden="true">
+      <div class="desktop-frame">
+        <img
+          src="/images/paisagem-aurora.svg"
+          alt=""
+          width="1600"
+          height="1000"
+          class="desktop-bg"
+          fetchpriority="high"
+        />
+
+        <!-- Mini top island inside desktop -->
+        <div class="stage-island">
+          <span class="stage-dot"></span>
+          <span class="stage-pill-text">{t.islandDemo.collapsedLyric}</span>
+          <span class="stage-eq">
+            <i></i><i></i><i></i><i></i>
+          </span>
+        </div>
+
+        <!-- Primary desktop widget -->
+        <div class="stage-widget stage-widget-main">
+          <div class="sw-cover">
+            <span class="sw-sun"></span>
+            <span class="sw-mnt"></span>
+          </div>
+          <div class="sw-body">
+            <div class="sw-title">Horizonte</div>
+            <div class="sw-artist">Lia Vértice</div>
+            <div class="sw-bars">
+              <i style="--h:38%"></i><i style="--h:72%"></i><i style="--h:94%"></i>
+              <i style="--h:56%"></i><i style="--h:100%"></i><i style="--h:78%"></i>
+              <i style="--h:48%"></i><i style="--h:86%"></i><i style="--h:64%"></i>
+              <i style="--h:42%"></i><i style="--h:76%"></i><i style="--h:58%"></i>
+              <i style="--h:32%"></i>
+            </div>
+            <div class="sw-prog"><span></span></div>
+          </div>
+        </div>
+
+        <!-- Secondary lyrics widget -->
+        <div class="stage-widget stage-widget-lyrics">
+          <span class="sw-lyr-dim">Luz violeta na janela</span>
+          <span class="sw-lyr-now">
+            {t.islandDemo.lyricLead}<b>{t.islandDemo.lyricActive}</b>
+          </span>
+          <span class="sw-lyr-dim">{t.islandDemo.lyricNext}</span>
+        </div>
+
+        <!-- Windows 11 taskbar strip with overlay widget -->
+        <div class="stage-taskbar">
+          <div class="tb-icons">
+            <span class="tb-win"></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <div class="tb-widget">
+            <span class="tb-art"></span>
+            <span class="tb-txt">Horizonte</span>
+            <span class="tb-eq"><i></i><i></i><i></i></span>
+          </div>
+          <div class="tb-tray">20:14</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Three ways to see your music -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">{h.waysKicker}</div>
+      <h2 class="section-title">{h.waysTitle}</h2>
+      <p class="section-lead">{h.waysLead}</p>
+    </div>
+
+    <div class="grid-3">
+      {h.ways.map((way) => (
+        <article class="card way-card">
+          <div class="way-visual" aria-hidden="true">
+            {way.icon === 'desktop' && (
+              <div class="way-scene">
+                <div class="wv-desktop-widget">
+                  <span class="wv-sq"></span>
+                  <div class="wv-lines">
+                    <i style="width:74%"></i>
+                    <i style="width:48%;opacity:.55"></i>
+                    <div class="wv-bars"><b></b><b></b><b></b><b></b><b></b><b></b></div>
+                  </div>
+                </div>
+              </div>
+            )}
+            {way.icon === 'island' && (
+              <div class="way-scene way-scene-top">
+                <div class="wv-island-pill">
+                  <span class="wv-dot"></span>
+                  <i style="width:52%"></i>
+                  <span class="wv-eq"><b></b><b></b><b></b></span>
+                </div>
+                <div class="wv-island-drop"></div>
+              </div>
+            )}
+            {way.icon === 'taskbar' && (
+              <div class="way-scene way-scene-bottom">
+                <div class="wv-tb">
+                  <span class="wv-tb-start"></span>
+                  <span class="wv-tb-app"></span>
+                  <span class="wv-tb-app"></span>
+                  <span class="wv-tb-widget">
+                    <span class="wv-dot"></span>
+                    <i style="width:42px"></i>
+                  </span>
+                </div>
+              </div>
+            )}
+          </div>
+
+          <div class="way-header">
+            <span class="icon-chip"><Icon name={way.icon} size={18} /></span>
+            <h3>{way.title}</h3>
+          </div>
+          <p class="way-text">{way.text}</p>
+          {way.note && <p class="way-note">{way.note}</p>}
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- 4. Synchronized lyrics & romanization -->
+<section class="section">
+  <div class="container lyrics-grid">
+    <div>
+      <div class="kicker">{h.lyricsKicker}</div>
+      <h2 class="section-title">{h.lyricsTitle}</h2>
+      <p class="section-lead" style="margin-bottom:24px;">{h.lyricsLead}</p>
+
+      <div class="option-block">
+        {h.lyricsPoints.map((pt) => (
+          <div class="option-row lyrics-row">
+            <div>
+              <h3 class="row-title">{pt.title}</h3>
+              <p class="row-desc">{pt.text}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="providers-strip">
+        <span class="providers-label">{h.lyricsProvidersLabel}</span>
+        <span class="badge badge-neutral">Better Lyrics</span>
+        <span class="badge badge-neutral">Unison</span>
+        <span class="badge badge-neutral">LRCLIB</span>
+      </div>
+    </div>
+
+    <div class="lyrics-visuals">
+      <!-- Syllable karaoke demo -->
+      <div class="lyric-card">
+        <div class="lyric-card-label">
+          <Icon name="music" size={14} />
+          <span>{h.lyricsDemoSyllableLabel}</span>
+        </div>
+        <div class="karaoke-lines" aria-hidden="true">
+          <p class="kl-prev">Luz violeta na janela</p>
+          <p class="kl-active">
+            <span class="kl-fill">{t.islandDemo.lyricLead}{t.islandDemo.lyricActive}</span>
+          </p>
+          <p class="kl-next">{t.islandDemo.lyricNext}</p>
+        </div>
+      </div>
+
+      <!-- Romanization demo -->
+      <div class="lyric-card">
+        <div class="lyric-card-label">
+          <Icon name="globe" size={14} />
+          <span>{h.lyricsDemoRomanLabel}</span>
+        </div>
+        <div class="roman-lines">
+          <div class="rl-block">
+            <p class="rl-orig" lang="ja">今日という日が 静かに明けていく</p>
+            <p class="rl-rom">kyou to iu hi ga · shizuka ni akete iku</p>
+          </div>
+          <div class="rl-block rl-dim">
+            <p class="rl-orig" lang="ko">조용히 빛이 번져가</p>
+            <p class="rl-rom">joyonghi bichi beonjyeoga</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Ready-made styles marquee + editor & .rs -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">{h.stylesKicker}</div>
+      <h2 class="section-title">{h.stylesTitle}</h2>
+      <p class="section-lead">{h.stylesLead}</p>
+    </div>
+  </div>
+
+  <div class="marquee-wrap" aria-label={h.stylesTitle}>
+    <div class="marquee-track">
+      {[...featured, ...featured].map((preset, idx) => (
+        <a
+          class="marquee-card"
+          href={routeFor(locale, 'styles')}
+          tabindex={idx >= featured.length ? -1 : undefined}
+          aria-hidden={idx >= featured.length ? 'true' : undefined}
+        >
+          <div class="marquee-preview">
+            <PresetPreview preset={preset} mode="widget" idPrefix={`mq${idx}`} />
+          </div>
+          <div class="marquee-foot">
+            <span>{preset.names[locale]}</span>
+            <span class="mono marquee-ext">.rs</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+
+  <div class="container" style="margin-top:28px;">
+    <div class="grid-2">
+      <div class="card">
+        <div class="way-header">
+          <span class="icon-chip"><Icon name="layers" size={18} /></span>
+          <h3>{h.stylesEditorTitle}</h3>
+        </div>
+        <p class="way-text">{h.stylesEditorText}</p>
+      </div>
+
+      <div class="card">
+        <div class="way-header">
+          <span class="icon-chip"><Icon name="code" size={18} /></span>
+          <h3>{h.stylesRsTitle}</h3>
+        </div>
+        <p class="way-text">{h.stylesRsText}</p>
+      </div>
+    </div>
+
+    <div style="margin-top:22px;">
+      <a class="btn btn-primary" href={routeFor(locale, 'styles')}>
+        <span>{h.stylesCta}</span>
+        <Icon name="arrow-right" size={16} />
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Light and native -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">{h.nativeKicker}</div>
+      <h2 class="section-title">{h.nativeTitle}</h2>
+      <p class="section-lead">{h.nativeLead}</p>
+    </div>
+
+    <div class="grid-3">
+      {h.nativeCards.map((c) => (
+        <div class="card">
+          <span class="icon-chip" style="margin-bottom:14px;"><Icon name="cpu" size={18} /></span>
+          <h3 style="font-size:1.08rem;margin-bottom:8px;">{c.title}</h3>
+          <p class="way-text">{c.text}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- 7. Privacy -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">{h.privacyKicker}</div>
+      <h2 class="section-title">{h.privacyTitle}</h2>
+      <p class="section-lead">{h.privacyLead}</p>
+    </div>
+
+    <div class="grid-4">
+      {h.privacyCards.map((c) => (
+        <div class="card">
+          <span class="icon-chip" style="margin-bottom:14px;"><Icon name={c.icon} size={18} /></span>
+          <h3 style="font-size:1.02rem;margin-bottom:8px;">{c.title}</h3>
+          <p class="way-text">{c.text}</p>
+        </div>
+      ))}
+    </div>
+
+    <div style="margin-top:20px;">
+      <a class="btn btn-secondary" href={routeFor(locale, 'privacy')}>
+        <Icon name="shield" size={16} />
+        <span>{h.privacyLink}</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 8. Quick FAQ -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div class="kicker">{h.faqKicker}</div>
+      <h2 class="section-title">{h.faqTitle}</h2>
+    </div>
+
+    <div class="option-block faq-list">
+      {h.faq.map((item) => (
+        <details class="faq-item">
+          <summary class="faq-summary">
+            <span>{item.q}</span>
+            <Icon name="chevron-down" size={18} class="faq-chevron" />
+          </summary>
+          <p class="faq-answer">{item.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- 9. Final Download CTA -->
+<section class="section">
+  <div class="container">
+    <div class="cta-panel">
+      <div class="cta-top">
+        <div>
+          <span class="badge" style="margin-bottom:12px;">v{latest.version} · {releaseDate} · {zipSize}</span>
+          <h2 class="section-title" style="margin-bottom:8px;">{h.ctaTitle}</h2>
+          <p class="section-lead">{h.ctaLead}</p>
+        </div>
+
+        <div class="btn-row">
+          <a class="btn btn-primary btn-lg" href={zipHref}>
+            <Icon name="download" size={18} />
+            <span>{h.ctaDownload}</span>
+          </a>
+          <a class="btn btn-secondary btn-lg" href={latest.htmlUrl} target="_blank" rel="noopener noreferrer">
+            <Icon name="github" size={18} />
+            <span>{h.ctaReleases}</span>
+          </a>
+        </div>
+      </div>
+
+      {latest.zipSha256 && (
+        <div class="sha-bar">
+          <span class="sha-label">SHA-256</span>
+          <code class="sha-value" id="home-sha-value">{latest.zipSha256}</code>
+          <button
+            type="button"
+            class="btn btn-secondary btn-sm"
+            data-copy-target="home-sha-value"
+            data-label-default={h.copySha}
+            data-label-copied={h.copiedSha}
+          >
+            <Icon name="copy" size={14} />
+            <span>{h.copySha}</span>
+          </button>
+        </div>
+      )}
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    document.querySelectorAll('[data-copy-target]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var id = btn.getAttribute('data-copy-target');
+        var el = id && document.getElementById(id);
+        if (!el || !navigator.clipboard) return;
+        navigator.clipboard.writeText(el.textContent.trim()).then(function () {
+          var span = btn.querySelector('span');
+          var copied = btn.getAttribute('data-label-copied') || 'Copied';
+          var orig = btn.getAttribute('data-label-default') || 'Copy';
+          if (span) span.textContent = copied;
+          setTimeout(function () {
+            if (span) span.textContent = orig;
+          }, 1800);
+        });
+      });
+    });
+  })();
+</script>
+
+<style>
+  .hero {
+    padding-top: 28px;
+    padding-bottom: 56px;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    gap: 40px;
+    align-items: center;
+  }
+
+  .hero-title {
+    font-size: clamp(2.35rem, 4.6vw, 3.45rem);
+    font-weight: 700;
+    line-height: 1.08;
+    margin-top: 16px;
+    margin-bottom: 18px;
+  }
+
+  .hero-accent {
+    display: block;
+    color: var(--accent);
+  }
+
+  .hero-lead {
+    font-size: 1.08rem;
+    color: var(--text-2);
+    max-width: 520px;
+    margin-bottom: 26px;
+  }
+
+  .hero-meta {
+    margin-top: 14px;
+    font-size: 0.85rem;
+    color: var(--text-3);
+  }
+
+  /* Hero Desktop Showcase */
+  .desktop-frame {
+    position: relative;
+    aspect-ratio: 16 / 10.6;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--panel-stroke);
+    box-shadow: var(--shadow-lg);
+    background: #151038;
+  }
+
+  .desktop-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .stage-island {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 5px 10px 5px 6px;
+    border-radius: 999px;
+    background: rgba(11, 12, 18, 0.92);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #fff;
+    font-size: 0.72rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .stage-dot {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #462a78, #e07e9c);
+  }
+
+  .stage-eq {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    height: 11px;
+  }
+
+  .stage-eq i {
+    display: block;
+    width: 2px;
+    height: 100%;
+    border-radius: 2px;
+    background: #c6b4ff;
+    animation: hero-bar 1.2s ease-in-out infinite;
+  }
+
+  .stage-eq i:nth-child(2) { animation-delay: -0.3s; }
+  .stage-eq i:nth-child(3) { animation-delay: -0.6s; }
+  .stage-eq i:nth-child(4) { animation-delay: -0.9s; }
+
+  .stage-widget {
+    position: absolute;
+    background: rgba(20, 20, 34, 0.84);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 14px;
+    color: #fff;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.36);
+  }
+
+  .stage-widget-main {
+    left: 22px;
+    top: 66px;
+    width: 64%;
+    display: flex;
+    gap: 12px;
+    padding: 12px;
+  }
+
+  .sw-cover {
+    position: relative;
+    flex: 0 0 76px;
+    width: 76px;
+    height: 76px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: linear-gradient(180deg, #1b1448 0%, #7a428c 56%, #f095ad 100%);
+  }
+
+  .sw-sun {
+    position: absolute;
+    right: 14px;
+    bottom: 22px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #ffe1b8;
+  }
+
+  .sw-mnt {
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 24px;
+    background: #241744;
+    clip-path: polygon(0 100%, 0 40%, 34% 12%, 64% 58%, 92% 28%, 100% 48%, 100% 100%);
+  }
+
+  .sw-body {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .sw-title {
+    font-family: var(--font-display);
+    font-size: 0.94rem;
+    font-weight: 700;
+    line-height: 1.15;
+  }
+
+  .sw-artist {
+    font-size: 0.74rem;
+    color: #b7b6cc;
+    margin-top: 2px;
+  }
+
+  .sw-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 24px;
+    margin-top: 8px;
+  }
+
+  .sw-bars i {
+    flex: 1 1 0;
+    height: var(--h);
+    border-radius: 2px;
+    background: linear-gradient(180deg, #d7c9ff, #8c70f0);
+    transform-origin: bottom;
+    animation: hero-bar 1.4s ease-in-out infinite;
+  }
+
+  .sw-bars i:nth-child(odd) { animation-delay: -0.45s; }
+  .sw-bars i:nth-child(3n) { animation-delay: -0.8s; }
+
+  .sw-prog {
+    height: 3px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.16);
+    margin-top: 8px;
+    overflow: hidden;
+  }
+
+  .sw-prog span {
+    display: block;
+    width: 62%;
+    height: 100%;
+    background: #c6b4ff;
+  }
+
+  .stage-widget-lyrics {
+    right: 18px;
+    bottom: 52px;
+    width: 56%;
+    padding: 10px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    font-size: 0.74rem;
+  }
+
+  .sw-lyr-dim {
+    color: rgba(255, 255, 255, 0.44);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .sw-lyr-now {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: #ffffff;
+  }
+
+  .sw-lyr-now b {
+    color: #c6b4ff;
+  }
+
+  .stage-taskbar {
+    position: absolute;
+    inset: auto 0 0 0;
+    height: 32px;
+    padding-inline: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(16, 17, 26, 0.88);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    color: #d6d6e6;
+    font-size: 0.68rem;
+  }
+
+  .tb-icons {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .tb-icons span {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.18);
+  }
+
+  .tb-icons .tb-win {
+    background: #60a5fa;
+  }
+
+  .tb-widget {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 8px;
+    border-radius: 6px;
+    background: rgba(198, 180, 255, 0.16);
+    border: 1px solid rgba(198, 180, 255, 0.25);
+  }
+
+  .tb-art {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    background: linear-gradient(135deg, #462a78, #e07e9c);
+  }
+
+  .tb-txt {
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .tb-eq {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 1.5px;
+    height: 9px;
+  }
+
+  .tb-eq i {
+    width: 2px;
+    height: 100%;
+    background: #c6b4ff;
+    border-radius: 1px;
+  }
+
+  .tb-tray {
+    font-variant-numeric: tabular-nums;
+    opacity: 0.8;
+  }
+
+  @keyframes hero-bar {
+    0%, 100% { transform: scaleY(0.45); }
+    50% { transform: scaleY(1); }
+  }
+
+  /* Three Ways Cards */
+  .way-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .way-visual {
+    margin-bottom: 18px;
+  }
+
+  .way-scene {
+    position: relative;
+    height: 124px;
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    background:
+      linear-gradient(180deg, #1b1448 0%, #4b2d7d 56%, #d97a99 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+  }
+
+  .way-scene-top {
+    flex-direction: column;
+    justify-content: flex-start;
+    padding-top: 10px;
+    gap: 8px;
+  }
+
+  .way-scene-bottom {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .wv-desktop-widget {
+    width: 82%;
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 10px;
+    background: rgba(18, 19, 31, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+  }
+
+  .wv-sq {
+    width: 42px;
+    height: 42px;
+    border-radius: 7px;
+    flex: 0 0 42px;
+    background: linear-gradient(135deg, #5a3a7e, #f29eb8);
+  }
+
+  .wv-lines {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    justify-content: center;
+  }
+
+  .wv-lines i {
+    display: block;
+    height: 5px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.85);
+  }
+
+  .wv-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 12px;
+    margin-top: 2px;
+  }
+
+  .wv-bars b {
+    flex: 1 1 0;
+    height: 60%;
+    border-radius: 2px;
+    background: #c6b4ff;
+  }
+
+  .wv-bars b:nth-child(2n) { height: 100%; }
+  .wv-bars b:nth-child(3n) { height: 42%; }
+
+  .wv-island-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 72%;
+    padding: 6px 10px;
+    border-radius: 99px;
+    background: #0c0d14;
+    border: 1px solid rgba(198, 180, 255, 0.35);
+  }
+
+  .wv-island-pill i {
+    display: block;
+    height: 5px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.8);
+    margin-inline: auto;
+  }
+
+  .wv-island-drop {
+    width: 76%;
+    height: 54px;
+    border-radius: 12px;
+    background: rgba(14, 15, 24, 0.65);
+    border: 1px dashed rgba(198, 180, 255, 0.42);
+  }
+
+  .wv-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #462a78, #f29eb8);
+    flex: 0 0 14px;
+  }
+
+  .wv-eq {
+    display: inline-flex;
+    gap: 2px;
+    height: 10px;
+    align-items: center;
+  }
+
+  .wv-eq b {
+    width: 2px;
+    height: 100%;
+    border-radius: 2px;
+    background: #c6b4ff;
+  }
+
+  .wv-tb {
+    width: 100%;
+    height: 36px;
+    padding-inline: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(16, 17, 26, 0.92);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  .wv-tb-start {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    background: #60a5fa;
+  }
+
+  .wv-tb-app {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  .wv-tb-widget {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background: rgba(198, 180, 255, 0.2);
+    border: 1px solid rgba(198, 180, 255, 0.4);
+  }
+
+  .wv-tb-widget i {
+    display: block;
+    height: 5px;
+    border-radius: 99px;
+    background: #ffffff;
+  }
+
+  .way-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .way-header h3 {
+    font-size: 1.08rem;
+  }
+
+  .icon-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    flex: 0 0 34px;
+  }
+
+  .way-text {
+    color: var(--text-2);
+    font-size: 0.94rem;
+    line-height: 1.58;
+  }
+
+  .way-note {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--divider);
+    font-size: 0.82rem;
+    color: var(--text-3);
+  }
+
+  /* Lyrics section */
+  .lyrics-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 32px;
+    align-items: start;
+  }
+
+  .lyrics-row {
+    padding: 16px 20px;
+  }
+
+  .row-title {
+    font-size: 1rem;
+    margin-bottom: 4px;
+  }
+
+  .row-desc {
+    color: var(--text-2);
+    font-size: 0.92rem;
+  }
+
+  .providers-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .providers-label {
+    font-size: 0.84rem;
+    color: var(--text-3);
+    margin-right: 4px;
+  }
+
+  .lyrics-visuals {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .lyric-card {
+    background: #141524;
+    color: #ffffff;
+    border: 1px solid rgba(198, 180, 255, 0.2);
+    border-radius: var(--radius-panel);
+    padding: 22px 24px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .lyric-card-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #c6b4ff;
+    margin-bottom: 16px;
+  }
+
+  .karaoke-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .kl-prev,
+  .kl-next {
+    font-size: 0.98rem;
+    color: rgba(255, 255, 255, 0.36);
+    filter: blur(0.4px);
+  }
+
+  .kl-active {
+    font-family: var(--font-display);
+    font-size: 1.48rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .kl-fill {
+    background: linear-gradient(90deg, #ffffff 0%, #c6b4ff 48%, rgba(255, 255, 255, 0.35) 54%, rgba(255, 255, 255, 0.35) 100%);
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: isl-sweep 4.2s ease-in-out infinite;
+  }
+
+  .roman-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .rl-orig {
+    font-size: 1.18rem;
+    font-weight: 650;
+    color: #ffffff;
+  }
+
+  .rl-rom {
+    font-size: 0.88rem;
+    color: #c6b4ff;
+    margin-top: 2px;
+  }
+
+  .rl-dim {
+    opacity: 0.62;
+  }
+
+  /* Marquee strip */
+  .marquee-wrap {
+    overflow: hidden;
+    padding-block: 8px;
+    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 16px;
+    width: max-content;
+    animation: marquee-scroll 48s linear infinite;
+  }
+
+  .marquee-wrap:hover .marquee-track,
+  .marquee-wrap:focus-within .marquee-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes marquee-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  .marquee-card {
+    flex: 0 0 272px;
+    background: var(--card);
+    border: 1px solid var(--card-stroke);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    color: var(--text);
+    transition: border-color 150ms ease, transform 160ms ease;
+  }
+
+  .marquee-card:hover {
+    border-color: var(--accent-border);
+    transform: translateY(-2px);
+    color: var(--text);
+  }
+
+  .marquee-preview {
+    height: 150px;
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-image: url('/images/paisagem-aurora.svg');
+    background-size: cover;
+    background-position: center;
+  }
+
+  .marquee-preview :global(.preset-svg) {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.34));
+  }
+
+  .marquee-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 14px;
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+
+  .marquee-ext {
+    font-size: 0.74rem;
+    color: var(--text-3);
+    padding: 2px 6px;
+    border-radius: 4px;
+    background: var(--control);
+  }
+
+  /* FAQ */
+  .faq-item {
+    border-bottom: 1px solid var(--divider);
+  }
+
+  .faq-item:last-child {
+    border-bottom: none;
+  }
+
+  .faq-summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 20px;
+    font-weight: 600;
+    font-size: 0.98rem;
+    cursor: pointer;
+    color: var(--text);
+  }
+
+  .faq-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-summary:hover {
+    background: var(--subtle-hover);
+  }
+
+  .faq-chevron {
+    flex: 0 0 auto;
+    color: var(--text-2);
+    transition: transform 180ms ease;
+  }
+
+  .faq-item[open] .faq-chevron {
+    transform: rotate(180deg);
+  }
+
+  .faq-answer {
+    padding: 0 20px 18px;
+    color: var(--text-2);
+    font-size: 0.94rem;
+    line-height: 1.62;
+    max-width: 78ch;
+  }
+
+  /* Final CTA Panel */
+  .cta-panel {
+    background: var(--panel);
+    border: 1px solid var(--accent-border);
+    border-radius: var(--radius-panel);
+    padding: 32px;
+    box-shadow: var(--shadow-md);
+  }
+
+  .cta-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .sha-bar {
+    margin-top: 22px;
+    padding: 12px 14px;
+    border-radius: var(--radius-card);
+    background: var(--code-bg);
+    border: 1px solid var(--panel-stroke);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .sha-label {
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+  }
+
+  .sha-value {
+    flex: 1 1 280px;
+    font-size: 0.8rem;
+    color: var(--text-2);
+    word-break: break-all;
+  }
+
+  @media (max-width: 960px) {
+    .hero-grid,
+    .lyrics-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+      animation: none;
+      flex-wrap: wrap;
+      width: auto;
+      justify-content: center;
+      padding-inline: 16px;
+    }
+    .marquee-wrap {
+      mask-image: none;
+      -webkit-mask-image: none;
+    }
+    .marquee-card[aria-hidden="true"] {
+      display: none;
+    }
+  }
+</style>
