@@ -1,0 +1,47 @@
+---
+import '../styles/aurora.css';
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>404 — Sonivitra</title>
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem('sonivitra-theme');
+          if (saved === 'light' || saved === 'dark') {
+            document.documentElement.setAttribute('data-theme', saved);
+          }
+        } catch (_) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <main class="container" style="display:flex;align-items:center;justify-content:center;min-height:100dvh;padding-block:40px;">
+      <div class="panel" style="text-align:center;max-width:520px;width:100%;">
+        <img
+          src="/images/404.svg"
+          alt="Sonivitra — 404"
+          width="420"
+          height="156"
+          style="margin:0 auto 24px;border-radius:14px;"
+        />
+        <h1 style="font-size:1.75rem;margin-bottom:8px;">Nada tocando por aqui · Nothing playing here</h1>
+        <p style="color:var(--text-2);font-size:0.95rem;margin-bottom:24px;">
+          O endereço não existe ou mudou de lugar. / This page does not exist.
+        </p>
+        <div class="btn-row" style="justify-content:center;">
+          <a class="btn btn-primary" href="/pt/">Português</a>
+          <a class="btn btn-secondary" href="/en/">English</a>
+          <a class="btn btn-secondary" href="/es/">Español</a>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

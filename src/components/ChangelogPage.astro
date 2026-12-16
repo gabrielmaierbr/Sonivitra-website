@@ -1,0 +1,143 @@
+---
+import Icon from './Icon.astro';
+import {
+  formatBytes,
+  formatDate,
+  getReleases,
+  renderReleaseNotes,
+} from '../data/releases';
+import { getDictionary, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const cp = t.changelogPage;
+const releases = await getReleases();
+---
+
+<section class="page-hero">
+  <div class="container">
+    <div class="kicker">{cp.kicker}</div>
+    <h1>{cp.title}</h1>
+    <p>{cp.lead}</p>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="container cl-list">
+    {releases.map((rel, idx) => {
+      const notesHtml = renderReleaseNotes(rel.body);
+      return (
+        <article class="panel cl-card" id={rel.tag}>
+          <header class="cl-head">
+            <div>
+              <div class="cl-badges">
+                <span class="badge mono">{rel.tag}</span>
+                {idx === 0 && <span class="badge badge-neutral">{cp.latestBadge}</span>}
+              </div>
+              <h2 class="cl-title">{rel.name}</h2>
+              <p class="cl-date">
+                {cp.publishedOn} {formatDate(rel.publishedAt, locale)}
+                {rel.zipAsset && ` · ${formatBytes(rel.zipAsset.size, locale)}`}
+              </p>
+            </div>
+
+            <div class="btn-row">
+              {rel.zipAsset && (
+                <a class="btn btn-primary btn-sm" href={rel.zipAsset.downloadUrl}>
+                  <Icon name="download" size={14} />
+                  <span>{cp.downloadAsset}</span>
+                </a>
+              )}
+              <a
+                class="btn btn-secondary btn-sm"
+                href={rel.htmlUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Icon name="github" size={14} />
+                <span>{cp.viewRelease}</span>
+              </a>
+            </div>
+          </header>
+
+          {notesHtml ? (
+            <div class="cl-body" set:html={notesHtml} />
+          ) : (
+            <p class="cl-empty">{cp.emptyNotes}</p>
+          )}
+        </article>
+      );
+    })}
+  </div>
+</section>
+
+<style>
+  .cl-list {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .cl-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--divider);
+  }
+
+  .cl-badges {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .cl-title {
+    font-size: 1.35rem;
+    margin-bottom: 4px;
+  }
+
+  .cl-date {
+    font-size: 0.86rem;
+    color: var(--text-3);
+  }
+
+  .cl-body :global(h3) {
+    font-size: 1.08rem;
+    margin: 14px 0 8px;
+  }
+
+  .cl-body :global(h4) {
+    font-size: 0.96rem;
+    color: var(--accent);
+    margin: 12px 0 6px;
+  }
+
+  .cl-body :global(ul) {
+    margin: 0 0 10px;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: var(--text-2);
+    font-size: 0.94rem;
+  }
+
+  .cl-body :global(p) {
+    color: var(--text-2);
+    font-size: 0.94rem;
+    margin-bottom: 10px;
+  }
+
+  .cl-empty {
+    color: var(--text-3);
+    font-size: 0.92rem;
+  }
+</style>

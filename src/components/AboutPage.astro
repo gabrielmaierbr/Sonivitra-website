@@ -1,0 +1,163 @@
+---
+import Icon from './Icon.astro';
+import { getDictionary, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const ap = t.aboutPage;
+---
+
+<section class="page-hero">
+  <div class="container">
+    <div class="kicker">{ap.kicker}</div>
+    <h1>{ap.title}</h1>
+    <p>{ap.lead}</p>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="container about-stack">
+    <!-- License -->
+    <article class="panel">
+      <div class="about-brand-row">
+        <img
+          src="/images/simbolo-v4.png"
+          alt="Sonivitra"
+          width="52"
+          height="52"
+          style="border-radius:12px;"
+        />
+        <div>
+          <h2 style="font-size:1.3rem;margin-bottom:4px;">{ap.licenseTitle}</h2>
+          <a
+            href="https://github.com/gabrielmaierbr/Sonivitra/blob/main/LICENSE"
+            target="_blank"
+            rel="noopener noreferrer"
+            style="font-size:0.88rem;"
+          >
+            {ap.licenseLink} ↗
+          </a>
+        </div>
+      </div>
+      <p style="color:var(--text-2);margin-top:16px;">{ap.licenseText}</p>
+    </article>
+
+    <!-- Credits & attributions -->
+    <div>
+      <h2 class="sub-heading">{ap.creditsTitle}</h2>
+      <div class="grid-2">
+        {ap.credits.map((c) => (
+          <a class="card card-interactive credit-card" href={c.url} target="_blank" rel="noopener noreferrer">
+            <div class="credit-top">
+              <h3>{c.name}</h3>
+              <Icon name="external" size={15} class="credit-ext" />
+            </div>
+            <p class="credit-role">{c.role}</p>
+            <span class="badge badge-neutral" style="margin-top:12px;">{c.license}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <!-- Repositories -->
+    <div>
+      <h2 class="sub-heading">{ap.reposTitle}</h2>
+      <div class="grid-2">
+        {ap.repos.map((r) => (
+          <a class="card card-interactive repo-card" href={r.url} target="_blank" rel="noopener noreferrer">
+            <div class="credit-top">
+              <span class="repo-name mono">
+                <Icon name="github" size={16} />
+                {r.name}
+              </span>
+              <Icon name="external" size={15} class="credit-ext" />
+            </div>
+            <p class="credit-role">{r.desc}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <!-- Contact -->
+    <article class="panel">
+      <h2 style="font-size:1.25rem;margin-bottom:8px;">{ap.contactTitle}</h2>
+      <p style="color:var(--text-2);margin-bottom:16px;">{ap.contactText}</p>
+      <a
+        class="btn btn-secondary"
+        href="https://github.com/gabrielmaierbr/Sonivitra/issues"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <Icon name="github" size={16} />
+        <span>github.com/gabrielmaierbr/Sonivitra/issues</span>
+      </a>
+    </article>
+  </div>
+</section>
+
+<style>
+  .about-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .about-brand-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .sub-heading {
+    font-size: 1.3rem;
+    margin-bottom: 14px;
+  }
+
+  .credit-card,
+  .repo-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    color: var(--text);
+  }
+
+  .credit-card:hover,
+  .repo-card:hover {
+    color: var(--text);
+  }
+
+  .credit-top {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+
+  .credit-top h3 {
+    font-size: 1.04rem;
+  }
+
+  .credit-ext {
+    color: var(--text-3);
+    flex: 0 0 auto;
+  }
+
+  .credit-role {
+    color: var(--text-2);
+    font-size: 0.9rem;
+  }
+
+  .repo-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    font-size: 0.94rem;
+  }
+</style>

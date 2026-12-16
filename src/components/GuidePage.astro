@@ -1,0 +1,161 @@
+---
+import Icon from './Icon.astro';
+import { getDictionary, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const gp = t.guidePage;
+---
+
+<section class="page-hero">
+  <div class="container">
+    <div class="kicker">{gp.kicker}</div>
+    <h1>{gp.title}</h1>
+    <p>{gp.lead}</p>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="container guide-layout">
+    <aside class="guide-toc" aria-label={gp.tocTitle}>
+      <div class="toc-inner card">
+        <h2 class="toc-title">{gp.tocTitle}</h2>
+        <nav>
+          <ul class="toc-list">
+            {gp.sections.map((sec) => (
+              <li>
+                <a href={`#${sec.id}`}>{sec.title}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </aside>
+
+    <div class="guide-sections">
+      {gp.sections.map((sec) => (
+        <article class="panel guide-sec" id={sec.id}>
+          <h2>{sec.title}</h2>
+          <p class="guide-intro">{sec.intro}</p>
+
+          <div class="option-block">
+            {sec.items.map((item) => (
+              <div class="option-row guide-row">
+                <div>
+                  <h3 class="guide-item-title">{item.label}</h3>
+                  <p class="guide-item-text">{item.text}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {sec.tip && (
+            <div class="notice" style="margin-top:16px;">
+              <span class="notice-icon"><Icon name="info" size={18} /></span>
+              <p style="color:var(--text-2);font-size:0.9rem;">{sec.tip}</p>
+            </div>
+          )}
+
+          {sec.code && (
+            <pre class="code-block" style="margin-top:16px;"><code>{sec.code}</code></pre>
+          )}
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .guide-layout {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+  }
+
+  .guide-toc {
+    position: sticky;
+    top: calc(var(--header-h) + 20px);
+  }
+
+  .toc-inner {
+    padding: 18px;
+  }
+
+  .toc-title {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-3);
+    margin-bottom: 12px;
+  }
+
+  .toc-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .toc-list a {
+    display: block;
+    padding: 7px 10px;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    color: var(--text-2);
+  }
+
+  .toc-list a:hover {
+    background: var(--nav-hover);
+    color: var(--text);
+  }
+
+  .guide-sections {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .guide-sec {
+    scroll-margin-top: calc(var(--header-h) + 20px);
+  }
+
+  .guide-sec h2 {
+    font-size: 1.4rem;
+    margin-bottom: 8px;
+  }
+
+  .guide-intro {
+    color: var(--text-2);
+    margin-bottom: 18px;
+  }
+
+  .guide-row {
+    align-items: flex-start;
+  }
+
+  .guide-item-title {
+    font-size: 0.98rem;
+    margin-bottom: 4px;
+  }
+
+  .guide-item-text {
+    color: var(--text-2);
+    font-size: 0.92rem;
+  }
+
+  @media (max-width: 860px) {
+    .guide-layout {
+      grid-template-columns: 1fr;
+    }
+    .guide-toc {
+      position: static;
+    }
+  }
+</style>

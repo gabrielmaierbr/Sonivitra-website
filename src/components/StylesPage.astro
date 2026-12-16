@@ -1,0 +1,512 @@
+---
+import Icon from './Icon.astro';
+import PresetPreview from './PresetPreview.astro';
+import { GROUPS, ISLAND_PRESETS, WIDGET_PRESETS } from '../data/presets';
+import { getDictionary, routeFor, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const sp = t.stylesPage;
+---
+
+<section class="page-hero">
+  <div class="container">
+    <div class="kicker">{sp.kicker}</div>
+    <h1>{sp.title}</h1>
+    <p>{sp.lead}</p>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="container">
+    <!-- Controls bar -->
+    <div class="gallery-controls panel">
+      <div class="tabs-row" role="tablist" aria-label={sp.title}>
+        <button
+          type="button"
+          role="tab"
+          id="tab-widgets"
+          class="tab-btn is-active"
+          aria-selected="true"
+          data-kind="widget"
+        >
+          <Icon name="desktop" size={16} />
+          <span>{sp.tabWidgets}</span>
+          <span class="tab-count">{WIDGET_PRESETS.length}</span>
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tab-islands"
+          class="tab-btn"
+          aria-selected="false"
+          data-kind="island"
+        >
+          <Icon name="island" size={16} />
+          <span>{sp.tabIslands}</span>
+          <span class="tab-count">{ISLAND_PRESETS.length}</span>
+        </button>
+      </div>
+
+      <div class="filter-bar">
+        <div class="group-pills" role="group" aria-label={sp.filterAll}>
+          <button type="button" class="pill-btn is-active" data-group="all">
+            {sp.filterAll}
+          </button>
+          {GROUPS.map((g) => (
+            <button type="button" class="pill-btn" data-group={g}>
+              {sp.groups[g]}
+            </button>
+          ))}
+        </div>
+
+        <label class="search-box">
+          <Icon name="search" size={16} class="search-icon" />
+          <input
+            type="search"
+            id="style-search"
+            placeholder={sp.searchPlaceholder}
+            aria-label={sp.searchLabel}
+            autocomplete="off"
+          />
+        </label>
+      </div>
+
+      <div class="gallery-status">
+        <span id="gallery-count">{WIDGET_PRESETS.length}</span> {sp.countLabel}
+        <span class="island-tip-inline" id="island-hover-tip" hidden>
+          · {sp.hoverHint}
+        </span>
+      </div>
+    </div>
+
+    <!-- Widgets grid -->
+    <div class="styles-grid" id="grid-widgets" data-grid="widget">
+      {WIDGET_PRESETS.map((preset) => (
+        <article
+          class="style-card card"
+          data-kind="widget"
+          data-group={preset.group}
+          data-search={`${preset.names[locale].toLowerCase()} ${preset.key}`}
+        >
+          <div class="style-stage">
+            <PresetPreview preset={preset} mode="widget" idPrefix="gw" />
+          </div>
+          <div class="style-meta">
+            <div class="style-info">
+              <h2 class="style-name">{preset.names[locale]}</h2>
+              <div class="style-sub">
+                <span>{sp.groups[preset.group]}</span>
+                <span>·</span>
+                <span class="mono">{Math.round(preset.spec.size[0])}×{Math.round(preset.spec.size[1])}</span>
+              </div>
+            </div>
+            <a
+              class="btn btn-secondary btn-sm"
+              href={preset.fileUrl}
+              download={`${preset.key}.rs`}
+              title={`${sp.downloadRs} (${preset.key}.rs)`}
+            >
+              <Icon name="download" size={14} />
+              <span>{sp.downloadRs}</span>
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <!-- Islands grid (hidden initially until tab selected) -->
+    <div class="styles-grid" id="grid-islands" data-grid="island" hidden>
+      {ISLAND_PRESETS.map((preset) => (
+        <article
+          class="style-card style-card-island card"
+          data-kind="island"
+          data-group={preset.group}
+          data-search={`${preset.names[locale].toLowerCase()} ${preset.key}`}
+          tabindex="0"
+        >
+          <div class="style-stage style-stage-island">
+            <div class="island-layer-collapsed">
+              <PresetPreview preset={preset} mode="island-collapsed" idPrefix="gic" />
+            </div>
+            <div class="island-layer-open">
+              <PresetPreview preset={preset} mode="island-open" idPrefix="gio" />
+            </div>
+          </div>
+          <div class="style-meta">
+            <div class="style-info">
+              <h2 class="style-name">{preset.names[locale]}</h2>
+              <div class="style-sub">
+                <span>{sp.groups[preset.group]}</span>
+                <span>·</span>
+                <span class="mono">{preset.spec.island?.mode ?? 'line'}</span>
+              </div>
+            </div>
+            <a
+              class="btn btn-secondary btn-sm"
+              href={preset.fileUrl}
+              download={`${preset.key}.rs`}
+              title={`${sp.downloadRs} (${preset.key}.rs)`}
+            >
+              <Icon name="download" size={14} />
+              <span>{sp.downloadRs}</span>
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="empty-state panel" id="gallery-empty" hidden>
+      <p>{sp.emptyState}</p>
+    </div>
+
+    <!-- How to import .rs notice -->
+    <div class="notice" style="margin-top:32px;">
+      <span class="notice-icon"><Icon name="info" size={20} /></span>
+      <div>
+        <strong style="display:block;margin-bottom:4px;">{sp.howToImportTitle}</strong>
+        <p style="color:var(--text-2);margin-bottom:10px;">{sp.howToImportText}</p>
+        <a href={`${routeFor(locale, 'guide')}#${locale === 'en' ? 'rs-format' : 'formato-rs'}`}>{sp.howToImportLink} →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    var activeKind = 'widget';
+    var activeGroup = 'all';
+    var query = '';
+
+    var tabs = document.querySelectorAll('[role="tab"][data-kind]');
+    var groupBtns = document.querySelectorAll('.pill-btn[data-group]');
+    var searchInput = document.getElementById('style-search');
+    var gridWidgets = document.getElementById('grid-widgets');
+    var gridIslands = document.getElementById('grid-islands');
+    var countEl = document.getElementById('gallery-count');
+    var emptyEl = document.getElementById('gallery-empty');
+    var hoverTip = document.getElementById('island-hover-tip');
+
+    function update() {
+      var isIsland = activeKind === 'island';
+      if (gridWidgets) gridWidgets.hidden = isIsland;
+      if (gridIslands) gridIslands.hidden = !isIsland;
+      if (hoverTip) hoverTip.hidden = !isIsland;
+
+      var activeGrid = isIsland ? gridIslands : gridWidgets;
+      if (!activeGrid) return;
+
+      var cards = activeGrid.querySelectorAll('.style-card');
+      var shown = 0;
+      cards.forEach(function (card) {
+        var g = card.getAttribute('data-group') || '';
+        var s = card.getAttribute('data-search') || '';
+        var matchGroup = activeGroup === 'all' || g === activeGroup;
+        var matchQuery = !query || s.indexOf(query) !== -1;
+        var visible = matchGroup && matchQuery;
+        card.hidden = !visible;
+        if (visible) shown++;
+      });
+
+      if (countEl) countEl.textContent = String(shown);
+      if (emptyEl) emptyEl.hidden = shown > 0;
+    }
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        activeKind = tab.getAttribute('data-kind') || 'widget';
+        tabs.forEach(function (t) {
+          var on = t === tab;
+          t.classList.toggle('is-active', on);
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        update();
+      });
+    });
+
+    groupBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        activeGroup = btn.getAttribute('data-group') || 'all';
+        groupBtns.forEach(function (b) {
+          b.classList.toggle('is-active', b === btn);
+        });
+        update();
+      });
+    });
+
+    if (searchInput) {
+      searchInput.addEventListener('input', function () {
+        query = searchInput.value.trim().toLowerCase();
+        update();
+      });
+    }
+
+    // Allow tap toggle on touch devices for island cards
+    document.querySelectorAll('.style-card-island').forEach(function (card) {
+      card.addEventListener('click', function (e) {
+        if (e.target && e.target.closest && e.target.closest('a')) return;
+        card.classList.toggle('is-flipped');
+      });
+    });
+  })();
+</script>
+
+<style>
+  .gallery-controls {
+    padding: 20px;
+    margin-bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .tabs-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .tab-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 16px;
+    border-radius: var(--radius-card);
+    border: 1px solid var(--control-stroke);
+    background: var(--control);
+    color: var(--text-2);
+    font-family: var(--font-body);
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+  }
+
+  .tab-btn:hover {
+    color: var(--text);
+    background: var(--control-hover);
+  }
+
+  .tab-btn.is-active {
+    background: var(--accent);
+    color: var(--on-accent);
+    border-color: transparent;
+  }
+
+  .tab-count {
+    font-size: 0.76rem;
+    padding: 1px 7px;
+    border-radius: 99px;
+    background: rgba(0, 0, 0, 0.16);
+  }
+
+  .tab-btn:not(.is-active) .tab-count {
+    background: var(--panel);
+    color: var(--text-3);
+  }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .group-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .pill-btn {
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--control-stroke);
+    background: transparent;
+    color: var(--text-2);
+    font-family: var(--font-body);
+    font-size: 0.84rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+  }
+
+  .pill-btn:hover {
+    color: var(--text);
+    background: var(--subtle-hover);
+  }
+
+  .pill-btn.is-active {
+    background: var(--nav-selected);
+    color: var(--text);
+    border-color: var(--accent-border);
+    font-weight: 600;
+  }
+
+  .search-box {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-width: 230px;
+    flex: 0 1 280px;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 11px;
+    color: var(--text-3);
+    pointer-events: none;
+  }
+
+  .search-box input {
+    width: 100%;
+    padding: 8px 12px 8px 34px;
+    border-radius: 6px;
+    border: 1px solid var(--control-stroke);
+    background: var(--control);
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: 0.88rem;
+  }
+
+  .search-box input::placeholder {
+    color: var(--text-3);
+  }
+
+  .gallery-status {
+    font-size: 0.84rem;
+    color: var(--text-3);
+  }
+
+  .island-tip-inline {
+    color: var(--accent);
+  }
+
+  .styles-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .styles-grid[hidden] {
+    display: none;
+  }
+
+  .style-card {
+    padding: 0;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .style-card[hidden] {
+    display: none;
+  }
+
+  .style-stage {
+    position: relative;
+    height: 184px;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-image: url('/images/paisagem-aurora.svg');
+    background-size: cover;
+    background-position: center;
+  }
+
+  .style-stage :global(.preset-svg) {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.36));
+  }
+
+  /* Island hover crossfade: collapsed -> open */
+  .island-layer-collapsed,
+  .island-layer-open {
+    position: absolute;
+    inset: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 240ms ease, transform 280ms cubic-bezier(0.22, 1.15, 0.36, 1);
+  }
+
+  .island-layer-open {
+    opacity: 0;
+    transform: scale(0.92);
+    pointer-events: none;
+  }
+
+  .style-card-island:hover .island-layer-collapsed,
+  .style-card-island:focus-within .island-layer-collapsed,
+  .style-card-island.is-flipped .island-layer-collapsed {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+
+  .style-card-island:hover .island-layer-open,
+  .style-card-island:focus-within .island-layer-open,
+  .style-card-island.is-flipped .island-layer-open {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+  }
+
+  .style-meta {
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .style-info {
+    min-width: 0;
+  }
+
+  .style-name {
+    font-size: 0.98rem;
+    font-weight: 650;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .style-sub {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.78rem;
+    color: var(--text-3);
+    margin-top: 3px;
+  }
+
+  .empty-state {
+    text-align: center;
+    color: var(--text-2);
+    padding: 40px 24px;
+  }
+
+  @media (max-width: 980px) {
+    .styles-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .styles-grid {
+      grid-template-columns: 1fr;
+    }
+    .search-box {
+      flex: 1 1 100%;
+    }
+  }
+</style>

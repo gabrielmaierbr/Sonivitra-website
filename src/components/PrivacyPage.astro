@@ -1,0 +1,93 @@
+---
+import Icon from './Icon.astro';
+import { getDictionary, type Locale } from '../i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = getDictionary(locale);
+const pp = t.privacyPage;
+---
+
+<section class="page-hero">
+  <div class="container">
+    <div class="kicker">{pp.kicker}</div>
+    <h1>{pp.title}</h1>
+    <p>{pp.lead}</p>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="container priv-stack">
+    <div class="notice">
+      <span class="notice-icon"><Icon name="shield" size={20} /></span>
+      <p>{pp.summaryNotice}</p>
+    </div>
+
+    <div class="priv-cards">
+      {pp.sections.map((sec) => (
+        <article class="panel">
+          <div class="priv-head">
+            <h2>{sec.title}</h2>
+            <span class="badge">{sec.badge}</span>
+          </div>
+          <p class="priv-lead">{sec.text}</p>
+          <ul class="priv-list">
+            {sec.details.map((d) => (
+              <li>{d}</li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+
+    <article class="card">
+      <h2 style="font-size:1.2rem;margin-bottom:8px;">{pp.siteTitle}</h2>
+      <p style="color:var(--text-2);font-size:0.95rem;">{pp.siteText}</p>
+    </article>
+  </div>
+</section>
+
+<style>
+  .priv-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .priv-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .priv-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .priv-head h2 {
+    font-size: 1.24rem;
+  }
+
+  .priv-lead {
+    color: var(--text-2);
+    margin-bottom: 14px;
+  }
+
+  .priv-list {
+    margin: 0;
+    padding-left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    color: var(--text-2);
+    font-size: 0.93rem;
+  }
+</style>
