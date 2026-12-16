@@ -8,10 +8,56 @@ interface Props {
 
 const { t } = Astro.props;
 const d = t.islandDemo;
+
+const tracks = [
+  {
+    title: d.trackTitle,
+    artist: d.trackArtist,
+    lyricLead: d.lyricLead,
+    lyricActive: d.lyricActive,
+    collapsed: d.collapsedLyric,
+    elapsed: '1:48',
+    duration: '3:12',
+    theme: 'aurora',
+  },
+  {
+    title: 'Neon Drift',
+    artist: 'Kairo',
+    lyricLead: t.locale === 'pt' ? 'Luzes no ' : t.locale === 'es' ? 'Luces en el ' : 'Lights across the ',
+    lyricActive: t.locale === 'pt' ? 'asfalto' : t.locale === 'es' ? 'asfalto' : 'skyline',
+    collapsed:
+      t.locale === 'pt'
+        ? 'Luzes no asfalto'
+        : t.locale === 'es'
+          ? 'Luces en el asfalto'
+          : 'Lights across the skyline',
+    elapsed: '2:14',
+    duration: '3:46',
+    theme: 'synth',
+  },
+  {
+    title: '夜明けの風',
+    artist: 'Sora',
+    lyricLead: '静かに',
+    lyricActive: '明けていく',
+    collapsed: 'shizuka ni akete iku',
+    elapsed: '1:05',
+    duration: '4:02',
+    theme: 'dawn',
+  },
+];
 ---
 
 <div class="island-stage" aria-label="Dynamic Island interactive preview">
-  <div class="island-shell" id="live-island" tabindex="0" role="region" aria-label="Sonivitra Dynamic Island">
+  <div
+    class="island-shell"
+    id="live-island"
+    tabindex="0"
+    role="region"
+    aria-label="Sonivitra Dynamic Island"
+    data-tracks={JSON.stringify(tracks)}
+    data-theme-variant="aurora"
+  >
     <!-- Collapsed pill bar -->
     <div class="island-collapsed">
       <div class="island-mini-cover" aria-hidden="true">
@@ -20,7 +66,7 @@ const d = t.islandDemo;
       </div>
 
       <span class="island-collapsed-lyric">
-        <span class="lyric-sweep">{d.collapsedLyric}</span>
+        <span class="lyric-sweep" id="isl-collapsed-text">{d.collapsedLyric}</span>
       </span>
 
       <span class="island-mini-eq" aria-hidden="true">
@@ -38,10 +84,10 @@ const d = t.islandDemo;
         </div>
 
         <div class="island-exp-meta">
-          <div class="island-exp-title">{d.trackTitle}</div>
-          <div class="island-exp-artist">{d.trackArtist}</div>
-          <div class="island-exp-lyric">
-            {d.lyricLead}<span class="lyric-glow">{d.lyricActive}</span>
+          <div class="island-exp-title" id="isl-title">{d.trackTitle}</div>
+          <div class="island-exp-artist" id="isl-artist">{d.trackArtist}</div>
+          <div class="island-exp-lyric" id="isl-lyric">
+            <span id="isl-lyric-lead">{d.lyricLead}</span><span class="lyric-glow" id="isl-lyric-active">{d.lyricActive}</span>
           </div>
         </div>
 
@@ -49,9 +95,19 @@ const d = t.islandDemo;
           <button type="button" class="isl-ctrl-btn" aria-label={d.prevLabel} data-isl-action="prev">
             <Icon name="prev" size={14} />
           </button>
-          <button type="button" class="isl-ctrl-btn isl-ctrl-play" aria-label={d.playLabel} data-isl-action="play" aria-pressed="false">
-            <Icon name="pause" size={15} class="isl-icon-pause" />
-            <Icon name="play" size={15} class="isl-icon-play" />
+          <button
+            type="button"
+            class="isl-ctrl-btn isl-ctrl-play"
+            aria-label={d.playLabel}
+            data-isl-action="play"
+            aria-pressed="false"
+          >
+            <span class="isl-icon-pause" aria-hidden="true">
+              <Icon name="pause" size={15} />
+            </span>
+            <span class="isl-icon-play" aria-hidden="true">
+              <Icon name="play" size={15} />
+            </span>
           </button>
           <button type="button" class="isl-ctrl-btn" aria-label={d.nextLabel} data-isl-action="next">
             <Icon name="next" size={14} />
@@ -60,11 +116,11 @@ const d = t.islandDemo;
       </div>
 
       <div class="island-exp-progress">
-        <span class="isl-time">1:48</span>
+        <span class="isl-time" id="isl-elapsed">1:48</span>
         <div class="isl-track" aria-hidden="true">
           <div class="isl-fill"></div>
         </div>
-        <span class="isl-time">3:12</span>
+        <span class="isl-time" id="isl-duration">3:12</span>
       </div>
     </div>
   </div>
@@ -83,7 +139,7 @@ const d = t.islandDemo;
     align-items: center;
     padding-top: 14px;
     padding-inline: 16px;
-    min-height: 76px;
+    min-height: 74px;
   }
 
   .island-shell {
@@ -147,6 +203,16 @@ const d = t.islandDemo;
     background: linear-gradient(180deg, #1b1448 0%, #6d3a8a 60%, #ec8ea8 100%);
   }
 
+  .island-shell[data-theme-variant="synth"] .island-mini-cover,
+  .island-shell[data-theme-variant="synth"] .island-exp-cover {
+    background: linear-gradient(180deg, #160c38 0%, #9b2c86 55%, #ff5e9c 100%);
+  }
+
+  .island-shell[data-theme-variant="dawn"] .island-mini-cover,
+  .island-shell[data-theme-variant="dawn"] .island-exp-cover {
+    background: linear-gradient(180deg, #132347 0%, #3d6b99 58%, #f6c28b 100%);
+  }
+
   .mini-sun {
     position: absolute;
     right: 4px;
@@ -186,6 +252,12 @@ const d = t.islandDemo;
     animation: isl-sweep 4.6s ease-in-out infinite;
   }
 
+  .island-shell.is-paused .lyric-sweep {
+    background: none;
+    color: rgba(255, 255, 255, 0.72);
+    animation: none;
+  }
+
   .island-mini-eq {
     display: inline-flex;
     align-items: center;
@@ -202,6 +274,7 @@ const d = t.islandDemo;
     background: #c6b4ff;
     transform-origin: center;
     animation: isl-eq 1.1s ease-in-out infinite;
+    transition: transform 200ms ease, opacity 200ms ease;
   }
 
   .island-mini-eq i:nth-child(1) { animation-delay: 0s; height: 9px; }
@@ -209,6 +282,12 @@ const d = t.islandDemo;
   .island-mini-eq i:nth-child(3) { animation-delay: -0.5s; height: 11px; }
   .island-mini-eq i:nth-child(4) { animation-delay: -0.75s; height: 16px; }
   .island-mini-eq i:nth-child(5) { animation-delay: -0.35s; height: 8px; }
+
+  .island-shell.is-paused .island-mini-eq i {
+    animation: none;
+    transform: scaleY(0.24);
+    opacity: 0.45;
+  }
 
   /* Expanded panel */
   .island-expanded {
@@ -344,8 +423,16 @@ const d = t.islandDemo;
     background: #ebe4ff;
   }
 
+  .isl-icon-pause {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
   .isl-icon-play {
     display: none;
+    align-items: center;
+    justify-content: center;
   }
 
   .island-shell.is-paused .isl-icon-pause {
@@ -353,11 +440,9 @@ const d = t.islandDemo;
   }
 
   .island-shell.is-paused .isl-icon-play {
-    display: block;
+    display: inline-flex;
   }
 
-  .island-shell.is-paused .island-mini-eq i,
-  .island-shell.is-paused .lyric-sweep,
   .island-shell.is-paused .isl-fill {
     animation-play-state: paused;
   }
@@ -428,16 +513,50 @@ const d = t.islandDemo;
     var shell = document.getElementById('live-island');
     if (!shell) return;
 
+    var tracks = [];
+    try {
+      tracks = JSON.parse(shell.getAttribute('data-tracks') || '[]');
+    } catch (_) {}
+    var idx = 0;
+
+    var elTitle = document.getElementById('isl-title');
+    var elArtist = document.getElementById('isl-artist');
+    var elLead = document.getElementById('isl-lyric-lead');
+    var elActive = document.getElementById('isl-lyric-active');
+    var elCollapsed = document.getElementById('isl-collapsed-text');
+    var elElapsed = document.getElementById('isl-elapsed');
+    var elDuration = document.getElementById('isl-duration');
+
+    function renderTrack() {
+      var tr = tracks[idx];
+      if (!tr) return;
+      var paused = shell.classList.contains('is-paused');
+      if (elTitle) elTitle.textContent = tr.title;
+      if (elArtist) elArtist.textContent = tr.artist;
+      if (elLead) elLead.textContent = tr.lyricLead;
+      if (elActive) elActive.textContent = tr.lyricActive;
+      if (elCollapsed) elCollapsed.textContent = paused ? tr.title + ' · ' + tr.artist : tr.collapsed;
+      if (elElapsed) elElapsed.textContent = tr.elapsed;
+      if (elDuration) elDuration.textContent = tr.duration;
+      shell.setAttribute('data-theme-variant', tr.theme || 'aurora');
+    }
+
     shell.addEventListener('click', function (e) {
       var target = e.target;
-      if (target && target.closest && target.closest('[data-isl-action="play"]')) {
-        var paused = shell.classList.toggle('is-paused');
-        var btn = target.closest('[data-isl-action="play"]');
-        btn.setAttribute('aria-pressed', paused ? 'true' : 'false');
-        e.stopPropagation();
-        return;
-      }
-      if (target && target.closest && target.closest('.isl-ctrl-btn')) {
+      var actionBtn = target && target.closest ? target.closest('[data-isl-action]') : null;
+      if (actionBtn) {
+        var action = actionBtn.getAttribute('data-isl-action');
+        if (action === 'play') {
+          var paused = shell.classList.toggle('is-paused');
+          actionBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+          renderTrack();
+        } else if (action === 'prev' && tracks.length) {
+          idx = (idx - 1 + tracks.length) % tracks.length;
+          renderTrack();
+        } else if (action === 'next' && tracks.length) {
+          idx = (idx + 1) % tracks.length;
+          renderTrack();
+        }
         e.stopPropagation();
         return;
       }

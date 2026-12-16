@@ -123,18 +123,39 @@ const navItems: Array<{ key: PageKey; label: string }> = [
         </nav>
 
         <div class="header-actions">
-          <div class="lang-switch" role="group" aria-label={t.nav.languageLabel}>
-            {LOCALES.map((loc) => (
-              <a
-                class="lang-btn"
-                href={routeFor(loc, page)}
-                hreflang={HTML_LANG[loc]}
-                aria-current={loc === locale ? 'true' : undefined}
-                title={LOCALE_LABELS[loc].name}
-              >
-                {LOCALE_LABELS[loc].short}
-              </a>
-            ))}
+          <div class="lang-dropdown" id="lang-dropdown">
+            <button
+              type="button"
+              class="lang-trigger"
+              id="lang-trigger"
+              aria-haspopup="menu"
+              aria-expanded="false"
+              aria-controls="lang-menu"
+              aria-label={t.nav.languageLabel}
+              title={LOCALE_LABELS[locale].name}
+            >
+              <Icon name="globe" size={15} />
+              <span>{LOCALE_LABELS[locale].short}</span>
+              <Icon name="chevron-down" size={13} class="lang-chev" />
+            </button>
+            <div class="lang-menu" id="lang-menu" role="menu" aria-label={t.nav.languageLabel} hidden>
+              {LOCALES.map((loc) => (
+                <a
+                  class="lang-option"
+                  role="menuitem"
+                  href={routeFor(loc, page)}
+                  hreflang={HTML_LANG[loc]}
+                  aria-current={loc === locale ? 'true' : undefined}
+                >
+                  <span>{LOCALE_LABELS[loc].name}</span>
+                  {loc === locale && (
+                    <span class="lang-option-check">
+                      <Icon name="check" size={14} />
+                    </span>
+                  )}
+                </a>
+              ))}
+            </div>
           </div>
 
           <button
@@ -271,6 +292,34 @@ const navItems: Array<{ key: PageKey; label: string }> = [
             try {
               localStorage.setItem('sonivitra-theme', next);
             } catch (_) {}
+          });
+        }
+
+        var langDrop = document.getElementById('lang-dropdown');
+        var langBtn = document.getElementById('lang-trigger');
+        var langMenu = document.getElementById('lang-menu');
+        if (langDrop && langBtn && langMenu) {
+          var closeLang = function () {
+            langDrop.classList.remove('is-open');
+            langMenu.hidden = true;
+            langBtn.setAttribute('aria-expanded', 'false');
+          };
+          langBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            var open = langDrop.classList.toggle('is-open');
+            langMenu.hidden = !open;
+            langBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          });
+          document.addEventListener('click', function (e) {
+            if (langDrop.classList.contains('is-open') && !langDrop.contains(e.target)) {
+              closeLang();
+            }
+          });
+          document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && langDrop.classList.contains('is-open')) {
+              closeLang();
+              langBtn.focus();
+            }
           });
         }
 
