@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="36" y1="24" x2="476" y2="488" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5393FF"/>
+      <stop offset="46%" stop-color="#2125CB"/>
+      <stop offset="100%" stop-color="#6B10D8"/>
+    </linearGradient>
+    <linearGradient id="sheenTop" x1="0" y1="0" x2="440" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9AC6FF" stop-opacity="0.46"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.04"/>
+    </linearGradient>
+    <linearGradient id="sheenBot" x1="160" y1="480" x2="512" y2="210" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8A34FF" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#4A17CC" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="rim" x1="40" y1="16" x2="472" y2="496" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A8CEFF" stop-opacity="0.8"/>
+      <stop offset="50%" stop-color="#7B7CFF" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#B06BFF" stop-opacity="0.65"/>
+    </linearGradient>
+    <clipPath id="squircle">
+      <rect width="512" height="512" rx="96"/>
+    </clipPath>
+    <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#0E0A48" flood-opacity="0.34"/>
+    </filter>
+  </defs>
+
+  <g clip-path="url(#squircle)">
+    <rect width="512" height="512" fill="url(#bg)"/>
+    <path d="M-24 -24H482C368 78 214 134 102 152C44 162 4 196 -24 236Z" fill="url(#sheenTop)"/>
+    <path d="M536 146C468 310 342 406 84 536H536Z" fill="url(#sheenBot)"/>
+  </g>
+  <rect x="4" y="4" width="504" height="504" rx="92" stroke="url(#rim)" stroke-width="8"/>
+
+  <!-- White S with equalizer bars at both ends -->
+  <g filter="url(#softShadow)" fill="#FFFFFF">
+    <!-- Main S ribbon -->
+    <path d="M321 124C299 102 266 94 232 98C164 106 118 148 122 198C126 244 166 268 232 282C290 294 316 308 316 330C316 352 288 366 250 366C216 366 188 352 172 332C160 318 142 322 132 334C121 348 122 368 136 384C162 414 206 426 256 424C334 420 388 378 386 322C384 268 342 242 266 226C210 214 194 202 194 184C194 164 218 150 250 150C278 150 298 160 312 176C325 190 346 188 356 174C366 160 362 138 346 126Z"/>
+    <!-- Top-right equalizer tips -->
+    <rect x="310" y="138" width="22" height="54" rx="11"/>
+    <rect x="336" y="118" width="22" height="74" rx="11"/>
+    <rect x="362" y="98" width="22" height="90" rx="11"/>
+    <path d="M310 166C322 194 378 196 384 162V176C384 196 364 204 344 202C322 200 306 188 298 176Z"/>
+    <!-- Bottom-left equalizer tips -->
+    <rect x="128" y="334" width="22" height="60" rx="11"/>
+    <rect x="154" y="316" width="22" height="82" rx="11"/>
+    <rect x="180" y="302" width="22" height="92" rx="11"/>
+  </g>
+</svg>

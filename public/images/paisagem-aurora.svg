@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="700" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#151038"/>
+      <stop offset="55%" stop-color="#462A78"/>
+      <stop offset="100%" stop-color="#E07E9C"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="1088" cy="640" r="448" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFC28A" stop-opacity="0.78"/>
+      <stop offset="55%" stop-color="#FFC28A" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FFC28A" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="water" x1="0" y1="700" x2="0" y2="1000" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B2866"/>
+      <stop offset="100%" stop-color="#140F2E"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sky -->
+  <rect width="1600" height="704" fill="url(#sky)"/>
+
+  <!-- Fixed stars from scenery.rs -->
+  <g fill="#FFFFFF" opacity="0.72">
+    <circle cx="128" cy="120" r="2.2"/>
+    <circle cx="304" cy="280" r="1.7"/>
+    <circle cx="496" cy="80" r="1.9"/>
+    <circle cx="704" cy="200" r="1.5"/>
+    <circle cx="912" cy="100" r="2.1"/>
+    <circle cx="1328" cy="160" r="1.7"/>
+    <circle cx="1488" cy="60" r="2.2"/>
+    <circle cx="1152" cy="300" r="1.4"/>
+  </g>
+
+  <!-- Low sun & glow -->
+  <ellipse cx="1088" cy="640" rx="448" ry="420" fill="url(#sunGlow)"/>
+  <circle cx="1088" cy="640" r="70" fill="#FFE1B8"/>
+
+  <!-- Far mountain ridge -->
+  <polygon fill="#5A3A7E" points="0,708 0,520 192,400 384,500 608,340 800,480 960,430 1248,560 1440,450 1600,530 1600,708"/>
+
+  <!-- Near mountain ridge -->
+  <polygon fill="#2E1F52" points="0,708 0,600 160,540 320,620 528,500 720,640 1056,600 1312,660 1472,570 1600,620 1600,708"/>
+
+  <!-- Water -->
+  <rect y="700" width="1600" height="300" fill="url(#water)"/>
+
+  <!-- Sun reflection lines on water -->
+  <g fill="#FFC28A">
+    <rect x="832" y="724" width="512" height="4" rx="2" opacity="0.55"/>
+    <rect x="912" y="760" width="352" height="4" rx="2" opacity="0.45"/>
+    <rect x="976" y="802" width="224" height="4" rx="2" opacity="0.35"/>
+    <rect x="1024" y="850" width="128" height="4" rx="2" opacity="0.25"/>
+  </g>
+</svg>

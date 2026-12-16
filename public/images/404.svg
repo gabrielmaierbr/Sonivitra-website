@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 156" fill="none">
+  <rect x="1" y="1" width="418" height="154" rx="18" fill="#171824" fill-opacity="0.92" stroke="#373654" stroke-width="1.5"/>
+  <!-- Empty album cover placeholder -->
+  <rect x="18" y="20" width="116" height="116" rx="14" fill="#21222C" stroke="#2D2E38"/>
+  <path d="M88 56V94.5C88 99.2 83.8 103 78.5 103C73.2 103 69 99.2 69 94.5C69 89.8 73.2 86 78.5 86C80.5 86 82.4 86.6 84 87.6V64L64 68.5V99.5C64 104.2 59.8 108 54.5 108C49.2 108 45 104.2 45 99.5C45 94.8 49.2 91 54.5 91C56.5 91 58.4 91.6 60 92.6V61.5L88 56Z" fill="#A9AABC" opacity="0.45"/>
+  <!-- 404 track title & muted status -->
+  <text x="152" y="54" fill="#FFFFFF" font-family="Segoe UI Variable Display, Segoe UI, system-ui, sans-serif" font-size="22" font-weight="700">404</text>
+  <text x="152" y="78" fill="#A9AABC" font-family="Segoe UI Variable Text, Segoe UI, system-ui, sans-serif" font-size="14">— · —</text>
+  <!-- Flat idle spectrum bars -->
+  <g fill="#C6B4FF" opacity="0.28">
+    <rect x="152" y="108" width="7" height="4" rx="2"/>
+    <rect x="164" y="108" width="7" height="4" rx="2"/>
+    <rect x="176" y="108" width="7" height="4" rx="2"/>
+    <rect x="188" y="108" width="7" height="4" rx="2"/>
+    <rect x="200" y="108" width="7" height="4" rx="2"/>
+    <rect x="212" y="108" width="7" height="4" rx="2"/>
+    <rect x="224" y="108" width="7" height="4" rx="2"/>
+    <rect x="236" y="108" width="7" height="4" rx="2"/>
+    <rect x="248" y="108" width="7" height="4" rx="2"/>
+    <rect x="260" y="108" width="7" height="4" rx="2"/>
+    <rect x="272" y="108" width="7" height="4" rx="2"/>
+    <rect x="284" y="108" width="7" height="4" rx="2"/>
+    <rect x="296" y="108" width="7" height="4" rx="2"/>
+    <rect x="308" y="108" width="7" height="4" rx="2"/>
+    <rect x="320" y="108" width="7" height="4" rx="2"/>
+    <rect x="332" y="108" width="7" height="4" rx="2"/>
+    <rect x="344" y="108" width="7" height="4" rx="2"/>
+    <rect x="356" y="108" width="7" height="4" rx="2"/>
+    <rect x="368" y="108" width="7" height="4" rx="2"/>
+    <rect x="380" y="108" width="7" height="4" rx="2"/>
+  </g>
+  <!-- Empty progress bar -->
+  <rect x="152" y="128" width="236" height="4" rx="2" fill="#2D2E38"/>
+</svg>
