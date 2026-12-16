@@ -1,13 +1,69 @@
 ---
+import '../styles/aurora.css';
 ---
+
 <!doctype html>
-<html lang="pt-BR">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Sonivitra</title>
+    <meta
+      name="description"
+      content="Native music widgets, dynamic islands, synchronized lyrics, and real-time audio spectrum for Windows 11."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="alternate" hreflang="pt-BR" href="https://sonivitra.gmaier.com.br/pt/" />
+    <link rel="alternate" hreflang="en" href="https://sonivitra.gmaier.com.br/en/" />
+    <link rel="alternate" hreflang="es" href="https://sonivitra.gmaier.com.br/es/" />
+    <link rel="alternate" hreflang="x-default" href="https://sonivitra.gmaier.com.br/" />
+    <script is:inline>
+      (function () {
+        var langs = navigator.languages || [navigator.language || 'en'];
+        var target = '/en/';
+        for (var i = 0; i < langs.length; i++) {
+          var l = String(langs[i]).toLowerCase();
+          if (l.indexOf('pt') === 0) {
+            target = '/pt/';
+            break;
+          }
+          if (l.indexOf('es') === 0) {
+            target = '/es/';
+            break;
+          }
+          if (l.indexOf('en') === 0) {
+            target = '/en/';
+            break;
+          }
+        }
+        window.location.replace(target);
+      })();
+    </script>
+    <noscript>
+      <meta http-equiv="refresh" content="0; url=/pt/" />
+    </noscript>
   </head>
   <body>
-    <main>Sonivitra</main>
+    <main class="container" style="display:flex;align-items:center;justify-content:center;min-height:100dvh;">
+      <div class="panel" style="text-align:center;max-width:440px;width:100%;">
+        <img
+          src="/images/simbolo-v4.png"
+          alt="Sonivitra"
+          width="56"
+          height="56"
+          style="margin:0 auto 14px;border-radius:12px;"
+        />
+        <h1 style="font-size:1.6rem;margin-bottom:8px;">Sonivitra</h1>
+        <p style="color:var(--text-2);font-size:0.94rem;margin-bottom:20px;">
+          Choose your language · Escolha seu idioma · Elige tu idioma
+        </p>
+        <div class="btn-row" style="justify-content:center;">
+          <a class="btn btn-primary" href="/pt/">Português (Brasil)</a>
+          <a class="btn btn-secondary" href="/en/">English</a>
+          <a class="btn btn-secondary" href="/es/">Español</a>
+        </div>
+      </div>
+    </main>
   </body>
 </html>

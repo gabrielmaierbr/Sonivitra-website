@@ -10,7 +10,6 @@ const IMAGES_DIR = path.join(PUBLIC_DIR, 'images');
 await fs.mkdir(IMAGES_DIR, { recursive: true });
 
 const symbolPath = path.join(BRAND_DIR, 'simbolo.png');
-const icoPath = path.join(BRAND_DIR, 'Sonivitra.ico');
 
 // 1. Build lightweight multi-size favicon.ico (16, 32, 48 PNG-in-ICO)
 async function buildIco(srcPath, sizes) {
