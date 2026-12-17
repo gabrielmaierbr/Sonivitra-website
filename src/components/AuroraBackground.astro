@@ -126,15 +126,14 @@
     var ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    // 1.5 cm at standard 96 CSS DPI ≈ 56.7 px
-    var RADIUS = 58;
-    var SPACING = 22;
+    var RADIUS = 36;
+    var SPACING = 16;
 
     var w = 0;
     var h = 0;
+    var rectLeft = 0;
+    var rectTop = 0;
     var dpr = 1;
-    var mouseX = -999;
-    var mouseY = -999;
     var curX = -999;
     var curY = -999;
     var active = 0;
@@ -142,9 +141,12 @@
     var particles = [];
 
     function resize() {
+      var rect = canvas.getBoundingClientRect();
+      rectLeft = rect.left;
+      rectTop = rect.top;
       dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = window.innerWidth;
-      h = window.innerHeight;
+      w = rect.width;
+      h = rect.height;
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -176,12 +178,8 @@
       'pointermove',
       function (e) {
         if (e.pointerType === 'touch') return;
-        mouseX = e.clientX;
-        mouseY = e.clientY;
-        if (curX < -500) {
-          curX = mouseX;
-          curY = mouseY;
-        }
+        curX = e.clientX - rectLeft;
+        curY = e.clientY - rectTop;
         targetActive = 1;
       },
       { passive: true }
@@ -197,9 +195,7 @@
       var t = (now - start) * 0.001;
       var light = isLight();
 
-      curX += (mouseX - curX) * 0.24;
-      curY += (mouseY - curY) * 0.24;
-      active += (targetActive - active) * 0.12;
+      active += (targetActive - active) * 0.18;
 
       ctx.clearRect(0, 0, w, h);
 
