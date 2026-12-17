@@ -67,7 +67,7 @@ export function alternateLinks(page: PageKey, siteOrigin: string): Array<{ hrefl
   }));
   list.push({
     hreflang: 'x-default',
-    href: `${base}/`,
+    href: `${base}${ROUTE_MAP.en[page]}`,
   });
   return list;
 }

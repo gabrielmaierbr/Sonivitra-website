@@ -2,6 +2,13 @@
 import { Image } from 'astro:assets';
 import '../styles/aurora.css';
 import simboloImg from '../assets/simbolo-v4.png';
+
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') ?? 'https://sonivitra.gmaier.com.br';
+const rootUrl = `${siteOrigin}/`;
+const ptUrl = `${siteOrigin}/pt/`;
+const enUrl = `${siteOrigin}/en/`;
+const esUrl = `${siteOrigin}/es/`;
+const ogImageUrl = `${siteOrigin}/og-en.png`;
 ---
 
 <!doctype html>
@@ -12,62 +19,146 @@ import simboloImg from '../assets/simbolo-v4.png';
     <title>Sonivitra</title>
     <meta
       name="description"
-      content="Native music widgets, dynamic islands, synchronized lyrics, and real-time audio spectrum for Windows 10 & 11."
+      content="Native Rust music widgets, dynamic islands, synchronized lyrics, and real-time audio spectrum for Windows 10 & 11."
     />
+    <meta name="theme-color" content="#161722" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#ECEAF5" media="(prefers-color-scheme: light)" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
-    <link rel="alternate" hreflang="pt-BR" href="https://sonivitra.gmaier.com.br/pt/" />
-    <link rel="alternate" hreflang="en" href="https://sonivitra.gmaier.com.br/en/" />
-    <link rel="alternate" hreflang="es" href="https://sonivitra.gmaier.com.br/es/" />
-    <link rel="alternate" hreflang="x-default" href="https://sonivitra.gmaier.com.br/" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="alternate" hreflang="pt-BR" href={ptUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="es" href={esUrl} />
+    <link rel="alternate" hreflang="x-default" href={enUrl} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Sonivitra" />
+    <meta property="og:url" content={rootUrl} />
+    <meta property="og:title" content="Sonivitra" />
+    <meta
+      property="og:description"
+      content="Native Rust music widgets, dynamic islands, synchronized lyrics, and real-time audio spectrum for Windows 10 & 11."
+    />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Sonivitra" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Sonivitra" />
+    <meta
+      name="twitter:description"
+      content="Native Rust music widgets, dynamic islands, synchronized lyrics, and real-time audio spectrum for Windows 10 & 11."
+    />
+    <meta name="twitter:image" content={ogImageUrl} />
+
     <script is:inline>
-      (function () {
-        var langs = navigator.languages || [navigator.language || 'en'];
-        var target = '/en/';
-        for (var i = 0; i < langs.length; i++) {
-          var l = String(langs[i]).toLowerCase();
-          if (l.indexOf('pt') === 0) {
+      (() => {
+        const matchLang = (code) => {
+          const c = String(code || '').toLowerCase();
+          if (c.startsWith('pt')) return '/pt/';
+          if (c.startsWith('es')) return '/es/';
+          return null;
+        };
+
+        // 1. Primary OS/browser locale (Intl effective locale + navigator.language)
+        let intlLocale = '';
+        let tz = '';
+        try {
+          const opts = Intl.DateTimeFormat().resolvedOptions();
+          intlLocale = opts.locale || '';
+          tz = (opts.timeZone || '').toLowerCase();
+        } catch {
+          // Ignore Intl errors on legacy engines
+        }
+
+        let target = matchLang(intlLocale) || matchLang(navigator.language);
+
+        // 2. Local region via OS timezone (100% local, zero IP/GPS/cookies)
+        if (!target && tz) {
+          const ptZones = new Set([
+            'america/sao_paulo', 'america/fortaleza', 'america/recife', 'america/bahia',
+            'america/belem', 'america/maceio', 'america/araguaina', 'america/santarem',
+            'america/manaus', 'america/cuiaba', 'america/campo_grande', 'america/boa_vista',
+            'america/porto_velho', 'america/rio_branco', 'america/eirunepe', 'america/noronha',
+            'europe/lisbon', 'atlantic/azores', 'atlantic/madeira', 'portugal',
+            'africa/luanda', 'africa/maputo', 'atlantic/cape_verde', 'africa/bissau',
+            'africa/sao_tome', 'asia/dili',
+          ]);
+          const esZones = new Set([
+            'europe/madrid', 'atlantic/canary', 'africa/ceuta',
+            'america/mexico_city', 'america/cancun', 'america/merida', 'america/monterrey',
+            'america/matamoros', 'america/chihuahua', 'america/ciudad_juarez', 'america/ojinaga',
+            'america/mazatlan', 'america/bahia_banderas', 'america/hermosillo', 'america/tijuana',
+            'america/buenos_aires', 'america/cordoba', 'america/mendoza', 'america/jujuy',
+            'america/catamarca', 'america/rosario',
+            'america/bogota', 'america/lima', 'america/santiago', 'pacific/easter',
+            'america/montevideo', 'america/asuncion', 'america/la_paz', 'america/guayaquil',
+            'pacific/galapagos', 'america/caracas',
+            'america/costa_rica', 'america/panama', 'america/guatemala', 'america/el_salvador',
+            'america/tegucigalpa', 'america/managua', 'america/havana', 'america/santo_domingo',
+            'america/puerto_rico',
+          ]);
+
+          if (tz.startsWith('brazil/') || ptZones.has(tz)) {
             target = '/pt/';
-            break;
-          }
-          if (l.indexOf('es') === 0) {
+          } else if (
+            tz.startsWith('america/argentina/') ||
+            tz.startsWith('mexico/') ||
+            tz.startsWith('chile/') ||
+            esZones.has(tz)
+          ) {
             target = '/es/';
-            break;
-          }
-          if (l.indexOf('en') === 0) {
-            target = '/en/';
-            break;
           }
         }
-        window.location.replace(target);
+
+        // 3. Secondary preferred languages in navigator.languages (e.g. ["en-US", "pt-BR"])
+        if (!target && Array.isArray(navigator.languages)) {
+          for (let i = 0; i < navigator.languages.length; i++) {
+            const matched = matchLang(navigator.languages[i]);
+            if (matched) {
+              target = matched;
+              break;
+            }
+          }
+        }
+
+        // 4. Global fallback
+        if (!target) {
+          target = '/en/';
+        }
+
+        window.location.replace(target + window.location.search + window.location.hash);
       })();
     </script>
-    <noscript>
-      <meta http-equiv="refresh" content="0; url=/pt/" />
-    </noscript>
   </head>
   <body>
-    <main class="container" style="display:flex;align-items:center;justify-content:center;min-height:100dvh;">
-      <div class="panel" style="text-align:center;max-width:440px;width:100%;">
-        <Image
-          src={simboloImg}
-          alt="Sonivitra"
-          width={56}
-          height={56}
-          densities={[1, 2]}
-          loading="eager"
-          style="margin:0 auto 14px;border-radius:12px;"
-        />
-        <h1 style="font-size:1.6rem;margin-bottom:8px;">Sonivitra</h1>
-        <p style="color:var(--text-2);font-size:0.94rem;margin-bottom:20px;">
-          Choose your language · Escolha seu idioma · Elige tu idioma
-        </p>
-        <div class="btn-row" style="justify-content:center;">
-          <a class="btn btn-primary" href="/pt/">Português (Brasil)</a>
-          <a class="btn btn-secondary" href="/en/">English</a>
-          <a class="btn btn-secondary" href="/es/">Español</a>
+    <noscript>
+      <main class="container" style="display:flex;align-items:center;justify-content:center;min-height:100dvh;">
+        <div class="panel" style="text-align:center;max-width:440px;width:100%;">
+          <Image
+            src={simboloImg}
+            alt="Sonivitra"
+            width={56}
+            height={56}
+            densities={[1, 2]}
+            loading="eager"
+            style="margin:0 auto 14px;border-radius:12px;"
+          />
+          <h1 style="font-size:1.6rem;margin-bottom:8px;">Sonivitra</h1>
+          <p style="color:var(--text-2);font-size:0.94rem;margin-bottom:20px;">
+            Choose your language · Escolha seu idioma · Elige tu idioma
+          </p>
+          <div class="btn-row" style="justify-content:center;">
+            <a class="btn btn-primary" href="/en/">English</a>
+            <a class="btn btn-secondary" href="/es/">Español</a>
+            <a class="btn btn-secondary" href="/pt/">Português (Brasil)</a>
+          </div>
         </div>
-      </div>
-    </main>
+      </main>
+    </noscript>
   </body>
 </html>
