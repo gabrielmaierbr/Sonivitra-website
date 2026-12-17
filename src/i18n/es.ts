@@ -358,7 +358,6 @@ export const es: SiteDictionary = {
         intro: 'Comparte un widget o isla completa en un solo archivo .rs, sin instalar Rust.',
         items: [
           { label: 'Solo datos', text: 'Lee únicamente constantes pub const. Código ejecutable o campos desconocidos se rechazan.' },
-          { label: 'Versiones 1 a 3', text: 'v1: diseño e isla; v2: efectos FX_*; v3: capas, giro, aleatorio/repetir e imagen/GIF en base64.' },
           { label: 'Privacidad', text: 'No guarda apps, monitores, atajos ni rutas locales.' },
         ],
         code: `// Ejemplo mínimo (.rs)

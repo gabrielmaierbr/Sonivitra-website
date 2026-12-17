@@ -358,7 +358,6 @@ export const en: SiteDictionary = {
         intro: 'Share a complete widget or island in one .rs text file — no Rust toolchain required.',
         items: [
           { label: 'Data only', text: 'Parses declarative pub const fields only. Executable code or unknown keys are rejected.' },
-          { label: 'Versions 1–3', text: 'v1: layout & island; v2: FX_* effects; v3: layers, rotation, shuffle/repeat, and base64 images/GIFs.' },
           { label: 'Private by default', text: 'Never stores app names, monitor IDs, hotkeys, or local paths.' },
         ],
         code: `// Minimal example (.rs)

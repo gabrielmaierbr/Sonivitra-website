@@ -65,7 +65,9 @@ const sp = t.stylesPage;
         </div>
 
         <label class="search-box">
-          <Icon name="search" size={16} class="search-icon" />
+          <span class="search-icon" aria-hidden="true">
+            <Icon name="search" size={16} />
+          </span>
           <input
             type="search"
             id="style-search"
@@ -214,6 +216,9 @@ const sp = t.stylesPage;
 
       if (countEl) countEl.textContent = String(shown);
       if (emptyEl) emptyEl.hidden = shown > 0;
+      if (typeof window.__sonivitraReveal === 'function') {
+        window.__sonivitraReveal();
+      }
     }
 
     tabs.forEach(function (tab) {
@@ -370,6 +375,10 @@ const sp = t.stylesPage;
   .search-icon {
     position: absolute;
     left: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: inline-flex;
+    align-items: center;
     color: var(--text-3);
     pointer-events: none;
   }
