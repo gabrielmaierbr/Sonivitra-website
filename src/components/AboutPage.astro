@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import Icon from './Icon.astro';
+import simboloImg from '../assets/simbolo-v4.png';
 import { getDictionary, type Locale } from '../i18n';
 
 interface Props {
@@ -24,11 +26,12 @@ const ap = t.aboutPage;
     <!-- License -->
     <article class="panel">
       <div class="about-brand-row">
-        <img
-          src="/images/simbolo-v4.png"
+        <Image
+          src={simboloImg}
           alt="Sonivitra"
-          width="52"
-          height="52"
+          width={52}
+          height={52}
+          densities={[1, 2]}
           style="border-radius:12px;"
         />
         <div>

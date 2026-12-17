@@ -62,7 +62,6 @@ export interface SiteDictionary {
     }>;
     lyricsKicker: string;
     lyricsTitle: string;
-    lyricsLead: string;
     lyricsPoints: Array<{ title: string; text: string }>;
     lyricsProvidersLabel: string;
     lyricsDemoSyllableLabel: string;
@@ -92,14 +91,12 @@ export interface SiteDictionary {
     faqTitle: string;
     faq: Array<{ q: string; a: string }>;
     ctaTitle: string;
-    ctaLead: string;
     ctaDownload: string;
     ctaReleases: string;
     ctaSmartScreenTitle: string;
     ctaSmartScreenText: string;
     ctaVerifyLabel: string;
     ctaShaLabel: string;
-    ctaPlatform: string;
     copySha: string;
     copiedSha: string;
   };
@@ -120,34 +117,6 @@ export interface SiteDictionary {
     howToImportTitle: string;
     howToImportText: string;
     howToImportLink: string;
-  };
-  downloadPage: {
-    kicker: string;
-    title: string;
-    lead: string;
-    latestLabel: string;
-    downloadZip: string;
-    downloadSig: string;
-    downloadSums: string;
-    viewOnGithub: string;
-    versionLabel: string;
-    dateLabel: string;
-    sizeLabel: string;
-    shaLabel: string;
-    verifyTitle: string;
-    verifyHint: string;
-    reqTitle: string;
-    reqItems: Array<{ label: string; value: string }>;
-    smartscreenTitle: string;
-    smartscreenLead: string;
-    smartscreenSteps: string[];
-    smartscreenCaption: string;
-    stepsTitle: string;
-    steps: Array<{ title: string; text: string }>;
-    notesTitle: string;
-    allChangelog: string;
-    limitsTitle: string;
-    limits: string[];
   };
   changelogPage: {
     kicker: string;

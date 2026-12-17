@@ -3,7 +3,6 @@ export type Locale = 'pt' | 'en' | 'es';
 export type PageKey =
   | 'home'
   | 'styles'
-  | 'download'
   | 'changelog'
   | 'guide'
   | 'privacy'
@@ -33,7 +32,6 @@ export const ROUTE_MAP: Record<Locale, Record<PageKey, string>> = {
   pt: {
     home: '/pt/',
     styles: '/pt/estilos/',
-    download: '/pt/download/',
     changelog: '/pt/novidades/',
     guide: '/pt/guia/',
     privacy: '/pt/privacidade/',
@@ -42,7 +40,6 @@ export const ROUTE_MAP: Record<Locale, Record<PageKey, string>> = {
   en: {
     home: '/en/',
     styles: '/en/styles/',
-    download: '/en/download/',
     changelog: '/en/changelog/',
     guide: '/en/guide/',
     privacy: '/en/privacy/',
@@ -51,7 +48,6 @@ export const ROUTE_MAP: Record<Locale, Record<PageKey, string>> = {
   es: {
     home: '/es/',
     styles: '/es/estilos/',
-    download: '/es/descargar/',
     changelog: '/es/novedades/',
     guide: '/es/guia/',
     privacy: '/es/privacidad/',

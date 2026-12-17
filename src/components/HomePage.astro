@@ -1,7 +1,9 @@
 ---
+import { Image } from 'astro:assets';
 import DynamicIsland from './DynamicIsland.astro';
 import Icon from './Icon.astro';
 import PresetPreview from './PresetPreview.astro';
+import simboloImg from '../assets/simbolo-v4.png';
 import { getFeaturedPresets, getShowcasePresets } from '../data/presets';
 import { formatBytes, formatDate, getLatestRelease } from '../data/releases';
 import { getDictionary, routeFor, type Locale } from '../i18n';
@@ -96,7 +98,7 @@ const psCommand = `Get-FileHash .\\${zipName} -Algorithm SHA256`;
           </div>
 
           <div class="tb-tray">
-            <img src="/images/simbolo-v4.png" alt="" width="14" height="14" class="tb-tray-icon" />
+            <Image src={simboloImg} alt="" width={14} height={14} densities={[1, 2]} class="tb-tray-icon" />
             <span>20:52</span>
           </div>
         </div>
@@ -109,7 +111,7 @@ const psCommand = `Get-FileHash .\\${zipName} -Algorithm SHA256`;
         <Icon name="palette" size={17} />
         <span>{h.heroCtaStyles}</span>
       </a>
-      <a class="btn btn-primary" href={routeFor(locale, 'download')}>
+      <a class="btn btn-primary" href={routeFor(locale, 'home')} data-scroll-target="download">
         <Icon name="windows" size={16} />
         <span>{h.heroCtaDownload}</span>
       </a>
@@ -146,8 +148,7 @@ const psCommand = `Get-FileHash .\\${zipName} -Algorithm SHA256`;
   <div class="container lyrics-grid">
     <div>
       <div class="kicker">{h.lyricsKicker}</div>
-      <h2 class="section-title">{h.lyricsTitle}</h2>
-      <p class="section-lead" style="margin-bottom:22px;">{h.lyricsLead}</p>
+      <h2 class="section-title" style="margin-bottom:22px;">{h.lyricsTitle}</h2>
 
       <div class="option-block">
         {h.lyricsPoints.map((pt) => (
@@ -334,13 +335,13 @@ const psCommand = `Get-FileHash .\\${zipName} -Algorithm SHA256`;
 </section>
 
 <!-- 9. Enriched Download Section (Aurora focal card + Windows 11 icon + right-aligned CTA + nested verification) -->
-<section class="section">
+<section class="section" id="download">
   <div class="container">
     <div class="dl-focal">
       <div class="dl-focal-top">
         <div class="dl-focal-brand">
           <div class="dl-app-tile">
-            <img src="/images/simbolo-v4.png" alt="Sonivitra" width="52" height="52" />
+            <Image src={simboloImg} alt="Sonivitra" width={52} height={52} densities={[1, 2]} />
           </div>
           <div>
             <div class="dl-focal-badges">
@@ -348,7 +349,6 @@ const psCommand = `Get-FileHash .\\${zipName} -Algorithm SHA256`;
               <span class="badge badge-neutral">{releaseDate}</span>
             </div>
             <h2 class="dl-focal-title">{h.ctaTitle}</h2>
-            <p class="dl-focal-sub">{h.ctaLead}</p>
           </div>
         </div>
 

@@ -815,6 +815,65 @@ html.reveal-ready [data-reveal].is-visible {
   border-color: var(--accent-border);
 }
 
+/* Vibrant header Download CTA (to the right of theme toggle) */
+.header-download-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 138px;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: 7px;
+  font-family: var(--font-body);
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(135deg, #8c5bff 0%, #6354ff 52%, #38bdf8 100%);
+  background-size: 160% 160%;
+  background-position: 0% 50%;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow:
+    0 4px 16px rgba(114, 86, 255, 0.36),
+    0 0 0 1px rgba(139, 92, 246, 0.2);
+  white-space: nowrap;
+  flex-shrink: 0;
+  overflow: hidden;
+  transition:
+    transform 180ms cubic-bezier(0.22, 1.25, 0.36, 1),
+    background-position 320ms ease,
+    box-shadow 220ms ease,
+    filter 180ms ease;
+}
+
+.header-download-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.32) 50%, transparent 75%);
+  transform: translateX(-120%);
+  transition: transform 520ms ease;
+}
+
+.header-download-btn:hover {
+  color: #ffffff;
+  background-position: 100% 50%;
+  transform: translateY(-1.5px) scale(1.02);
+  filter: brightness(1.08);
+  box-shadow:
+    0 6px 24px rgba(124, 92, 255, 0.56),
+    0 0 22px rgba(56, 189, 248, 0.36);
+}
+
+.header-download-btn:hover::before {
+  transform: translateX(120%);
+}
+
+.header-download-btn:active {
+  transform: translateY(0) scale(0.99);
+}
+
 .mobile-menu-btn {
   display: none;
 }
@@ -979,7 +1038,8 @@ html.reveal-ready [data-reveal].is-visible {
 }
 
 @media (max-width: 760px) {
-  .main-nav {
+  .main-nav,
+  .header-download-btn {
     display: none;
   }
   .mobile-menu-btn {
