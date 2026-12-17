@@ -32,6 +32,7 @@ export interface SiteDictionary {
   islandDemo: {
     trackTitle: string;
     trackArtist: string;
+    lyricPrev: string;
     lyricLead: string;
     lyricActive: string;
     lyricNext: string;

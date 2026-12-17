@@ -30,8 +30,9 @@ export const en: SiteDictionary = {
     rights: 'Sonivitra',
   },
   islandDemo: {
-    trackTitle: 'Horizonte',
-    trackArtist: 'Lia Vértice',
+    trackTitle: 'Horizon',
+    trackArtist: 'Lia Vertex',
+    lyricPrev: 'Violet light across the glass',
     lyricLead: 'Let the morning ',
     lyricActive: 'rise',
     lyricNext: 'while the rhythm fills the room',
@@ -42,12 +43,12 @@ export const en: SiteDictionary = {
   },
   pages: {
     home: {
-      title: 'Sonivitra — Music widgets & dynamic island for Windows',
+      title: 'Sonivitra',
       description: 'Independent desktop widgets, dynamic islands, real-time audio spectrum, and syllable-synced lyrics for Windows 10 & 11. Lightweight, free, and zero tracking.',
     },
     styles: {
       title: 'Built-in styles — Sonivitra',
-      description: 'Explore all 72 official widget and dynamic island styles in Sonivitra and download any .rs file.',
+      description: 'Explore over 70 official widget and dynamic island styles in Sonivitra and download any .rs file.',
     },
     changelog: {
       title: 'Changelog — Sonivitra',
@@ -72,7 +73,7 @@ export const en: SiteDictionary = {
     heroTitleAccent: 'on Windows',
     heroLead: 'Independent widgets, dynamic islands, real-time spectrum, and syllable-synced lyrics.',
     heroCtaDownload: 'Download for Windows',
-    heroCtaStyles: 'Browse 72 styles',
+    heroCtaStyles: 'Over 70 styles',
     heroMeta: 'Free · Open source · ZIP',
     highlightsTitle: 'Built for your Windows',
     highlightsLead: 'Right on your screen, genuinely light, and completely local.',
@@ -142,8 +143,8 @@ export const en: SiteDictionary = {
     lyricsProvidersLabel: 'Credits:',
     lyricsDemoSyllableLabel: 'By syllable',
     lyricsDemoRomanLabel: 'Original + romanization',
-    stylesTitle: '72 built-in styles and visual editor',
-    stylesLead: '36 widgets and 36 islands across four groups. Tweak any preset or build your own.',
+    stylesTitle: 'Over 70 built-in styles and visual editor',
+    stylesLead: 'Widgets and islands across four groups. Tweak any preset or build your own.',
     stylesEditorTitle: 'Visual editor',
     stylesEditorText: 'Drag and resize with snap guides, rotate parts, reorder layers, and customize every color.',
     stylesRsTitle: 'Share as .rs',
@@ -185,7 +186,7 @@ export const en: SiteDictionary = {
   stylesPage: {
     kicker: 'Official catalog',
     title: 'Built-in styles',
-    lead: '36 widgets and 36 islands bundled in the app. Hover islands to expand or download any .rs file.',
+    lead: 'Over 70 widgets and islands bundled in the app. Hover islands to expand or download any .rs file.',
     tabWidgets: 'Widgets',
     tabIslands: 'Dynamic islands',
     filterAll: 'All',

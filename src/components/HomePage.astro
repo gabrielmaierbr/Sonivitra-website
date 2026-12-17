@@ -47,7 +47,7 @@ const psCommand = `Get-FileHash .\\${zipName} -Algorithm SHA256`;
       <div class="desktop-canvas">
         {showcase.map((preset) => (
           <div class="desktop-widget-slot" title={preset.names[locale]}>
-            <PresetPreview preset={preset} mode="widget" idPrefix="hero" />
+            <PresetPreview preset={preset} locale={locale} mode="widget" idPrefix="hero" />
             <span class="slot-tag">{preset.names[locale]}</span>
           </div>
         ))}
@@ -60,8 +60,8 @@ const psCommand = `Get-FileHash .\\${zipName} -Algorithm SHA256`;
           <div class="tb-real">
             <span class="tb-art-sq"></span>
             <div class="tb-meta">
-              <span class="tb-title">Horizonte</span>
-              <span class="tb-artist">Lia Vértice</span>
+              <span class="tb-title">{t.islandDemo.trackTitle}</span>
+              <span class="tb-artist">{t.islandDemo.trackArtist}</span>
             </div>
             <span class="tb-bars"><i></i><i></i><i></i><i></i><i></i></span>
             <span class="tb-ctrls">
@@ -88,7 +88,7 @@ const psCommand = `Get-FileHash .\\${zipName} -Algorithm SHA256`;
           <div class="tb-real tb-real-ring">
             <span class="tb-art-ring"></span>
             <div class="tb-meta">
-              <span class="tb-title">Horizonte</span>
+              <span class="tb-title">{t.islandDemo.trackTitle}</span>
               <span class="tb-lyric">{t.islandDemo.collapsedLyric}</span>
             </div>
             <span class="tb-ctrls">
@@ -98,7 +98,15 @@ const psCommand = `Get-FileHash .\\${zipName} -Algorithm SHA256`;
           </div>
 
           <div class="tb-tray">
-            <Image src={simboloImg} alt="" width={14} height={14} densities={[1, 2]} class="tb-tray-icon" />
+            <Image
+              src={simboloImg}
+              alt=""
+              width={14}
+              height={14}
+              densities={[1, 2]}
+              class="tb-tray-icon"
+              loading="eager"
+            />
             <span>20:52</span>
           </div>
         </div>
@@ -176,7 +184,7 @@ const psCommand = `Get-FileHash .\\${zipName} -Algorithm SHA256`;
           <span>{h.lyricsDemoSyllableLabel}</span>
         </div>
         <div class="karaoke-lines" aria-hidden="true">
-          <p class="kl-prev">Luz violeta na janela</p>
+          <p class="kl-prev">{t.islandDemo.lyricPrev}</p>
           <p class="kl-active">
             <span class="kl-fill">{t.islandDemo.lyricLead}{t.islandDemo.lyricActive}</span>
           </p>
@@ -223,7 +231,7 @@ const psCommand = `Get-FileHash .\\${zipName} -Algorithm SHA256`;
           aria-hidden={idx >= featured.length ? 'true' : undefined}
         >
           <div class="marquee-preview">
-            <PresetPreview preset={preset} mode="widget" idPrefix={`mq${idx}`} />
+            <PresetPreview preset={preset} locale={locale} mode="widget" idPrefix={`mq${idx}`} />
           </div>
           <div class="marquee-foot">
             <span>{preset.names[locale]}</span>

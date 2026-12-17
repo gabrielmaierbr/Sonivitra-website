@@ -96,7 +96,7 @@ const sp = t.stylesPage;
           data-search={`${preset.names[locale].toLowerCase()} ${preset.key}`}
         >
           <div class="style-stage">
-            <PresetPreview preset={preset} mode="widget" idPrefix="gw" />
+            <PresetPreview preset={preset} locale={locale} mode="widget" idPrefix="gw" />
           </div>
           <div class="style-meta">
             <div class="style-info">
@@ -133,10 +133,10 @@ const sp = t.stylesPage;
         >
           <div class="style-stage style-stage-island">
             <div class="island-layer-collapsed">
-              <PresetPreview preset={preset} mode="island-collapsed" idPrefix="gic" />
+              <PresetPreview preset={preset} locale={locale} mode="island-collapsed" idPrefix="gic" />
             </div>
             <div class="island-layer-open">
-              <PresetPreview preset={preset} mode="island-open" idPrefix="gio" />
+              <PresetPreview preset={preset} locale={locale} mode="island-open" idPrefix="gio" />
             </div>
           </div>
           <div class="style-meta">

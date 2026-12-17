@@ -32,6 +32,7 @@ export const es: SiteDictionary = {
   islandDemo: {
     trackTitle: 'Horizonte',
     trackArtist: 'Lia Vértice',
+    lyricPrev: 'Luz violeta en la ventana',
     lyricLead: 'Deja que ',
     lyricActive: 'amanezca',
     lyricNext: 'mientras el ritmo llena el cuarto',
@@ -42,12 +43,12 @@ export const es: SiteDictionary = {
   },
   pages: {
     home: {
-      title: 'Sonivitra — Widgets de música e isla dinámica para Windows',
+      title: 'Sonivitra',
       description: 'Widgets independientes, islas dinámicas, espectro en tiempo real y letras por sílaba para Windows 10 y 11. Ligero, gratuito y sin rastreo.',
     },
     styles: {
       title: 'Estilos listos — Sonivitra',
-      description: 'Explora los 72 estilos oficiales de widgets e islas dinámicas de Sonivitra y descarga los archivos .rs.',
+      description: 'Explora más de 70 estilos oficiales de widgets e islas dinámicas de Sonivitra y descarga los archivos .rs.',
     },
     changelog: {
       title: 'Novedades — Sonivitra',
@@ -72,7 +73,7 @@ export const es: SiteDictionary = {
     heroTitleAccent: 'en Windows',
     heroLead: 'Widgets independientes, islas dinámicas, espectro en tiempo real y letras por sílaba.',
     heroCtaDownload: 'Descargar para Windows',
-    heroCtaStyles: 'Ver 72 estilos',
+    heroCtaStyles: 'Más de 70 estilos',
     heroMeta: 'Gratuito · Código abierto · ZIP',
     highlightsTitle: 'Hecho para tu Windows',
     highlightsLead: 'En tu pantalla, ligero en el sistema y 100% en tu PC.',
@@ -142,8 +143,8 @@ export const es: SiteDictionary = {
     lyricsProvidersLabel: 'Créditos:',
     lyricsDemoSyllableLabel: 'Por sílaba',
     lyricsDemoRomanLabel: 'Original + romanización',
-    stylesTitle: '72 estilos listos y editor visual',
-    stylesLead: '36 widgets y 36 islas en cuatro grupos. Ajusta cualquier detalle o crea el tuyo.',
+    stylesTitle: 'Más de 70 estilos listos y editor visual',
+    stylesLead: 'Widgets e islas en cuatro grupos. Ajusta cualquier detalle o crea el tuyo.',
     stylesEditorTitle: 'Editor avanzado',
     stylesEditorText: 'Mueve y redimensiona con guías, gira elementos, ordena capas y ajusta cada color.',
     stylesRsTitle: 'Comparte en .rs',
@@ -185,7 +186,7 @@ export const es: SiteDictionary = {
   stylesPage: {
     kicker: 'Catálogo oficial',
     title: 'Estilos listos',
-    lead: '36 widgets y 36 islas integrados en el programa. Pasa el ratón por las islas para abrirlas o descarga el archivo .rs.',
+    lead: 'Más de 70 widgets e islas integrados en el programa. Pasa el ratón por las islas para abrirlas o descarga el archivo .rs.',
     tabWidgets: 'Widgets',
     tabIslands: 'Islas dinámicas',
     filterAll: 'Todos',
