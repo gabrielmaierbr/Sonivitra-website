@@ -62,6 +62,9 @@ const navItems: Array<{ key: PageKey; label: string }> = [
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
+    {(page === 'home' || page === 'styles') && (
+      <link rel="preload" as="image" href="/images/paisagem-aurora.svg" fetchpriority="high" />
+    )}
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -446,7 +449,7 @@ const navItems: Array<{ key: PageKey; label: string }> = [
       })();
     </script>
 
-    <!-- Inertial smooth scrolling (Lenis), loaded dynamically on desktop fine-pointer devices -->
+    <!-- Inertial smooth scrolling (Lenis), deferred off the critical path until interaction or idle -->
     <script>
       import type LenisType from 'lenis';
 
@@ -454,6 +457,7 @@ const navItems: Array<{ key: PageKey; label: string }> = [
       const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const isFinePointer = window.matchMedia('(pointer: fine)').matches;
       let lenis: LenisType | null = null;
+      let lenisLoading = false;
       let pendingScrollId: string | null = null;
 
       function scrollToTarget(id: string): boolean {
@@ -467,7 +471,9 @@ const navItems: Array<{ key: PageKey; label: string }> = [
         return true;
       }
 
-      if (!prefersReduced && isFinePointer) {
+      function initLenis() {
+        if (prefersReduced || !isFinePointer || lenis || lenisLoading) return;
+        lenisLoading = true;
         import('lenis')
           .then(({ default: Lenis }) => {
             lenis = new Lenis({
@@ -484,8 +490,16 @@ const navItems: Array<{ key: PageKey; label: string }> = [
             }
           })
           .catch(() => {
-            // Fall back gracefully to native smooth scroll
+            lenisLoading = false;
           });
+      }
+
+      if (!prefersReduced && isFinePointer) {
+        const bootOnInteract = () => initLenis();
+        window.addEventListener('pointermove', bootOnInteract, { once: true, passive: true });
+        window.addEventListener('wheel', bootOnInteract, { once: true, passive: true });
+        window.addEventListener('pointerdown', bootOnInteract, { once: true, passive: true });
+        window.addEventListener('keydown', bootOnInteract, { once: true, passive: true });
       }
 
       // Clean-URL cross-page & same-page smooth scroll (e.g., Download -> #download on homepage)
@@ -529,6 +543,7 @@ const navItems: Array<{ key: PageKey; label: string }> = [
         }
         if (targetId && document.getElementById(targetId)) {
           pendingScrollId = targetId;
+          initLenis();
           requestAnimationFrame(() => {
             if (!lenis && pendingScrollId) {
               scrollToTarget(pendingScrollId);

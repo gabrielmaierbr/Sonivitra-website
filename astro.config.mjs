@@ -6,6 +6,7 @@ export default defineConfig({
   trailingSlash: 'always',
   build: {
     format: 'directory',
+    inlineStylesheets: 'always',
   },
   i18n: {
     defaultLocale: 'pt',
