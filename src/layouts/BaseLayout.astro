@@ -195,34 +195,44 @@ const navItems: Array<{ key: PageKey; label: string }> = [
             aria-expanded="false"
             aria-controls="mobile-drawer"
             aria-label={t.nav.menuOpen}
+            data-label-open={t.nav.menuOpen}
+            data-label-close={t.nav.menuClose}
           >
-            <Icon name="menu" size={18} />
+            <span class="ham-icon" aria-hidden="true">
+              <span class="ham-line ham-line-1"></span>
+              <span class="ham-line ham-line-2"></span>
+              <span class="ham-line ham-line-3"></span>
+            </span>
           </button>
         </div>
       </div>
     </header>
 
-    <div class="mobile-drawer" id="mobile-drawer" hidden>
-      <nav class="mobile-nav-list" aria-label="Mobile">
-        {navItems.map((item) => (
-          <a
-            class="nav-link"
-            href={routeFor(locale, item.key)}
-            aria-current={page === item.key ? 'page' : undefined}
-          >
-            {item.label}
-          </a>
-        ))}
-        <a
-          class="btn btn-primary"
-          style="width:100%;margin-top:8px;"
-          href={routeFor(locale, 'home')}
-          data-scroll-target="download"
-        >
-          <Icon name="download" size={16} />
-          <span>{t.nav.download}</span>
-        </a>
-      </nav>
+    <div class="mobile-backdrop" id="mobile-backdrop" data-open="false" aria-hidden="true"></div>
+    <div class="mobile-drawer" id="mobile-drawer" data-open="false" aria-hidden="true" inert>
+      <div class="mobile-drawer-clip">
+        <div class="mobile-drawer-surface">
+          <nav class="mobile-nav-list" aria-label="Mobile">
+            {navItems.map((item) => (
+              <a
+                class="nav-link"
+                href={routeFor(locale, item.key)}
+                aria-current={page === item.key ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            ))}
+            <a
+              class="btn btn-primary mobile-dl-btn"
+              href={routeFor(locale, 'home')}
+              data-scroll-target="download"
+            >
+              <Icon name="download" size={16} />
+              <span>{t.nav.download}</span>
+            </a>
+          </nav>
+        </div>
+      </div>
     </div>
 
     <main id="main-content">
@@ -352,17 +362,36 @@ const navItems: Array<{ key: PageKey; label: string }> = [
 
         var menuBtn = document.getElementById('mobile-menu-toggle');
         var drawer = document.getElementById('mobile-drawer');
+        var backdrop = document.getElementById('mobile-backdrop');
         if (menuBtn && drawer) {
-          menuBtn.addEventListener('click', function () {
-            var open = drawer.classList.toggle('open');
-            drawer.hidden = !open;
+          var setDrawerOpen = function (open) {
+            drawer.setAttribute('data-open', open ? 'true' : 'false');
+            drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+            if ('inert' in drawer) drawer.inert = !open;
+            if (backdrop) backdrop.setAttribute('data-open', open ? 'true' : 'false');
             menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            var label = menuBtn.getAttribute(open ? 'data-label-close' : 'data-label-open');
+            if (label) menuBtn.setAttribute('aria-label', label);
+          };
+
+          window.__sonivitraCloseDrawer = function () {
+            setDrawerOpen(false);
+          };
+
+          menuBtn.addEventListener('click', function () {
+            var isOpen = drawer.getAttribute('data-open') === 'true';
+            setDrawerOpen(!isOpen);
           });
+
+          if (backdrop) {
+            backdrop.addEventListener('click', function () {
+              setDrawerOpen(false);
+            });
+          }
+
           document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape' && drawer.classList.contains('open')) {
-              drawer.classList.remove('open');
-              drawer.hidden = true;
-              menuBtn.setAttribute('aria-expanded', 'false');
+            if (e.key === 'Escape' && drawer.getAttribute('data-open') === 'true') {
+              setDrawerOpen(false);
               menuBtn.focus();
             }
           });
@@ -509,12 +538,9 @@ const navItems: Array<{ key: PageKey; label: string }> = [
           if (!id) return;
 
           // Close mobile drawer if open
-          const drawer = document.getElementById('mobile-drawer');
-          const menuBtn = document.getElementById('mobile-menu-toggle');
-          if (drawer && drawer.classList.contains('open')) {
-            drawer.classList.remove('open');
-            drawer.hidden = true;
-            menuBtn?.setAttribute('aria-expanded', 'false');
+          const closeDrawer = (window as unknown as { __sonivitraCloseDrawer?: () => void }).__sonivitraCloseDrawer;
+          if (typeof closeDrawer === 'function') {
+            closeDrawer();
           }
 
           if (scrollToTarget(id)) {

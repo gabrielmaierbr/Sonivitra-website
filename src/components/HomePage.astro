@@ -1216,17 +1216,35 @@ const psCommand = `Get-FileHash .\\${zipName} -Algorithm SHA256`;
       grid-template-columns: 1fr;
     }
     .desktop-taskbar {
-      grid-template-columns: 1fr auto;
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .tb-left {
+      overflow: hidden;
     }
     .tb-center {
       display: none;
     }
     .dl-focal {
-      padding: 22px;
+      padding: 20px;
     }
     .dl-focal-actions {
       width: 100%;
-      align-items: flex-end;
+      align-items: stretch;
+    }
+    .btn-win-card {
+      width: 100%;
+      height: auto;
+      min-height: 60px;
+      padding: 10px 14px;
+    }
+    .dl-focal-links {
+      justify-content: flex-end;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .tb-bars {
+      display: none;
     }
   }
 

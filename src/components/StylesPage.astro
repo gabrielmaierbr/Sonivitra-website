@@ -546,7 +546,17 @@ const sp = t.stylesPage;
     .styles-grid {
       grid-template-columns: 1fr;
     }
+    .tabs-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .tab-btn {
+      width: 100%;
+      padding: 0 10px;
+      font-size: 0.84rem;
+    }
     .search-box {
+      min-width: 0;
       flex: 1 1 100%;
     }
   }
