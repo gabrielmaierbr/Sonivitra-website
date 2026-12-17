@@ -30,8 +30,6 @@ export interface SiteDictionary {
     rights: string;
   };
   islandDemo: {
-    hint: string;
-    hintTouch: string;
     trackTitle: string;
     trackArtist: string;
     lyricLead: string;
@@ -51,22 +49,28 @@ export interface SiteDictionary {
     heroCtaDownload: string;
     heroCtaStyles: string;
     heroMeta: string;
-    waysKicker: string;
-    waysTitle: string;
-    waysLead: string;
-    ways: Array<{
-      icon: 'desktop' | 'island' | 'taskbar';
+    highlightsTitle: string;
+    highlightsLead: string;
+    highlights: Array<{
+      icon:
+        | 'desktop'
+        | 'sparkles'
+        | 'layout'
+        | 'gauge'
+        | 'waveform'
+        | 'feather'
+        | 'eye-off'
+        | 'lock'
+        | 'wifi-off';
       title: string;
       text: string;
-      note?: string;
     }>;
-    lyricsKicker: string;
+    privacyLink: string;
     lyricsTitle: string;
     lyricsPoints: Array<{ title: string; text: string }>;
     lyricsProvidersLabel: string;
     lyricsDemoSyllableLabel: string;
     lyricsDemoRomanLabel: string;
-    stylesKicker: string;
     stylesTitle: string;
     stylesLead: string;
     stylesEditorTitle: string;
@@ -74,20 +78,6 @@ export interface SiteDictionary {
     stylesRsTitle: string;
     stylesRsText: string;
     stylesCta: string;
-    nativeKicker: string;
-    nativeTitle: string;
-    nativeLead: string;
-    nativeCards: Array<{ title: string; text: string }>;
-    privacyKicker: string;
-    privacyTitle: string;
-    privacyLead: string;
-    privacyCards: Array<{
-      icon: 'shield' | 'eye-off' | 'wifi-off' | 'music';
-      title: string;
-      text: string;
-    }>;
-    privacyLink: string;
-    faqKicker: string;
     faqTitle: string;
     faq: Array<{ q: string; a: string }>;
     ctaTitle: string;

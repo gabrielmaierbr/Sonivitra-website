@@ -20,7 +20,7 @@ export const es: SiteDictionary = {
     languageLabel: 'Idioma',
   },
   footer: {
-    blurb: 'Widgets de música para Windows 10 y 11. Gratuito, abierto y sin rastreo.',
+    blurb: 'Widgets e Isla dinámica nativos en Rust para Windows',
     productTitle: 'Producto',
     resourcesTitle: 'Ayuda',
     projectTitle: 'Proyecto',
@@ -30,8 +30,6 @@ export const es: SiteDictionary = {
     rights: 'Sonivitra',
   },
   islandDemo: {
-    hint: 'Pasa el ratón por la isla superior para abrirla',
-    hintTouch: 'Toca la isla superior para abrirla',
     trackTitle: 'Horizonte',
     trackArtist: 'Lia Vértice',
     lyricLead: 'Deja que ',
@@ -76,28 +74,56 @@ export const es: SiteDictionary = {
     heroCtaDownload: 'Descargar para Windows',
     heroCtaStyles: 'Ver 72 estilos',
     heroMeta: 'Gratuito · Código abierto · ZIP',
-    waysKicker: 'En tu pantalla',
-    waysTitle: 'Tres formas de ver tu música',
-    waysLead: 'En el escritorio, en cualquier borde de la pantalla o en los huecos libres de la barra de tareas.',
-    ways: [
+    highlightsTitle: 'Hecho para tu Windows',
+    highlightsLead: 'En tu pantalla, ligero en el sistema y 100% en tu PC.',
+    highlights: [
       {
         icon: 'desktop',
         title: 'Escritorio',
-        text: 'Queda detrás de las ventanas y sigue visible con Win + D. Sigue una app fija, lista elegida o la sesión activa.',
+        text: 'Queda detrás de las ventanas y visible incluso con Win + D.',
       },
       {
-        icon: 'island',
+        icon: 'sparkles',
         title: 'Islas dinámicas',
-        text: 'Línea, notch o burbuja en hasta ocho posiciones por monitor. Muestra portada, espectro y letra; se abre con el ratón o atajo.',
+        text: 'Línea, notch o burbuja en hasta 8 posiciones por monitor.',
       },
       {
-        icon: 'taskbar',
+        icon: 'layout',
         title: 'Barra de tareas',
-        text: 'Superposición en los espacios libres de la barra horizontal. Se compacta cuando se abren más iconos.',
-        note: 'No reserva espacio ni reordena los iconos de Windows.',
+        text: 'Usa los huecos libres sin reordenar iconos de Windows.',
+      },
+      {
+        icon: 'gauge',
+        title: 'Fluido en pantalla',
+        text: 'Animaciones suaves que se pausan solas en pantalla completa.',
+      },
+      {
+        icon: 'waveform',
+        title: 'Audio por app',
+        text: 'Fuente de audio aislada por aplicación individual.',
+      },
+      {
+        icon: 'feather',
+        title: 'Pequeño y directo',
+        text: 'Unos 4 MB. Solo descomprime y abre, sin instalador.',
+      },
+      {
+        icon: 'eye-off',
+        title: 'Sin cuenta ni rastreo',
+        text: 'Sin inicio de sesión, registro ni envío de datos de uso.',
+      },
+      {
+        icon: 'lock',
+        title: 'El sonido queda en tu PC',
+        text: 'El visual se calcula al instante y nunca se graba.',
+      },
+      {
+        icon: 'wifi-off',
+        title: 'Internet opcional',
+        text: 'Letras y actualizaciones siguen apagadas hasta activarlas.',
       },
     ],
-    lyricsKicker: 'Letras',
+    privacyLink: 'Ver detalles de privacidad',
     lyricsTitle: 'Karaoke por sílaba y romanización',
     lyricsPoints: [
       {
@@ -113,61 +139,16 @@ export const es: SiteDictionary = {
         text: 'Cada widget e isla tiene su propio conjunto de efectos.',
       },
     ],
-    lyricsProvidersLabel: 'Fuentes al activarlas:',
+    lyricsProvidersLabel: 'Créditos:',
     lyricsDemoSyllableLabel: 'Por sílaba',
     lyricsDemoRomanLabel: 'Original + romanización',
-    stylesKicker: 'Estilos',
     stylesTitle: '72 estilos listos y editor visual',
     stylesLead: '36 widgets y 36 islas en cuatro grupos. Ajusta cualquier detalle o crea el tuyo.',
     stylesEditorTitle: 'Editor avanzado',
     stylesEditorText: 'Mueve y redimensiona con guías, gira elementos, ordena capas y ajusta cada color.',
     stylesRsTitle: 'Comparte en .rs',
-    stylesRsText: 'Exporta e importa widgets o islas en un solo archivo .rs — leído solo como datos, nunca ejecutado.',
+    stylesRsText: 'Exporta e importa widgets o islas en un solo archivo .rs',
     stylesCta: 'Abrir galería de estilos',
-    nativeKicker: 'Rendimiento',
-    nativeTitle: 'Ligero de verdad',
-    nativeLead: 'Hecho a medida para Windows — sin peso extra y sin tocar el sistema.',
-    nativeCards: [
-      {
-        title: 'Fluido en pantalla',
-        text: 'Animaciones suaves que acompañan tu monitor y se pausan solas al abrir juegos o videos a pantalla completa.',
-      },
-      {
-        title: 'Audio por aplicación',
-        text: 'Fuente de audio aislada por aplicación individual.',
-      },
-      {
-        title: 'Pequeño y directo',
-        text: 'Unos 4 MB. Solo descomprime y abre, sin instalador ni nada corriendo oculto.',
-      },
-    ],
-    privacyKicker: 'Privacidad',
-    privacyTitle: 'Tu música se queda en tu PC',
-    privacyLead: 'Funciona sin internet por defecto. Sin cuentas, rastreo ni envíos ocultos.',
-    privacyCards: [
-      {
-        icon: 'shield',
-        title: 'Sin cuenta',
-        text: 'Todo se guarda en tu propia computadora, sin inicio de sesión ni registro.',
-      },
-      {
-        icon: 'eye-off',
-        title: 'Sin rastreo',
-        text: 'Ningún dato de uso sale del programa ni de este sitio.',
-      },
-      {
-        icon: 'music',
-        title: 'El sonido no sale del PC',
-        text: 'El visual de la música se calcula al instante y nunca se graba ni se envía.',
-      },
-      {
-        icon: 'wifi-off',
-        title: 'Internet opcional',
-        text: 'Letras y actualizaciones siguen apagadas hasta que las actives.',
-      },
-    ],
-    privacyLink: 'Ver detalles de privacidad',
-    faqKicker: 'FAQ',
     faqTitle: 'Preguntas rápidas',
     faq: [
       {

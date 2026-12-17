@@ -115,26 +115,31 @@ const psCommand = `Get-FileHash .\\${zipName} -Algorithm SHA256`;
   </div>
 </section>
 
-<!-- 3. Three ways to see your music -->
+<!-- 3. Unified minimalist highlights (display modes, performance & privacy) -->
 <section class="section">
   <div class="container">
     <div class="section-head">
-      <div class="kicker">{h.waysKicker}</div>
-      <h2 class="section-title">{h.waysTitle}</h2>
-      <p class="section-lead">{h.waysLead}</p>
+      <h2 class="section-title">{h.highlightsTitle}</h2>
+      <p class="section-lead">{h.highlightsLead}</p>
     </div>
 
-    <div class="grid-3">
-      {h.ways.map((way) => (
-        <article class="card way-card">
-          <div class="way-header">
-            <span class="icon-chip"><Icon name={way.icon} size={22} /></span>
-            <h3>{way.title}</h3>
+    <div class="grid-3 highlights-grid">
+      {h.highlights.map((item) => (
+        <article class="card hl-card">
+          <div class="hl-header">
+            <span class="icon-chip hl-chip"><Icon name={item.icon} size={20} /></span>
+            <h3>{item.title}</h3>
           </div>
-          <p class="way-text">{way.text}</p>
-          {way.note && <p class="way-note">{way.note}</p>}
+          <p class="hl-text">{item.text}</p>
         </article>
       ))}
+    </div>
+
+    <div class="actions-right" style="margin-top:20px;">
+      <a class="btn btn-secondary" href={routeFor(locale, 'privacy')}>
+        <Icon name="shield" size={16} />
+        <span>{h.privacyLink}</span>
+      </a>
     </div>
   </div>
 </section>
@@ -143,7 +148,6 @@ const psCommand = `Get-FileHash .\\${zipName} -Algorithm SHA256`;
 <section class="section">
   <div class="container lyrics-grid">
     <div>
-      <div class="kicker">{h.lyricsKicker}</div>
       <h2 class="section-title" style="margin-bottom:22px;">{h.lyricsTitle}</h2>
 
       <div class="option-block">
@@ -204,7 +208,6 @@ const psCommand = `Get-FileHash .\\${zipName} -Algorithm SHA256`;
 <section class="section">
   <div class="container">
     <div class="section-head">
-      <div class="kicker">{h.stylesKicker}</div>
       <h2 class="section-title">{h.stylesTitle}</h2>
       <p class="section-lead">{h.stylesLead}</p>
     </div>
@@ -224,7 +227,6 @@ const psCommand = `Get-FileHash .\\${zipName} -Algorithm SHA256`;
           </div>
           <div class="marquee-foot">
             <span>{preset.names[locale]}</span>
-            <span class="mono marquee-ext">.rs</span>
           </div>
         </a>
       ))}
@@ -259,60 +261,10 @@ const psCommand = `Get-FileHash .\\${zipName} -Algorithm SHA256`;
   </div>
 </section>
 
-<!-- 6. Light and native -->
+<!-- 6. Quick FAQ -->
 <section class="section">
   <div class="container">
     <div class="section-head">
-      <div class="kicker">{h.nativeKicker}</div>
-      <h2 class="section-title">{h.nativeTitle}</h2>
-      <p class="section-lead">{h.nativeLead}</p>
-    </div>
-
-    <div class="grid-3">
-      {h.nativeCards.map((c) => (
-        <div class="card">
-          <span class="icon-chip" style="margin-bottom:14px;"><Icon name="cpu" size={22} /></span>
-          <h3 style="font-size:1.06rem;margin-bottom:8px;">{c.title}</h3>
-          <p class="way-text">{c.text}</p>
-        </div>
-      ))}
-    </div>
-  </div>
-</section>
-
-<!-- 7. Privacy -->
-<section class="section">
-  <div class="container">
-    <div class="section-head">
-      <div class="kicker">{h.privacyKicker}</div>
-      <h2 class="section-title">{h.privacyTitle}</h2>
-      <p class="section-lead">{h.privacyLead}</p>
-    </div>
-
-    <div class="grid-4">
-      {h.privacyCards.map((c) => (
-        <div class="card">
-          <span class="icon-chip" style="margin-bottom:14px;"><Icon name={c.icon} size={22} /></span>
-          <h3 style="font-size:1.02rem;margin-bottom:6px;">{c.title}</h3>
-          <p class="way-text">{c.text}</p>
-        </div>
-      ))}
-    </div>
-
-    <div class="actions-right" style="margin-top:20px;">
-      <a class="btn btn-secondary" href={routeFor(locale, 'privacy')}>
-        <Icon name="shield" size={16} />
-        <span>{h.privacyLink}</span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- 8. Quick FAQ -->
-<section class="section">
-  <div class="container">
-    <div class="section-head">
-      <div class="kicker">{h.faqKicker}</div>
       <h2 class="section-title">{h.faqTitle}</h2>
     </div>
 
@@ -361,12 +313,6 @@ const psCommand = `Get-FileHash .\\${zipName} -Algorithm SHA256`;
           </a>
 
           <div class="actions-right dl-focal-links">
-            {latest.sigAsset && (
-              <a class="btn btn-ghost btn-sm mono" href={latest.sigAsset.downloadUrl}>
-                <Icon name="shield" size={14} />
-                <span>.minisig</span>
-              </a>
-            )}
             <a class="btn btn-secondary btn-sm" href={latest.htmlUrl} target="_blank" rel="noopener noreferrer">
               <Icon name="github" size={14} />
               <span>{h.ctaReleases}</span>
@@ -686,10 +632,39 @@ const psCommand = `Get-FileHash .\\${zipName} -Algorithm SHA256`;
     50% { transform: scaleY(1); }
   }
 
-  /* Ways Cards */
-  .way-card {
+  /* Unified minimalist highlights */
+  .highlights-grid {
+    gap: 14px;
+  }
+
+  .hl-card {
     display: flex;
     flex-direction: column;
+    gap: 9px;
+    padding: 18px 20px;
+  }
+
+  .hl-header {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+
+  .hl-header h3 {
+    font-size: 0.99rem;
+    font-weight: 650;
+  }
+
+  .hl-chip {
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+  }
+
+  .hl-text {
+    color: var(--text-2);
+    font-size: 0.89rem;
+    line-height: 1.5;
   }
 
   .way-header {
@@ -721,14 +696,6 @@ const psCommand = `Get-FileHash .\\${zipName} -Algorithm SHA256`;
     color: var(--text-2);
     font-size: 0.93rem;
     line-height: 1.56;
-  }
-
-  .way-note {
-    margin-top: 12px;
-    padding-top: 10px;
-    border-top: 1px solid var(--divider);
-    font-size: 0.81rem;
-    color: var(--text-3);
   }
 
   /* Lyrics section */
@@ -908,18 +875,10 @@ const psCommand = `Get-FileHash .\\${zipName} -Algorithm SHA256`;
   .marquee-foot {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     padding: 10px 14px;
     font-size: 0.88rem;
     font-weight: 600;
-  }
-
-  .marquee-ext {
-    font-size: 0.74rem;
-    color: var(--text-3);
-    padding: 2px 6px;
-    border-radius: 4px;
-    background: var(--control);
   }
 
   /* FAQ */

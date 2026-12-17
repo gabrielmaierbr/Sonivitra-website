@@ -31,6 +31,11 @@ import eyeOffSvg from '@phosphor-icons/core/assets/duotone/eye-slash-duotone.svg
 import wifiOffSvg from '@phosphor-icons/core/assets/duotone/wifi-slash-duotone.svg?raw';
 import sparklesSvg from '@phosphor-icons/core/assets/duotone/sparkle-duotone.svg?raw';
 import globeSvg from '@phosphor-icons/core/assets/duotone/globe-hemisphere-west-duotone.svg?raw';
+import layoutSvg from '@phosphor-icons/core/assets/duotone/layout-duotone.svg?raw';
+import gaugeSvg from '@phosphor-icons/core/assets/duotone/gauge-duotone.svg?raw';
+import waveformSvg from '@phosphor-icons/core/assets/duotone/waveform-duotone.svg?raw';
+import featherSvg from '@phosphor-icons/core/assets/duotone/feather-duotone.svg?raw';
+import lockSvg from '@phosphor-icons/core/assets/duotone/lock-key-duotone.svg?raw';
 
 export type IconName =
   | 'download'
@@ -66,6 +71,11 @@ export type IconName =
   | 'wifi-off'
   | 'sparkles'
   | 'globe'
+  | 'layout'
+  | 'gauge'
+  | 'waveform'
+  | 'feather'
+  | 'lock'
   | 'windows';
 
 function inner(svg: string): string {
@@ -116,6 +126,11 @@ export const ICONS: Record<IconName, IconEntry> = {
   'wifi-off': ph(wifiOffSvg),
   sparkles: ph(sparklesSvg),
   globe: ph(globeSvg),
+  layout: ph(layoutSvg),
+  gauge: ph(gaugeSvg),
+  waveform: ph(waveformSvg),
+  feather: ph(featherSvg),
+  lock: ph(lockSvg),
   // Crisp Windows 11 4-pane grid mark
   windows: {
     viewBox: '0 0 24 24',

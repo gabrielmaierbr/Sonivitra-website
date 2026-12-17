@@ -20,7 +20,7 @@ export const en: SiteDictionary = {
     languageLabel: 'Language',
   },
   footer: {
-    blurb: 'Music widgets for Windows 10 & 11. Free, open source, and zero tracking.',
+    blurb: 'Native Rust widgets and Dynamic Island for Windows',
     productTitle: 'Product',
     resourcesTitle: 'Help',
     projectTitle: 'Project',
@@ -30,8 +30,6 @@ export const en: SiteDictionary = {
     rights: 'Sonivitra',
   },
   islandDemo: {
-    hint: 'Hover the island above to expand',
-    hintTouch: 'Tap the island above to expand',
     trackTitle: 'Horizonte',
     trackArtist: 'Lia Vértice',
     lyricLead: 'Let the morning ',
@@ -76,28 +74,56 @@ export const en: SiteDictionary = {
     heroCtaDownload: 'Download for Windows',
     heroCtaStyles: 'Browse 72 styles',
     heroMeta: 'Free · Open source · ZIP',
-    waysKicker: 'On your screen',
-    waysTitle: 'Three ways to see your music',
-    waysLead: 'On your desktop, along any screen edge, or inside free taskbar space.',
-    ways: [
+    highlightsTitle: 'Built for your Windows',
+    highlightsLead: 'Right on your screen, genuinely light, and completely local.',
+    highlights: [
       {
         icon: 'desktop',
         title: 'Desktop widgets',
-        text: 'Stay behind windows and remain visible with Win + D. Follow a fixed app, chosen list, or active session.',
+        text: 'Stay behind windows and remain visible with Win + D.',
       },
       {
-        icon: 'island',
+        icon: 'sparkles',
         title: 'Dynamic islands',
-        text: 'Pill, notch, or bubble across up to eight positions per monitor. Shows cover, spectrum, and lyrics; expands on hover or hotkey.',
+        text: 'Pill, notch, or bubble across up to 8 spots per monitor.',
       },
       {
-        icon: 'taskbar',
+        icon: 'layout',
         title: 'Taskbar overlay',
-        text: 'Sits in free horizontal taskbar space and compacts automatically when icons open.',
-        note: 'Does not reserve space or rearrange Windows icons.',
+        text: 'Uses free taskbar space without shifting Windows icons.',
+      },
+      {
+        icon: 'gauge',
+        title: 'Smooth on screen',
+        text: 'Fluid animations that pause automatically in fullscreen.',
+      },
+      {
+        icon: 'waveform',
+        title: 'Audio per app',
+        text: 'Audio source isolated per individual app.',
+      },
+      {
+        icon: 'feather',
+        title: 'Small and direct',
+        text: 'Around 4 MB. Just unzip and open, no installer needed.',
+      },
+      {
+        icon: 'eye-off',
+        title: 'No account or tracking',
+        text: 'No login, no sign-up, and zero usage data collected.',
+      },
+      {
+        icon: 'lock',
+        title: 'Sound stays local',
+        text: 'Audio visuals run on the spot and are never recorded.',
+      },
+      {
+        icon: 'wifi-off',
+        title: 'Optional internet',
+        text: 'Lyrics and update checks stay off until you enable them.',
       },
     ],
-    lyricsKicker: 'Lyrics',
+    privacyLink: 'View privacy details',
     lyricsTitle: 'Syllable karaoke and romanization',
     lyricsPoints: [
       {
@@ -113,61 +139,16 @@ export const en: SiteDictionary = {
         text: 'Each widget and island has its own set of effects.',
       },
     ],
-    lyricsProvidersLabel: 'Sources when enabled:',
+    lyricsProvidersLabel: 'Credits:',
     lyricsDemoSyllableLabel: 'By syllable',
     lyricsDemoRomanLabel: 'Original + romanization',
-    stylesKicker: 'Styles',
     stylesTitle: '72 built-in styles and visual editor',
     stylesLead: '36 widgets and 36 islands across four groups. Tweak any preset or build your own.',
     stylesEditorTitle: 'Visual editor',
     stylesEditorText: 'Drag and resize with snap guides, rotate parts, reorder layers, and customize every color.',
     stylesRsTitle: 'Share as .rs',
-    stylesRsText: 'Export and import complete widgets or islands in one .rs file — read strictly as data, never executed.',
+    stylesRsText: 'Export and import widgets or islands in a single .rs file',
     stylesCta: 'Open styles gallery',
-    nativeKicker: 'Performance',
-    nativeTitle: 'Genuinely lightweight',
-    nativeLead: 'Purpose-built for Windows — no heavy bloat and no system changes.',
-    nativeCards: [
-      {
-        title: 'Smooth on screen',
-        text: 'Fluid animations that match your monitor and pause automatically during fullscreen games or videos.',
-      },
-      {
-        title: 'Audio per app',
-        text: 'Audio source isolated per individual app.',
-      },
-      {
-        title: 'Small and direct',
-        text: 'Around 4 MB. Just unzip and open, with no installer or hidden background programs.',
-      },
-    ],
-    privacyKicker: 'Privacy',
-    privacyTitle: 'Your music stays on your PC',
-    privacyLead: 'Works offline by default. No accounts, no tracking, and no hidden uploads.',
-    privacyCards: [
-      {
-        icon: 'shield',
-        title: 'No account',
-        text: 'Everything stays saved on your computer, with no login or sign-up.',
-      },
-      {
-        icon: 'eye-off',
-        title: 'No tracking',
-        text: 'No usage data ever leaves the app or this website.',
-      },
-      {
-        icon: 'music',
-        title: 'Sound stays local',
-        text: 'Audio visuals are processed on the spot and never recorded or uploaded.',
-      },
-      {
-        icon: 'wifi-off',
-        title: 'Optional internet',
-        text: 'Lyrics and update checks stay off until you turn them on.',
-      },
-    ],
-    privacyLink: 'View privacy details',
-    faqKicker: 'FAQ',
     faqTitle: 'Quick answers',
     faq: [
       {
