@@ -130,7 +130,7 @@ const psCommand = `Get-FileHash .\\${zipName} -Algorithm SHA256`;
       {h.ways.map((way) => (
         <article class="card way-card">
           <div class="way-header">
-            <span class="icon-chip"><Icon name={way.icon} size={18} /></span>
+            <span class="icon-chip"><Icon name={way.icon} size={22} /></span>
             <h3>{way.title}</h3>
           </div>
           <p class="way-text">{way.text}</p>
@@ -238,7 +238,7 @@ const psCommand = `Get-FileHash .\\${zipName} -Algorithm SHA256`;
     <div class="grid-2">
       <div class="card">
         <div class="way-header">
-          <span class="icon-chip"><Icon name="layers" size={18} /></span>
+          <span class="icon-chip"><Icon name="layers" size={22} /></span>
           <h3>{h.stylesEditorTitle}</h3>
         </div>
         <p class="way-text">{h.stylesEditorText}</p>
@@ -246,7 +246,7 @@ const psCommand = `Get-FileHash .\\${zipName} -Algorithm SHA256`;
 
       <div class="card">
         <div class="way-header">
-          <span class="icon-chip"><Icon name="code" size={18} /></span>
+          <span class="icon-chip"><Icon name="code" size={22} /></span>
           <h3>{h.stylesRsTitle}</h3>
         </div>
         <p class="way-text">{h.stylesRsText}</p>
@@ -274,7 +274,7 @@ const psCommand = `Get-FileHash .\\${zipName} -Algorithm SHA256`;
     <div class="grid-3">
       {h.nativeCards.map((c) => (
         <div class="card">
-          <span class="icon-chip" style="margin-bottom:14px;"><Icon name="cpu" size={18} /></span>
+          <span class="icon-chip" style="margin-bottom:14px;"><Icon name="cpu" size={22} /></span>
           <h3 style="font-size:1.06rem;margin-bottom:8px;">{c.title}</h3>
           <p class="way-text">{c.text}</p>
         </div>
@@ -295,7 +295,7 @@ const psCommand = `Get-FileHash .\\${zipName} -Algorithm SHA256`;
     <div class="grid-4">
       {h.privacyCards.map((c) => (
         <div class="card">
-          <span class="icon-chip" style="margin-bottom:14px;"><Icon name={c.icon} size={18} /></span>
+          <span class="icon-chip" style="margin-bottom:14px;"><Icon name={c.icon} size={22} /></span>
           <h3 style="font-size:1.02rem;margin-bottom:6px;">{c.title}</h3>
           <p class="way-text">{c.text}</p>
         </div>
@@ -365,11 +365,13 @@ const psCommand = `Get-FileHash .\\${zipName} -Algorithm SHA256`;
           </a>
 
           <div class="actions-right dl-focal-links">
-            <a class="btn btn-secondary btn-sm" href={routeFor(locale, 'download')}>
-              <span>{t.nav.download}</span>
-              <Icon name="arrow-right" size={14} />
-            </a>
-            <a class="btn btn-ghost btn-sm" href={latest.htmlUrl} target="_blank" rel="noopener noreferrer">
+            {latest.sigAsset && (
+              <a class="btn btn-ghost btn-sm mono" href={latest.sigAsset.downloadUrl}>
+                <Icon name="shield" size={14} />
+                <span>.minisig</span>
+              </a>
+            )}
+            <a class="btn btn-secondary btn-sm" href={latest.htmlUrl} target="_blank" rel="noopener noreferrer">
               <Icon name="github" size={14} />
               <span>{h.ctaReleases}</span>
             </a>
@@ -380,7 +382,7 @@ const psCommand = `Get-FileHash .\\${zipName} -Algorithm SHA256`;
       <!-- Nested trust & verification panel -->
       <div class="dl-trust-box">
         <div class="dl-ss-banner">
-          <Icon name="warning" size={16} class="dl-ss-icon" />
+          <Icon name="warning" size={18} class="dl-ss-icon" />
           <div>
             <strong>{h.ctaSmartScreenTitle}</strong>
             <span> — {h.ctaSmartScreenText}</span>
@@ -399,7 +401,7 @@ const psCommand = `Get-FileHash .\\${zipName} -Algorithm SHA256`;
             aria-label={h.copySha}
             title={h.copySha}
           >
-            <Icon name="copy" size={15} />
+            <Icon name="copy" size={16} />
           </button>
         </div>
 
@@ -416,16 +418,9 @@ const psCommand = `Get-FileHash .\\${zipName} -Algorithm SHA256`;
               aria-label={h.copySha}
               title={h.copySha}
             >
-              <Icon name="copy" size={15} />
+              <Icon name="copy" size={16} />
             </button>
           </div>
-        )}
-      </div>
-
-      <div class="dl-focal-foot">
-        <span>{h.ctaPlatform}</span>
-        {latest.sigAsset && (
-          <a href={latest.sigAsset.downloadUrl} class="mono">.minisig</a>
         )}
       </div>
     </div>
@@ -716,12 +711,14 @@ const psCommand = `Get-FileHash .\\${zipName} -Algorithm SHA256`;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 34px;
-    height: 34px;
-    border-radius: 8px;
-    background: var(--accent-soft);
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: linear-gradient(145deg, var(--accent-soft), rgba(130, 207, 255, 0.08));
+    border: 1px solid var(--accent-border);
     color: var(--accent);
-    flex: 0 0 34px;
+    flex: 0 0 42px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
   }
 
   .way-text {
@@ -1057,11 +1054,16 @@ const psCommand = `Get-FileHash .\\${zipName} -Algorithm SHA256`;
   .btn-win-card {
     display: inline-flex;
     align-items: center;
-    gap: 14px;
-    padding: 13px 20px;
+    justify-content: space-between;
+    gap: 12px;
+    width: 324px;
+    max-width: 100%;
+    height: 64px;
+    padding: 0 18px 0 14px;
     border-radius: 12px;
     background: var(--accent);
     color: var(--on-accent);
+    white-space: nowrap;
     box-shadow: 0 10px 28px rgba(139, 108, 255, 0.28);
     transition: transform 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
   }

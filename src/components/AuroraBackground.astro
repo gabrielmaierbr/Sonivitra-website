@@ -131,8 +131,6 @@
 
     var w = 0;
     var h = 0;
-    var rectLeft = 0;
-    var rectTop = 0;
     var dpr = 1;
     var curX = -999;
     var curY = -999;
@@ -140,29 +138,30 @@
     var targetActive = 0;
     var particles = [];
 
-    function resize() {
-      var rect = canvas.getBoundingClientRect();
-      rectLeft = rect.left;
-      rectTop = rect.top;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = rect.width;
-      h = rect.height;
+    function syncSize() {
+      var nextW = canvas.clientWidth;
+      var nextH = canvas.clientHeight;
+      var nextDpr = Math.min(window.devicePixelRatio || 1, 2);
+      if (nextW === w && nextH === h && nextDpr === dpr) return;
+      w = nextW;
+      h = nextH;
+      dpr = nextDpr;
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      // Gentle ambient drifting bokeh dots
-      var count = Math.min(34, Math.max(16, Math.round((w * h) / 48000)));
-      particles = [];
-      for (var i = 0; i < count; i++) {
-        particles.push({
-          x: Math.random() * w,
-          y: Math.random() * h,
-          vx: (Math.random() - 0.5) * 0.22,
-          vy: (Math.random() - 0.5) * 0.18,
-          r: 1.1 + Math.random() * 1.4,
-          phase: Math.random() * Math.PI * 2,
-        });
+      if (particles.length === 0 && w > 0 && h > 0) {
+        var count = Math.min(34, Math.max(16, Math.round((w * h) / 48000)));
+        for (var i = 0; i < count; i++) {
+          particles.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            vx: (Math.random() - 0.5) * 0.22,
+            vy: (Math.random() - 0.5) * 0.18,
+            r: 1.1 + Math.random() * 1.4,
+            phase: Math.random() * Math.PI * 2,
+          });
+        }
       }
     }
 
@@ -173,13 +172,20 @@
       return window.matchMedia('(prefers-color-scheme: light)').matches;
     }
 
-    window.addEventListener('resize', resize, { passive: true });
+    if (typeof ResizeObserver !== 'undefined') {
+      new ResizeObserver(syncSize).observe(canvas);
+    }
+    window.addEventListener('resize', syncSize, { passive: true });
+    window.addEventListener('load', syncSize, { passive: true });
+
     window.addEventListener(
       'pointermove',
       function (e) {
         if (e.pointerType === 'touch') return;
-        curX = e.clientX - rectLeft;
-        curY = e.clientY - rectTop;
+        syncSize();
+        var rect = canvas.getBoundingClientRect();
+        curX = e.clientX - rect.left;
+        curY = e.clientY - rect.top;
         targetActive = 1;
       },
       { passive: true }
@@ -188,18 +194,18 @@
       targetActive = 0;
     });
 
-    resize();
+    syncSize();
 
     var start = performance.now();
     function tick(now) {
+      syncSize();
       var t = (now - start) * 0.001;
       var light = isLight();
 
       active += (targetActive - active) * 0.18;
-
       ctx.clearRect(0, 0, w, h);
 
-      // 1. Subtle drifting ambient particles across the page
+      // 1. Subtle drifting ambient particles
       for (var i = 0; i < particles.length; i++) {
         var p = particles[i];
         p.x += p.vx;
@@ -218,9 +224,9 @@
         ctx.fill();
       }
 
-      // 2. Crisp ~1.5 cm hover spotlight + reactive dot mesh around the mouse
+      // 2. Centered cursor spotlight + reactive dot mesh locked to pointer tip
       if (active > 0.01 && curX > -100) {
-        var grad = ctx.createRadialGradient(curX, curY, 2, curX, curY, RADIUS);
+        var grad = ctx.createRadialGradient(curX, curY, 1, curX, curY, RADIUS);
         if (light) {
           grad.addColorStop(0, 'rgba(91, 69, 214, ' + (0.16 * active).toFixed(3) + ')');
           grad.addColorStop(0.65, 'rgba(91, 69, 214, ' + (0.06 * active).toFixed(3) + ')');
@@ -235,16 +241,14 @@
         ctx.arc(curX, curY, RADIUS, 0, Math.PI * 2);
         ctx.fill();
 
-        // Fine ring at ~1.5cm perimeter
         ctx.strokeStyle = light
-          ? 'rgba(91, 69, 214, ' + (0.14 * active).toFixed(3) + ')'
-          : 'rgba(198, 180, 255, ' + (0.18 * active).toFixed(3) + ')';
+          ? 'rgba(91, 69, 214, ' + (0.15 * active).toFixed(3) + ')'
+          : 'rgba(198, 180, 255, ' + (0.20 * active).toFixed(3) + ')';
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.arc(curX, curY, RADIUS - 1, 0, Math.PI * 2);
         ctx.stroke();
 
-        // Illuminate dot grid nodes strictly inside the 1.5 cm radius
         var minCol = Math.floor((curX - RADIUS) / SPACING);
         var maxCol = Math.ceil((curX + RADIUS) / SPACING);
         var minRow = Math.floor((curY - RADIUS) / SPACING);
@@ -260,16 +264,12 @@
             if (dist < RADIUS) {
               var k = 1 - dist / RADIUS;
               var strength = k * k * active;
-              // Gentle radial repel micro-motion
-              var push = (1 - k) * 2.5;
-              var px = gx + (dist > 0.1 ? (dx / dist) * push : 0);
-              var py = gy + (dist > 0.1 ? (dy / dist) * push : 0);
-              var dotR = 1.0 + 1.35 * k;
+              var dotR = 0.95 + 1.25 * k;
               ctx.fillStyle = light
-                ? 'rgba(91, 69, 214, ' + (0.58 * strength).toFixed(3) + ')'
-                : 'rgba(216, 202, 255, ' + (0.78 * strength).toFixed(3) + ')';
+                ? 'rgba(91, 69, 214, ' + (0.60 * strength).toFixed(3) + ')'
+                : 'rgba(216, 202, 255, ' + (0.80 * strength).toFixed(3) + ')';
               ctx.beginPath();
-              ctx.arc(px, py, dotR, 0, Math.PI * 2);
+              ctx.arc(gx, gy, dotR, 0, Math.PI * 2);
               ctx.fill();
             }
           }
