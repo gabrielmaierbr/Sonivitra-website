@@ -298,13 +298,16 @@ const sp = t.stylesPage;
 
   .tab-btn:hover {
     color: var(--text);
-    background: var(--control-hover);
+    background: var(--nav-hover);
+    border-color: var(--accent);
+    box-shadow: 0 0 16px rgba(155, 123, 255, 0.2);
   }
 
   .tab-btn.is-active {
     background: var(--accent);
     color: var(--on-accent);
-    border-color: transparent;
+    border-color: rgba(255, 255, 255, 0.25);
+    box-shadow: 0 0 18px rgba(155, 123, 255, 0.3);
   }
 
   .tab-count {
@@ -354,7 +357,9 @@ const sp = t.stylesPage;
 
   .pill-btn:hover {
     color: var(--text);
-    background: var(--subtle-hover);
+    background: var(--nav-hover);
+    border-color: var(--accent);
+    box-shadow: 0 0 14px rgba(155, 123, 255, 0.18);
   }
 
   .pill-btn.is-active {

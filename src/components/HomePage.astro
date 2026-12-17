@@ -105,15 +105,11 @@ const psCommand = `Get-FileHash .\\${zipName} -Algorithm SHA256`;
       </div>
     </div>
 
-    <!-- Primary actions aligned right -->
+    <!-- Primary action aligned right -->
     <div class="actions-right hero-actions">
       <a class="btn btn-secondary" href={routeFor(locale, 'styles')}>
         <Icon name="palette" size={17} />
         <span>{h.heroCtaStyles}</span>
-      </a>
-      <a class="btn btn-primary" href={routeFor(locale, 'home')} data-scroll-target="download">
-        <Icon name="windows" size={16} />
-        <span>{h.heroCtaDownload}</span>
       </a>
     </div>
   </div>
@@ -1052,6 +1048,8 @@ const psCommand = `Get-FileHash .\\${zipName} -Algorithm SHA256`;
   }
 
   .btn-win-card {
+    position: relative;
+    overflow: hidden;
     display: inline-flex;
     align-items: center;
     justify-content: space-between;
@@ -1061,18 +1059,32 @@ const psCommand = `Get-FileHash .\\${zipName} -Algorithm SHA256`;
     height: 64px;
     padding: 0 18px 0 14px;
     border-radius: 12px;
-    background: var(--accent);
+    background: linear-gradient(135deg, var(--accent) 0%, #9b7bff 55%, #b59dff 100%);
+    background-size: 180% 180%;
+    background-position: 0% 50%;
     color: var(--on-accent);
+    border: 1px solid rgba(255, 255, 255, 0.24);
     white-space: nowrap;
-    box-shadow: 0 10px 28px rgba(139, 108, 255, 0.28);
-    transition: transform 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+    box-shadow:
+      0 8px 24px rgba(139, 108, 255, 0.28),
+      inset 0 1px 0 rgba(255, 255, 255, 0.38);
+    transition:
+      background-position 360ms ease,
+      border-color 200ms ease,
+      box-shadow 240ms ease,
+      filter 200ms ease;
   }
 
   .btn-win-card:hover {
-    background: var(--accent-hover);
+    background-position: 100% 50%;
     color: var(--on-accent);
-    transform: translateY(-2px);
-    box-shadow: 0 14px 34px rgba(139, 108, 255, 0.36);
+    border-color: rgba(255, 255, 255, 0.56);
+    filter: brightness(1.06);
+    box-shadow:
+      0 0 0 1px rgba(198, 180, 255, 0.5),
+      0 0 28px rgba(155, 123, 255, 0.48),
+      0 10px 26px rgba(91, 69, 214, 0.34),
+      inset 0 1px 0 rgba(255, 255, 255, 0.55);
   }
 
   .btn-win-icon {
