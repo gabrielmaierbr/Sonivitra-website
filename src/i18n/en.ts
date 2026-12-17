@@ -327,7 +327,7 @@ pub const UI_COLORS: &str = "cover";`,
       },
       {
         title: 'Updates (optional)',
-        badge: 'At most 1×/day',
+        badge: 'On each launch',
         text: 'Asked on first launch; changeable anytime under General › Updates.',
         details: [
           'Checks GitHub to see if a newer version is available.',

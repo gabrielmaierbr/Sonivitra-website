@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { getDictionary, type Locale } from '../i18n';
+import { getDictionary, routeFor, type Locale } from '../i18n';
 
 interface Props {
   locale: Locale;
@@ -13,7 +13,6 @@ const gp = t.guidePage;
 
 <section class="page-hero">
   <div class="container">
-    <div class="kicker">{gp.kicker}</div>
     <h1>{gp.title}</h1>
     <p>{gp.lead}</p>
   </div>
@@ -26,9 +25,17 @@ const gp = t.guidePage;
         <h2 class="toc-title">{gp.tocTitle}</h2>
         <nav>
           <ul class="toc-list">
-            {gp.sections.map((sec) => (
+            {gp.sections.map((sec, idx) => (
               <li>
-                <a href={`#${sec.id}`}>{sec.title}</a>
+                <a
+                  href={routeFor(locale, 'guide')}
+                  class:list={['toc-link', idx === 0 && 'is-active']}
+                  data-scroll-target={sec.id}
+                  data-guide-target={sec.id}
+                  aria-current={idx === 0 ? 'location' : undefined}
+                >
+                  {sec.title}
+                </a>
               </li>
             ))}
           </ul>
@@ -69,6 +76,68 @@ const gp = t.guidePage;
   </div>
 </section>
 
+<script is:inline>
+  (function () {
+    var links = Array.prototype.slice.call(document.querySelectorAll('.toc-link[data-guide-target]'));
+    var sections = Array.prototype.slice.call(document.querySelectorAll('.guide-sec[id]'));
+    if (!links.length || !sections.length) return;
+
+    var currentId = '';
+    var rafId = 0;
+
+    function setActive(id) {
+      if (!id || id === currentId) return;
+      currentId = id;
+      links.forEach(function (link) {
+        var on = link.getAttribute('data-guide-target') === id;
+        link.classList.toggle('is-active', on);
+        if (on) {
+          link.setAttribute('aria-current', 'location');
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      });
+    }
+
+    function computeActive() {
+      rafId = 0;
+      var scrollBottom = window.scrollY + window.innerHeight;
+      var docHeight = document.documentElement.scrollHeight;
+      if (docHeight - scrollBottom < 48) {
+        setActive(sections[sections.length - 1].id);
+        return;
+      }
+
+      var threshold = 148;
+      var activeId = sections[0].id;
+      for (var i = 0; i < sections.length; i++) {
+        var rect = sections[i].getBoundingClientRect();
+        if (rect.top <= threshold) {
+          activeId = sections[i].id;
+        } else {
+          break;
+        }
+      }
+      setActive(activeId);
+    }
+
+    function schedule() {
+      if (!rafId) rafId = window.requestAnimationFrame(computeActive);
+    }
+
+    links.forEach(function (link) {
+      link.addEventListener('click', function () {
+        var id = link.getAttribute('data-guide-target');
+        if (id) setActive(id);
+      });
+    });
+
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule, { passive: true });
+    computeActive();
+  })();
+</script>
+
 <style>
   .guide-layout {
     display: grid;
@@ -103,17 +172,51 @@ const gp = t.guidePage;
     gap: 4px;
   }
 
-  .toc-list a {
+  .toc-link {
+    position: relative;
     display: block;
-    padding: 7px 10px;
-    border-radius: 6px;
+    padding: 8px 12px 8px 14px;
+    border-radius: 7px;
     font-size: 0.88rem;
+    font-weight: 500;
     color: var(--text-2);
+    border: 1px solid transparent;
+    transition:
+      background-color 180ms ease,
+      color 180ms ease,
+      border-color 180ms ease,
+      box-shadow 180ms ease;
   }
 
-  .toc-list a:hover {
+  .toc-link::before {
+    content: "";
+    position: absolute;
+    left: 4px;
+    top: 50%;
+    width: 3px;
+    height: 16px;
+    margin-top: -8px;
+    border-radius: 99px;
+    background: linear-gradient(180deg, var(--accent), #f29eb8);
+    opacity: 0;
+    transition: opacity 180ms ease;
+  }
+
+  .toc-link:hover {
     background: var(--nav-hover);
     color: var(--text);
+  }
+
+  .toc-link.is-active {
+    background: var(--nav-selected);
+    color: var(--text);
+    font-weight: 600;
+    border-color: var(--accent-border);
+    box-shadow: 0 0 14px rgba(155, 123, 255, 0.16);
+  }
+
+  .toc-link.is-active::before {
+    opacity: 1;
   }
 
   .guide-sections {

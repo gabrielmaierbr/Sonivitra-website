@@ -15,9 +15,7 @@ const sp = t.stylesPage;
 
 <section class="page-hero">
   <div class="container">
-    <div class="kicker">{sp.kicker}</div>
     <h1>{sp.title}</h1>
-    <p>{sp.lead}</p>
   </div>
 </section>
 
@@ -107,15 +105,6 @@ const sp = t.stylesPage;
                 <span class="mono">{Math.round(preset.spec.size[0])}×{Math.round(preset.spec.size[1])}</span>
               </div>
             </div>
-            <a
-              class="btn btn-secondary btn-sm"
-              href={preset.fileUrl}
-              download={`${preset.key}.rs`}
-              title={`${sp.downloadRs} (${preset.key}.rs)`}
-            >
-              <Icon name="download" size={14} />
-              <span>{sp.downloadRs}</span>
-            </a>
           </div>
         </article>
       ))}
@@ -148,15 +137,6 @@ const sp = t.stylesPage;
                 <span class="mono">{preset.spec.island?.mode ?? 'line'}</span>
               </div>
             </div>
-            <a
-              class="btn btn-secondary btn-sm"
-              href={preset.fileUrl}
-              download={`${preset.key}.rs`}
-              title={`${sp.downloadRs} (${preset.key}.rs)`}
-            >
-              <Icon name="download" size={14} />
-              <span>{sp.downloadRs}</span>
-            </a>
           </div>
         </article>
       ))}
@@ -172,7 +152,10 @@ const sp = t.stylesPage;
       <div>
         <strong style="display:block;margin-bottom:4px;">{sp.howToImportTitle}</strong>
         <p style="color:var(--text-2);margin-bottom:10px;">{sp.howToImportText}</p>
-        <a href={`${routeFor(locale, 'guide')}#${locale === 'en' ? 'rs-format' : 'formato-rs'}`}>{sp.howToImportLink} →</a>
+        <a
+          href={routeFor(locale, 'guide')}
+          data-scroll-target={locale === 'en' ? 'rs-format' : 'formato-rs'}
+        >{sp.howToImportLink} →</a>
       </div>
     </div>
   </div>

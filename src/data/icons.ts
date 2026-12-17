@@ -1,4 +1,4 @@
-import downloadSvg from '@phosphor-icons/core/assets/duotone/download-simple-duotone.svg?raw';
+import downloadSvg from '@phosphor-icons/core/assets/regular/download-simple.svg?raw';
 import paletteSvg from '@phosphor-icons/core/assets/duotone/palette-duotone.svg?raw';
 import bookSvg from '@phosphor-icons/core/assets/duotone/book-open-text-duotone.svg?raw';
 import shieldSvg from '@phosphor-icons/core/assets/duotone/shield-check-duotone.svg?raw';

@@ -327,7 +327,7 @@ pub const UI_COLORS: &str = "cover";`,
       },
       {
         title: 'Actualizaciones (opcional)',
-        badge: 'Máx. 1×/día',
+        badge: 'Al abrir la app',
         text: 'Se pregunta la primera vez; editable cuando quieras en General › Actualizaciones.',
         details: [
           'Comprueba en GitHub si existe una versión más nueva.',
