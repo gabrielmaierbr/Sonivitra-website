@@ -42,7 +42,7 @@ const navItems: Array<{ key: PageKey; label: string }> = [
 ---
 
 <!doctype html>
-<html lang={HTML_LANG[locale]}>
+<html lang={HTML_LANG[locale]} data-locale={locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -481,6 +481,14 @@ const navItems: Array<{ key: PageKey; label: string }> = [
     <!-- Inertial smooth scrolling (Lenis), deferred off the critical path until interaction or idle -->
     <script>
       import type LenisType from 'lenis';
+      import {
+        GITHUB_RELEASES_API_URL,
+        formatBytes,
+        formatDate,
+        formatDownloadCount,
+        parseGitHubReleases,
+        type GitHubReleaseApi,
+      } from '../data/releases';
 
       const SCROLL_KEY = 'sonivitra-scroll-target';
       const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -667,6 +675,87 @@ const navItems: Array<{ key: PageKey; label: string }> = [
           active = false;
           schedule();
         });
+      })();
+
+      // Live GitHub Releases sync (latest version, direct ZIP link, date, size, SHA-256 and total downloads)
+      (() => {
+        const downloadLink = document.querySelector<HTMLAnchorElement>('[data-release-download-link]');
+        if (!downloadLink) return;
+
+        const rawLocale = document.documentElement.getAttribute('data-locale');
+        const locale: 'pt' | 'en' | 'es' = rawLocale === 'en' || rawLocale === 'es' ? rawLocale : 'pt';
+
+        const syncLiveRelease = async () => {
+          try {
+            const res = await fetch(GITHUB_RELEASES_API_URL, {
+              headers: { Accept: 'application/vnd.github+json' },
+              credentials: 'omit',
+              cache: 'no-store',
+            });
+            if (!res.ok) return;
+
+            const raw = (await res.json()) as GitHubReleaseApi[];
+            const list = parseGitHubReleases(raw);
+            const live = list[0];
+            if (!live) return;
+
+            document.querySelectorAll<HTMLElement>('[data-release-tag]').forEach((el) => {
+              el.textContent = `v${live.version}`;
+            });
+
+            const formattedDate = formatDate(live.publishedAt, locale);
+            document.querySelectorAll<HTMLElement>('[data-release-date]').forEach((el) => {
+              el.textContent = formattedDate;
+            });
+
+            if (live.zipAsset) {
+              downloadLink.href = live.zipAsset.downloadUrl;
+              const sizeEl = document.querySelector<HTMLElement>('[data-release-size]');
+              if (sizeEl) {
+                sizeEl.textContent = `${formatBytes(live.zipAsset.size, locale)} · ZIP`;
+              }
+
+              const psCommand = `Get-FileHash .\\${live.zipAsset.name} -Algorithm SHA256`;
+              const psCmdEl = document.querySelector<HTMLElement>('[data-release-ps-cmd]');
+              const psCopyBtn = document.querySelector<HTMLButtonElement>('[data-release-ps-copy]');
+              if (psCmdEl) psCmdEl.textContent = psCommand;
+              if (psCopyBtn) psCopyBtn.setAttribute('data-copy-text', psCommand);
+            } else {
+              downloadLink.href = live.htmlUrl;
+            }
+
+            document.querySelectorAll<HTMLAnchorElement>('[data-release-link]').forEach((el) => {
+              el.href = live.htmlUrl;
+            });
+
+            const downloadsLabel = formatDownloadCount(live.totalDownloads, locale);
+            const downloadsEl = document.querySelector<HTMLElement>('[data-release-downloads]');
+            const downloadsWrap = document.querySelector<HTMLElement>('[data-release-downloads-wrap]');
+            if (downloadsEl && downloadsWrap && downloadsLabel) {
+              downloadsEl.textContent = downloadsLabel;
+              downloadsWrap.classList.remove('is-empty');
+            }
+
+            if (live.zipSha256) {
+              const shaRow = document.querySelector<HTMLElement>('[data-release-sha-row]');
+              const shaVal = document.querySelector<HTMLElement>('[data-release-sha-value]');
+              if (shaVal) shaVal.textContent = live.zipSha256;
+              if (shaRow) shaRow.hidden = false;
+            }
+          } catch {
+            // Silently keep build-time values if offline or GitHub API is rate-limited
+          }
+        };
+
+        if (typeof window.requestIdleCallback === 'function') {
+          window.requestIdleCallback(() => {
+            void syncLiveRelease();
+          }, { timeout: 1200 });
+        } else {
+          window.setTimeout(() => {
+            void syncLiveRelease();
+          }, 150);
+        }
       })();
     </script>
   </body>

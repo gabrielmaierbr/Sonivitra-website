@@ -5,7 +5,7 @@ import Icon from './Icon.astro';
 import PresetPreview from './PresetPreview.astro';
 import simboloImg from '../assets/simbolo-v4.png';
 import { getFeaturedPresets, getShowcasePresets } from '../data/presets';
-import { formatBytes, formatDate, getLatestRelease } from '../data/releases';
+import { formatBytes, formatDate, formatDownloadCount, getLatestRelease } from '../data/releases';
 import { getDictionary, routeFor, type Locale } from '../i18n';
 
 interface Props {
@@ -22,6 +22,7 @@ const zipSize = latest.zipAsset ? formatBytes(latest.zipAsset.size, locale) : '~
 const zipName = latest.zipAsset?.name ?? `Sonivitra-${latest.version}-windows-x64.zip`;
 const releaseDate = formatDate(latest.publishedAt, locale);
 const zipHref = latest.zipAsset?.downloadUrl ?? latest.htmlUrl;
+const downloadsLabel = formatDownloadCount(latest.totalDownloads, locale);
 const psCommand = `Get-FileHash .\\${zipName} -Algorithm SHA256`;
 ---
 
@@ -311,27 +312,45 @@ const psCommand = `Get-FileHash .\\${zipName} -Algorithm SHA256`;
           </div>
           <div>
             <div class="dl-focal-badges">
-              <span class="badge mono">v{latest.version}</span>
-              <span class="badge badge-neutral">{releaseDate}</span>
+              <span class="badge mono" data-release-tag>v{latest.version}</span>
+              <span class="badge badge-neutral" data-release-date>{releaseDate}</span>
             </div>
             <h2 class="dl-focal-title">{h.ctaTitle}</h2>
           </div>
         </div>
 
         <div class="dl-focal-actions">
-          <a class="btn-win-card" href={zipHref}>
+          <a class="btn-win-card" href={zipHref} data-release-download-link>
             <span class="btn-win-icon">
               <Icon name="windows" size={22} />
             </span>
             <span class="btn-win-copy">
               <strong>{h.ctaDownload}</strong>
-              <small class="mono">{zipSize} · ZIP</small>
+              <small class="mono" data-release-size>{zipSize} · ZIP</small>
             </span>
             <Icon name="download" size={18} class="btn-win-dl" />
           </a>
 
-          <div class="actions-right dl-focal-links">
-            <a class="btn btn-secondary btn-sm" href={latest.htmlUrl} target="_blank" rel="noopener noreferrer">
+          <div class="dl-focal-links">
+            <div
+              class:list={['dl-count-pill', !downloadsLabel && 'is-empty']}
+              data-release-downloads-wrap
+              title={h.ctaDownloadsTooltip}
+              aria-label={h.ctaDownloadsTooltip}
+            >
+              <span class="dl-count-icon" aria-hidden="true">
+                <Icon name="download" size={14} />
+              </span>
+              <span class="dl-count-text" data-release-downloads>{downloadsLabel ?? ''}</span>
+            </div>
+
+            <a
+              class="btn btn-secondary btn-sm dl-releases-btn"
+              href={latest.htmlUrl}
+              data-release-link
+              target="_blank"
+              rel="noopener noreferrer"
+            >
               <Icon name="github" size={14} />
               <span>{h.ctaReleases}</span>
             </a>
@@ -352,12 +371,13 @@ const psCommand = `Get-FileHash .\\${zipName} -Algorithm SHA256`;
         <div class="dl-verify-row">
           <div class="dl-verify-text">
             <span class="dl-verify-label">{h.ctaVerifyLabel}</span>
-            <code class="dl-verify-code" id="home-ps-cmd"><span class="ps-prompt">$</span> {psCommand}</code>
+            <code class="dl-verify-code" id="home-ps-cmd"><span class="ps-prompt">$</span> <span data-release-ps-cmd>{psCommand}</span></code>
           </div>
           <button
             type="button"
             class="icon-btn"
             data-copy-text={psCommand}
+            data-release-ps-copy
             aria-label={h.copySha}
             title={h.copySha}
           >
@@ -365,23 +385,21 @@ const psCommand = `Get-FileHash .\\${zipName} -Algorithm SHA256`;
           </button>
         </div>
 
-        {latest.zipSha256 && (
-          <div class="dl-verify-row">
-            <div class="dl-verify-text">
-              <span class="dl-verify-label">{h.ctaShaLabel}</span>
-              <code class="dl-verify-code" id="home-sha-value">{latest.zipSha256}</code>
-            </div>
-            <button
-              type="button"
-              class="icon-btn"
-              data-copy-target="home-sha-value"
-              aria-label={h.copySha}
-              title={h.copySha}
-            >
-              <Icon name="copy" size={16} />
-            </button>
+        <div class="dl-verify-row" data-release-sha-row hidden={!latest.zipSha256}>
+          <div class="dl-verify-text">
+            <span class="dl-verify-label">{h.ctaShaLabel}</span>
+            <code class="dl-verify-code" id="home-sha-value" data-release-sha-value>{latest.zipSha256 ?? ''}</code>
           </div>
-        )}
+          <button
+            type="button"
+            class="icon-btn"
+            data-copy-target="home-sha-value"
+            aria-label={h.copySha}
+            title={h.copySha}
+          >
+            <Icon name="copy" size={16} />
+          </button>
+        </div>
       </div>
     </div>
   </div>
@@ -1113,7 +1131,52 @@ const psCommand = `Get-FileHash .\\${zipName} -Algorithm SHA256`;
   }
 
   .dl-focal-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 8px;
+    width: 324px;
+    max-width: 100%;
+    align-items: center;
+  }
+
+  .dl-count-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 34px;
+    padding: 0 10px;
+    border-radius: 6px;
+    background: var(--control);
+    border: 1px solid var(--control-stroke);
+    color: var(--text-2);
+    font-size: 0.8rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .dl-count-pill.is-empty {
+    visibility: hidden;
+  }
+
+  .dl-count-icon {
+    display: inline-flex;
+    align-items: center;
+    color: var(--accent);
+    flex: 0 0 auto;
+  }
+
+  .dl-count-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .dl-releases-btn {
+    width: 100%;
+    min-width: 0;
   }
 
   /* Recessed trust & verification panel */
@@ -1271,7 +1334,7 @@ const psCommand = `Get-FileHash .\\${zipName} -Algorithm SHA256`;
       padding: 10px 14px;
     }
     .dl-focal-links {
-      justify-content: flex-end;
+      width: 100%;
     }
     .dl-trust-box {
       padding: 12px;

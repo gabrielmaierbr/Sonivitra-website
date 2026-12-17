@@ -84,6 +84,7 @@ export interface SiteDictionary {
     ctaTitle: string;
     ctaDownload: string;
     ctaReleases: string;
+    ctaDownloadsTooltip: string;
     ctaSmartScreenTitle: string;
     ctaSmartScreenText: string;
     ctaVerifyLabel: string;

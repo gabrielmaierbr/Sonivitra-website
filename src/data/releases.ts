@@ -4,6 +4,8 @@ export interface ReleaseAsset {
   name: string;
   size: number;
   downloadUrl: string;
+  downloadCount: number;
+  digest: string | null;
 }
 
 export interface ReleaseInfo {
@@ -17,53 +19,60 @@ export interface ReleaseInfo {
   sigAsset: ReleaseAsset | null;
   sumsAsset: ReleaseAsset | null;
   zipSha256: string | null;
+  totalDownloads: number | null;
 }
 
-const REPO = 'gabrielmaierbr/Sonivitra';
+export interface GitHubAssetApi {
+  name: string;
+  size: number;
+  download_count?: number;
+  browser_download_url: string;
+  digest?: string | null;
+}
+
+export interface GitHubReleaseApi {
+  tag_name: string;
+  name?: string | null;
+  published_at: string;
+  html_url: string;
+  body?: string | null;
+  draft?: boolean;
+  prerelease?: boolean;
+  assets?: GitHubAssetApi[];
+}
+
+export const GITHUB_REPO = 'gabrielmaierbr/Sonivitra';
+export const GITHUB_RELEASES_API_URL = `https://api.github.com/repos/${GITHUB_REPO}/releases?per_page=100`;
 
 const FALLBACK_RELEASES: ReleaseInfo[] = [
   {
-    tag: 'v1.3.1',
-    version: '1.3.1',
-    name: 'Sonivitra 1.3.1',
-    publishedAt: '2026-12-16T16:37:26Z',
-    htmlUrl: `https://github.com/${REPO}/releases/tag/v1.3.1`,
-    body: `## Sonivitra 1.3.1
-
-### Ilha dinâmica
-- **Várias ilhas:** "+ Nova ilha" cria outra num lugar livre da tela. Duas ilhas nunca ficam no mesmo lugar.
-- O nome da ilha fica na página dela, junto do seletor "Ilha"; **Remover ilha** pede confirmação.
-- **"Usar a ilha" não apaga mais nada:** desligada, ela só some da tela e guarda todas as opções.
-- **Distância da borda da tela** ajustável (de 0 a 120 px).
-- **Widget aberto:** a prévia mostra o widget expandido e dá para escolher um estilo pronto de widget ali.
-
-### Estilos prontos
-- **Galeria nova, em grupos:** Essenciais, Inspirados em sistemas, Temas de cores e Criativos — 36 widgets e 36 ilhas.
-- Widgets novos começam no estilo **Padrão** e ilhas novas no **Adaptativa**.
-
-### Editor e espectro
-- O **Fundo** no editor tem só largura e altura, que agora mudam o tamanho do widget de verdade.
-- **Espectro:** procura o processo que está tocando o som da música e troca sozinho se a captura ficar muda.`,
+    tag: 'v1.3.2',
+    version: '1.3.2',
+    name: 'Sonivitra 1.3.2',
+    publishedAt: '2026-12-17T03:56:35Z',
+    htmlUrl: `https://github.com/${GITHUB_REPO}/releases/tag/v1.3.2`,
+    body: '',
     zipAsset: {
-      name: 'Sonivitra-1.3.1-windows-x64.zip',
-      size: 4171451,
-      downloadUrl: `https://github.com/${REPO}/releases/download/v1.3.1/Sonivitra-1.3.1-windows-x64.zip`,
+      name: 'Sonivitra-1.3.2-windows-x64.zip',
+      size: 4228619,
+      downloadUrl: `https://github.com/${GITHUB_REPO}/releases/download/v1.3.2/Sonivitra-1.3.2-windows-x64.zip`,
+      downloadCount: 0,
+      digest: 'sha256:1a6a920c1e7d1a5e3c95257564318c2ced6bc2153755dda93ad3faedf8a80b18',
     },
-    sigAsset: {
-      name: 'Sonivitra-1.3.1-windows-x64.zip.minisig',
-      size: 281,
-      downloadUrl: `https://github.com/${REPO}/releases/download/v1.3.1/Sonivitra-1.3.1-windows-x64.zip.minisig`,
-    },
-    sumsAsset: {
-      name: 'SHA256SUMS.txt',
-      size: 206,
-      downloadUrl: `https://github.com/${REPO}/releases/download/v1.3.1/SHA256SUMS.txt`,
-    },
-    zipSha256: '1a4ba266d50ed1cd0b831a91a6e21d0267d689b0fed9ff84178c921d8a22dc12',
+    sigAsset: null,
+    sumsAsset: null,
+    zipSha256: '1a6a920c1e7d1a5e3c95257564318c2ced6bc2153755dda93ad3faedf8a80b18',
+    totalDownloads: null,
   },
 ];
 
 let cachedReleases: Promise<ReleaseInfo[]> | null = null;
+
+export function extractDigestSha256(digest?: string | null): string | null {
+  if (!digest) return null;
+  const cleaned = digest.replace(/^sha256:/i, '').trim();
+  return /^[a-fA-F0-9]{64}$/.test(cleaned) ? cleaned.toLowerCase() : null;
+}
 
 function parseSha256ForZip(sumsText: string, zipName: string): string | null {
   for (const raw of sumsText.split(/\r?\n/)) {
@@ -74,12 +83,88 @@ function parseSha256ForZip(sumsText: string, zipName: string): string | null {
       return m[1].toLowerCase();
     }
   }
-  // Fallback: first 64-hex hash pointing to a .zip
   for (const raw of sumsText.split(/\r?\n/)) {
     const m = /^([a-fA-F0-9]{64})\s+\*?(.+\.zip)$/i.exec(raw.trim());
     if (m) return m[1].toLowerCase();
   }
   return null;
+}
+
+function findAppZipAsset(assets: GitHubAssetApi[]): GitHubAssetApi | null {
+  return (
+    assets.find((a) => /^Sonivitra-.*\.zip$/i.test(a.name)) ??
+    assets.find((a) => a.name.toLowerCase().endsWith('.zip')) ??
+    null
+  );
+}
+
+export function isAppRelease(r: GitHubReleaseApi): boolean {
+  if (r.draft || r.prerelease) return false;
+  if (/^romanization/i.test(r.tag_name)) return false;
+  const assets = r.assets ?? [];
+  return assets.some((a) => /^Sonivitra-.*\.zip$/i.test(a.name)) || /^v?\d+\.\d+/i.test(r.tag_name);
+}
+
+export function parseGitHubReleases(rawList: GitHubReleaseApi[]): ReleaseInfo[] {
+  if (!Array.isArray(rawList)) return [];
+
+  const appReleases = rawList.filter(isAppRelease);
+  if (appReleases.length === 0) return [];
+
+  let totalDownloads = 0;
+  for (const r of rawList) {
+    if (r.draft || /^romanization/i.test(r.tag_name)) continue;
+    for (const a of r.assets ?? []) {
+      if (/^Sonivitra-.*\.zip$/i.test(a.name)) {
+        totalDownloads += a.download_count ?? 0;
+      }
+    }
+  }
+
+  return appReleases.map((r) => {
+    const assets = r.assets ?? [];
+    const zip = findAppZipAsset(assets);
+    const sig = assets.find((a) => a.name.endsWith('.minisig')) ?? null;
+    const sums = assets.find((a) => a.name.toUpperCase() === 'SHA256SUMS.TXT') ?? null;
+
+    return {
+      tag: r.tag_name,
+      version: r.tag_name.replace(/^v/i, ''),
+      name: r.name?.trim() || `Sonivitra ${r.tag_name.replace(/^v/i, '')}`,
+      publishedAt: r.published_at,
+      htmlUrl: r.html_url,
+      body: (r.body ?? '').trim(),
+      zipAsset: zip
+        ? {
+            name: zip.name,
+            size: zip.size,
+            downloadUrl: zip.browser_download_url,
+            downloadCount: zip.download_count ?? 0,
+            digest: zip.digest ?? null,
+          }
+        : null,
+      sigAsset: sig
+        ? {
+            name: sig.name,
+            size: sig.size,
+            downloadUrl: sig.browser_download_url,
+            downloadCount: sig.download_count ?? 0,
+            digest: sig.digest ?? null,
+          }
+        : null,
+      sumsAsset: sums
+        ? {
+            name: sums.name,
+            size: sums.size,
+            downloadUrl: sums.browser_download_url,
+            downloadCount: sums.download_count ?? 0,
+            digest: sums.digest ?? null,
+          }
+        : null,
+      zipSha256: extractDigestSha256(zip?.digest),
+      totalDownloads,
+    };
+  });
 }
 
 async function fetchReleasesOnce(): Promise<ReleaseInfo[]> {
@@ -93,7 +178,7 @@ async function fetchReleasesOnce(): Promise<ReleaseInfo[]> {
       headers.Authorization = `Bearer ${token}`;
     }
 
-    const res = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=25`, {
+    const res = await fetch(GITHUB_RELEASES_API_URL, {
       headers,
       signal: AbortSignal.timeout(10000),
     });
@@ -102,49 +187,15 @@ async function fetchReleasesOnce(): Promise<ReleaseInfo[]> {
       return FALLBACK_RELEASES;
     }
 
-    const rawList = (await res.json()) as Array<{
-      tag_name: string;
-      name: string | null;
-      published_at: string;
-      html_url: string;
-      body: string | null;
-      draft: boolean;
-      prerelease: boolean;
-      assets: Array<{
-        name: string;
-        size: number;
-        browser_download_url: string;
-      }>;
-    }>;
-
-    const stable = rawList.filter((r) => !r.draft && !r.prerelease);
-    if (stable.length === 0) {
+    const rawList = (await res.json()) as GitHubReleaseApi[];
+    const mapped = parseGitHubReleases(rawList);
+    if (mapped.length === 0) {
       return FALLBACK_RELEASES;
     }
 
-    const mapped: ReleaseInfo[] = stable.map((r) => {
-      const assets = r.assets ?? [];
-      const zip = assets.find((a) => a.name.endsWith('.zip')) ?? null;
-      const sig = assets.find((a) => a.name.endsWith('.minisig')) ?? null;
-      const sums = assets.find((a) => a.name.toUpperCase() === 'SHA256SUMS.TXT') ?? null;
-
-      return {
-        tag: r.tag_name,
-        version: r.tag_name.replace(/^v/, ''),
-        name: r.name?.trim() || `Sonivitra ${r.tag_name.replace(/^v/, '')}`,
-        publishedAt: r.published_at,
-        htmlUrl: r.html_url,
-        body: (r.body ?? '').trim(),
-        zipAsset: zip ? { name: zip.name, size: zip.size, downloadUrl: zip.browser_download_url } : null,
-        sigAsset: sig ? { name: sig.name, size: sig.size, downloadUrl: sig.browser_download_url } : null,
-        sumsAsset: sums ? { name: sums.name, size: sums.size, downloadUrl: sums.browser_download_url } : null,
-        zipSha256: null,
-      };
-    });
-
-    // Fetch SHA256SUMS.txt for the latest release at build time
+    // Fallback to SHA256SUMS.txt if GitHub asset digest is missing on the latest release
     const latest = mapped[0];
-    if (latest?.sumsAsset && latest.zipAsset) {
+    if (latest && !latest.zipSha256 && latest.sumsAsset && latest.zipAsset) {
       try {
         const sumRes = await fetch(latest.sumsAsset.downloadUrl, {
           headers: { 'User-Agent': 'Sonivitra-Website-Build' },
@@ -194,6 +245,16 @@ export function formatDate(iso: string, locale: Locale): string {
     month: 'short',
     day: 'numeric',
   }).format(date);
+}
+
+export function formatDownloadCount(count: number | null, locale: Locale): string | null {
+  if (count === null || count < 0) return null;
+  const tag = locale === 'pt' ? 'pt-BR' : locale === 'es' ? 'es-ES' : 'en-US';
+  const formatted = new Intl.NumberFormat(tag).format(count);
+  if (locale === 'es') {
+    return count === 1 ? `${formatted} descarga` : `${formatted} descargas`;
+  }
+  return count === 1 ? `${formatted} download` : `${formatted} downloads`;
 }
 
 function escapeHtml(s: string): string {
