@@ -1188,7 +1188,7 @@ html.reveal-ready [data-reveal].is-visible {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.5fr repeat(3, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));
   gap: 32px;
   margin-bottom: 32px;
 }
@@ -1320,22 +1320,54 @@ html.reveal-ready [data-reveal].is-visible {
   }
   .grid-2,
   .grid-3,
-  .grid-4,
+  .grid-4 {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .footer-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 20px;
+  }
+  .footer-brand {
+    grid-column: 1 / -1;
+  }
+  .footer-brand p {
+    max-width: none;
+  }
+  .page-hero {
+    padding-top: 34px;
+    padding-bottom: 20px;
   }
   .section {
-    padding-block: 52px;
+    padding-block: 44px;
+  }
+  .section-tight {
+    padding-block: 28px;
+  }
+  .section-head {
+    margin-bottom: 24px;
   }
   .container {
-    padding-inline: 18px;
+    padding-inline: 16px;
   }
   .panel {
-    padding: 20px;
+    padding: 18px;
+  }
+  .card {
+    padding: 18px;
   }
   .option-row {
     flex-direction: column;
     align-items: flex-start;
+    padding: 14px 16px;
+  }
+  .notice {
+    padding: 14px 16px;
+    gap: 12px;
+  }
+  .code-block {
+    max-width: 100%;
+    padding: 14px;
+    font-size: 0.8rem;
   }
   .footer-bottom {
     flex-direction: column;
@@ -1343,16 +1375,38 @@ html.reveal-ready [data-reveal].is-visible {
     gap: 14px;
   }
   .lang-switch {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: 1.45fr 0.78fr 0.78fr;
     width: 100%;
     max-width: 100%;
     gap: 2px;
   }
   .lang-btn {
-    flex: 1 1 auto;
-    width: auto;
-    min-width: 84px;
-    padding: 0 10px;
+    width: 100%;
+    min-width: 0;
+    padding: 0 6px;
+    font-size: 0.74rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+@media (max-width: 440px) {
+  .header-inner {
+    gap: 8px;
+  }
+  .brand-link {
+    font-size: 1.02rem;
+    gap: 8px;
+  }
+  .header-actions {
+    gap: 6px;
+  }
+  .lang-trigger {
+    width: 74px;
+    padding: 0 8px;
+  }
+  .actions-right .btn:not(.btn-sm) {
+    width: 100%;
   }
 }

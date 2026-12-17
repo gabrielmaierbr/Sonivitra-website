@@ -135,8 +135,33 @@ const releases = await getReleases();
     margin-bottom: 10px;
   }
 
+  .cl-card {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
   .cl-empty {
     color: var(--text-3);
     font-size: 0.92rem;
+  }
+
+  @media (max-width: 640px) {
+    .cl-head {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .cl-head .btn-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      width: 100%;
+      gap: 10px;
+    }
+    .cl-head .btn-sm {
+      width: 100%;
+      min-width: 0;
+    }
+    .cl-title {
+      font-size: 1.18rem;
+    }
   }
 </style>

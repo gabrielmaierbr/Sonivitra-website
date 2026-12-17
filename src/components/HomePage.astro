@@ -756,6 +756,7 @@ const psCommand = `Get-FileHash .\\${zipName} -Algorithm SHA256`;
     display: flex;
     flex-direction: column;
     gap: 16px;
+    min-width: 0;
   }
 
   .lyric-card {
@@ -765,6 +766,8 @@ const psCommand = `Get-FileHash .\\${zipName} -Algorithm SHA256`;
     border-radius: var(--radius-panel);
     padding: 22px 24px;
     box-shadow: var(--shadow-md);
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 
   .lyric-card-label {
@@ -1013,6 +1016,7 @@ const psCommand = `Get-FileHash .\\${zipName} -Algorithm SHA256`;
 
   .dl-focal-badges {
     display: flex;
+    flex-wrap: wrap;
     gap: 8px;
     margin-bottom: 6px;
   }
@@ -1204,7 +1208,7 @@ const psCommand = `Get-FileHash .\\${zipName} -Algorithm SHA256`;
       padding: 18px;
     }
     .lyrics-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
     }
     .tb-real-ring {
       display: none;
@@ -1213,10 +1217,17 @@ const psCommand = `Get-FileHash .\\${zipName} -Algorithm SHA256`;
 
   @media (max-width: 680px) {
     .desktop-canvas {
-      grid-template-columns: 1fr;
+      grid-template-columns: minmax(0, 1fr);
+      padding: 14px;
+      gap: 12px;
+    }
+    .desktop-widget-slot {
+      min-height: 124px;
     }
     .desktop-taskbar {
       grid-template-columns: minmax(0, 1fr) auto;
+      padding: 4px 10px;
+      gap: 8px;
     }
     .tb-left {
       overflow: hidden;
@@ -1224,8 +1235,30 @@ const psCommand = `Get-FileHash .\\${zipName} -Algorithm SHA256`;
     .tb-center {
       display: none;
     }
+    .lyric-card {
+      padding: 18px;
+    }
+    .kl-active {
+      font-size: 1.22rem;
+    }
     .dl-focal {
-      padding: 20px;
+      padding: 18px;
+    }
+    .dl-focal-top {
+      gap: 18px;
+    }
+    .dl-focal-brand {
+      gap: 14px;
+    }
+    .dl-app-tile {
+      width: 56px;
+      height: 56px;
+      flex: 0 0 56px;
+      border-radius: 14px;
+    }
+    .dl-app-tile img {
+      width: 42px;
+      height: 42px;
     }
     .dl-focal-actions {
       width: 100%;
@@ -1240,11 +1273,17 @@ const psCommand = `Get-FileHash .\\${zipName} -Algorithm SHA256`;
     .dl-focal-links {
       justify-content: flex-end;
     }
+    .dl-trust-box {
+      padding: 12px;
+    }
   }
 
   @media (max-width: 420px) {
     .tb-bars {
       display: none;
+    }
+    .btn-win-copy strong {
+      font-size: 0.92rem;
     }
   }
 
