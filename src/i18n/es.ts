@@ -5,7 +5,7 @@ export const es: SiteDictionary = {
   siteName: 'Sonivitra',
   tagline: 'Widgets de música, islas dinámicas y letras sincronizadas para Windows.',
   skipToContent: 'Ir al contenido',
-  ogImage: '/og-es.png',
+  ogImage: '/og-image.png',
   ogImageAlt: 'Sonivitra — Widgets de música, islas dinámicas y espectro en tiempo real para Windows',
   nav: {
     styles: 'Estilos',

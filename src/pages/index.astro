@@ -8,7 +8,7 @@ const rootUrl = `${siteOrigin}/`;
 const ptUrl = `${siteOrigin}/pt/`;
 const enUrl = `${siteOrigin}/en/`;
 const esUrl = `${siteOrigin}/es/`;
-const ogImageUrl = `${siteOrigin}/og-en.png`;
+const ogImageUrl = `${siteOrigin}/og-image.png`;
 ---
 
 <!doctype html>
@@ -42,6 +42,8 @@ const ogImageUrl = `${siteOrigin}/og-en.png`;
       content="Native Rust music widgets, dynamic islands, synchronized lyrics, and real-time audio spectrum for Windows 10 & 11."
     />
     <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:secure_url" content={ogImageUrl} />
+    <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Sonivitra" />

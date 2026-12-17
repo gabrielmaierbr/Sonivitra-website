@@ -288,14 +288,24 @@ const psCommand = `Get-FileHash .\\${zipName} -Algorithm SHA256`;
     </div>
 
     <div class="option-block faq-list">
-      {h.faq.map((item) => (
-        <details class="faq-item">
-          <summary class="faq-summary">
+      {h.faq.map((item, idx) => (
+        <div class="faq-item" data-faq-open="false">
+          <button
+            type="button"
+            class="faq-summary"
+            aria-expanded="false"
+            aria-controls={`faq-panel-${idx}`}
+            data-faq-trigger
+          >
             <span>{item.q}</span>
             <span class="faq-chevron" aria-hidden="true"><Icon name="chevron-down" size={18} /></span>
-          </summary>
-          <p class="faq-answer">{item.a}</p>
-        </details>
+          </button>
+          <div class="faq-panel" id={`faq-panel-${idx}`} aria-hidden="true">
+            <div class="faq-panel-clip">
+              <p class="faq-answer">{item.a}</p>
+            </div>
+          </div>
+        </div>
       ))}
     </div>
   </div>
@@ -432,6 +442,19 @@ const psCommand = `Get-FileHash .\\${zipName} -Algorithm SHA256`;
         navigator.clipboard.writeText(txt).then(function () {
           flashBtn(btn);
         });
+      });
+    });
+
+    document.querySelectorAll('[data-faq-trigger]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var item = btn.closest('.faq-item');
+        if (!item) return;
+        var nextOpen = item.getAttribute('data-faq-open') !== 'true';
+        item.setAttribute('data-faq-open', nextOpen ? 'true' : 'false');
+        btn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+        var panelId = btn.getAttribute('aria-controls');
+        var panel = panelId && document.getElementById(panelId);
+        if (panel) panel.setAttribute('aria-hidden', nextOpen ? 'false' : 'true');
       });
     });
   })();
@@ -932,17 +955,26 @@ const psCommand = `Get-FileHash .\\${zipName} -Algorithm SHA256`;
     font-weight: 600;
   }
 
-  /* FAQ */
+  /* FAQ — smooth motion grid-row accordion */
   .faq-item {
     border-bottom: 1px solid var(--divider);
+    transition: background-color 220ms ease;
   }
 
   .faq-item:last-child {
     border-bottom: none;
   }
 
+  .faq-item[data-faq-open="true"] {
+    background: var(--subtle-hover);
+  }
+
   .faq-summary {
-    list-style: none;
+    width: 100%;
+    border: 0;
+    background: transparent;
+    font-family: var(--font-body);
+    text-align: left;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -952,10 +984,7 @@ const psCommand = `Get-FileHash .\\${zipName} -Algorithm SHA256`;
     font-size: 0.97rem;
     cursor: pointer;
     color: var(--text);
-  }
-
-  .faq-summary::-webkit-details-marker {
-    display: none;
+    transition: background-color 180ms ease, color 180ms ease;
   }
 
   .faq-summary:hover {
@@ -963,21 +992,50 @@ const psCommand = `Get-FileHash .\\${zipName} -Algorithm SHA256`;
   }
 
   .faq-chevron {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     flex: 0 0 auto;
     color: var(--text-2);
-    transition: transform 180ms ease;
+    transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), color 200ms ease;
   }
 
-  .faq-item[open] .faq-chevron {
+  .faq-item[data-faq-open="true"] .faq-chevron {
     transform: rotate(180deg);
+    color: var(--accent);
+  }
+
+  .faq-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 240ms ease;
+  }
+
+  .faq-item[data-faq-open="true"] .faq-panel {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+
+  .faq-panel-clip {
+    overflow: hidden;
+    min-height: 0;
   }
 
   .faq-answer {
-    padding: 0 20px 17px;
+    padding: 0 20px 18px;
     color: var(--text-2);
     font-size: 0.93rem;
     line-height: 1.58;
     max-width: 74ch;
+    transform: translateY(-6px);
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .faq-item[data-faq-open="true"] .faq-answer {
+    transform: translateY(0);
   }
 
   /* Enriched Download Focal Card */
