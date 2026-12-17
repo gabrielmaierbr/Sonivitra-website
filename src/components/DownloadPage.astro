@@ -68,15 +68,15 @@ const smartscreenLabels = {
           </div>
         </div>
 
-        <div class="btn-row">
+        <div class="actions-right" style="margin-left:auto;">
           <a class="btn btn-primary btn-lg" href={latest.zipAsset?.downloadUrl ?? latest.htmlUrl}>
-            <Icon name="download" size={18} />
+            <Icon name="windows" size={18} />
             <span>{dp.downloadZip}</span>
           </a>
         </div>
       </div>
 
-      <div class="dl-secondary-links">
+      <div class="dl-secondary-links actions-right">
         {latest.sigAsset && (
           <a class="btn btn-secondary btn-sm" href={latest.sigAsset.downloadUrl}>
             <Icon name="shield" size={14} />

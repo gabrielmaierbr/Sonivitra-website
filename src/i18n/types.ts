@@ -95,6 +95,11 @@ export interface SiteDictionary {
     ctaLead: string;
     ctaDownload: string;
     ctaReleases: string;
+    ctaSmartScreenTitle: string;
+    ctaSmartScreenText: string;
+    ctaVerifyLabel: string;
+    ctaShaLabel: string;
+    ctaPlatform: string;
     copySha: string;
     copiedSha: string;
   };

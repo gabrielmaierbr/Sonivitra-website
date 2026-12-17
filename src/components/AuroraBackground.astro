@@ -1,0 +1,288 @@
+---
+---
+
+<div class="aurora-backdrop" aria-hidden="true">
+  <span class="aurora-orb aurora-orb-1"></span>
+  <span class="aurora-orb aurora-orb-2"></span>
+  <span class="aurora-orb aurora-orb-3"></span>
+  <canvas id="aurora-canvas" class="aurora-canvas"></canvas>
+</div>
+
+<style>
+  .aurora-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .aurora-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(88px);
+    opacity: 0.42;
+    will-change: transform;
+  }
+
+  .aurora-orb-1 {
+    width: 520px;
+    height: 440px;
+    top: -140px;
+    left: -100px;
+    background: radial-gradient(circle, #5b47a8 0%, transparent 70%);
+    animation: orb-drift-1 18s ease-in-out infinite alternate;
+  }
+
+  .aurora-orb-2 {
+    width: 460px;
+    height: 420px;
+    right: -120px;
+    top: 22%;
+    background: radial-gradient(circle, #35478c 0%, transparent 72%);
+    animation: orb-drift-2 22s ease-in-out infinite alternate;
+  }
+
+  .aurora-orb-3 {
+    width: 500px;
+    height: 380px;
+    bottom: -140px;
+    left: 18%;
+    background: radial-gradient(circle, #462f82 0%, transparent 72%);
+    animation: orb-drift-3 25s ease-in-out infinite alternate;
+  }
+
+  :global(:root[data-theme="light"]) .aurora-orb {
+    opacity: 0.34;
+  }
+
+  :global(:root[data-theme="light"]) .aurora-orb-1 {
+    background: radial-gradient(circle, #cbbdff 0%, transparent 70%);
+  }
+
+  :global(:root[data-theme="light"]) .aurora-orb-2 {
+    background: radial-gradient(circle, #c8d8ff 0%, transparent 72%);
+  }
+
+  :global(:root[data-theme="light"]) .aurora-orb-3 {
+    background: radial-gradient(circle, #e2d4ff 0%, transparent 72%);
+  }
+
+  @media (prefers-color-scheme: light) {
+    :global(:root:not([data-theme="dark"])) .aurora-orb {
+      opacity: 0.34;
+    }
+    :global(:root:not([data-theme="dark"])) .aurora-orb-1 {
+      background: radial-gradient(circle, #cbbdff 0%, transparent 70%);
+    }
+    :global(:root:not([data-theme="dark"])) .aurora-orb-2 {
+      background: radial-gradient(circle, #c8d8ff 0%, transparent 72%);
+    }
+    :global(:root:not([data-theme="dark"])) .aurora-orb-3 {
+      background: radial-gradient(circle, #e2d4ff 0%, transparent 72%);
+    }
+  }
+
+  .aurora-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  @keyframes orb-drift-1 {
+    from { transform: translate3d(0, 0, 0) scale(1); }
+    to { transform: translate3d(70px, 45px, 0) scale(1.1); }
+  }
+
+  @keyframes orb-drift-2 {
+    from { transform: translate3d(0, 0, 0) scale(1); }
+    to { transform: translate3d(-65px, 60px, 0) scale(1.08); }
+  }
+
+  @keyframes orb-drift-3 {
+    from { transform: translate3d(0, 0, 0) scale(1); }
+    to { transform: translate3d(55px, -40px, 0) scale(1.12); }
+  }
+
+  @media (prefers-reduced-motion: reduce), (forced-colors: active) {
+    .aurora-orb {
+      animation: none;
+    }
+    .aurora-canvas {
+      display: none;
+    }
+  }
+</style>
+
+<script is:inline>
+  (function () {
+    var canvas = document.getElementById('aurora-canvas');
+    if (!canvas) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.matchMedia('(forced-colors: active)').matches) return;
+
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    // 1.5 cm at standard 96 CSS DPI ≈ 56.7 px
+    var RADIUS = 58;
+    var SPACING = 22;
+
+    var w = 0;
+    var h = 0;
+    var dpr = 1;
+    var mouseX = -999;
+    var mouseY = -999;
+    var curX = -999;
+    var curY = -999;
+    var active = 0;
+    var targetActive = 0;
+    var particles = [];
+
+    function resize() {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = window.innerWidth;
+      h = window.innerHeight;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      // Gentle ambient drifting bokeh dots
+      var count = Math.min(34, Math.max(16, Math.round((w * h) / 48000)));
+      particles = [];
+      for (var i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          vx: (Math.random() - 0.5) * 0.22,
+          vy: (Math.random() - 0.5) * 0.18,
+          r: 1.1 + Math.random() * 1.4,
+          phase: Math.random() * Math.PI * 2,
+        });
+      }
+    }
+
+    function isLight() {
+      var attr = document.documentElement.getAttribute('data-theme');
+      if (attr === 'light') return true;
+      if (attr === 'dark') return false;
+      return window.matchMedia('(prefers-color-scheme: light)').matches;
+    }
+
+    window.addEventListener('resize', resize, { passive: true });
+    window.addEventListener(
+      'pointermove',
+      function (e) {
+        if (e.pointerType === 'touch') return;
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        if (curX < -500) {
+          curX = mouseX;
+          curY = mouseY;
+        }
+        targetActive = 1;
+      },
+      { passive: true }
+    );
+    document.addEventListener('pointerleave', function () {
+      targetActive = 0;
+    });
+
+    resize();
+
+    var start = performance.now();
+    function tick(now) {
+      var t = (now - start) * 0.001;
+      var light = isLight();
+
+      curX += (mouseX - curX) * 0.24;
+      curY += (mouseY - curY) * 0.24;
+      active += (targetActive - active) * 0.12;
+
+      ctx.clearRect(0, 0, w, h);
+
+      // 1. Subtle drifting ambient particles across the page
+      for (var i = 0; i < particles.length; i++) {
+        var p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < -10) p.x = w + 10;
+        if (p.x > w + 10) p.x = -10;
+        if (p.y < -10) p.y = h + 10;
+        if (p.y > h + 10) p.y = -10;
+
+        var pulse = 0.22 + 0.16 * Math.sin(t * 1.3 + p.phase);
+        ctx.fillStyle = light
+          ? 'rgba(91, 69, 214, ' + (pulse * 0.55).toFixed(3) + ')'
+          : 'rgba(198, 180, 255, ' + pulse.toFixed(3) + ')';
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // 2. Crisp ~1.5 cm hover spotlight + reactive dot mesh around the mouse
+      if (active > 0.01 && curX > -100) {
+        var grad = ctx.createRadialGradient(curX, curY, 2, curX, curY, RADIUS);
+        if (light) {
+          grad.addColorStop(0, 'rgba(91, 69, 214, ' + (0.16 * active).toFixed(3) + ')');
+          grad.addColorStop(0.65, 'rgba(91, 69, 214, ' + (0.06 * active).toFixed(3) + ')');
+          grad.addColorStop(1, 'rgba(91, 69, 214, 0)');
+        } else {
+          grad.addColorStop(0, 'rgba(198, 180, 255, ' + (0.24 * active).toFixed(3) + ')');
+          grad.addColorStop(0.6, 'rgba(130, 207, 255, ' + (0.10 * active).toFixed(3) + ')');
+          grad.addColorStop(1, 'rgba(198, 180, 255, 0)');
+        }
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(curX, curY, RADIUS, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Fine ring at ~1.5cm perimeter
+        ctx.strokeStyle = light
+          ? 'rgba(91, 69, 214, ' + (0.14 * active).toFixed(3) + ')'
+          : 'rgba(198, 180, 255, ' + (0.18 * active).toFixed(3) + ')';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(curX, curY, RADIUS - 1, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Illuminate dot grid nodes strictly inside the 1.5 cm radius
+        var minCol = Math.floor((curX - RADIUS) / SPACING);
+        var maxCol = Math.ceil((curX + RADIUS) / SPACING);
+        var minRow = Math.floor((curY - RADIUS) / SPACING);
+        var maxRow = Math.ceil((curY + RADIUS) / SPACING);
+
+        for (var col = minCol; col <= maxCol; col++) {
+          var gx = col * SPACING;
+          for (var row = minRow; row <= maxRow; row++) {
+            var gy = row * SPACING;
+            var dx = gx - curX;
+            var dy = gy - curY;
+            var dist = Math.hypot(dx, dy);
+            if (dist < RADIUS) {
+              var k = 1 - dist / RADIUS;
+              var strength = k * k * active;
+              // Gentle radial repel micro-motion
+              var push = (1 - k) * 2.5;
+              var px = gx + (dist > 0.1 ? (dx / dist) * push : 0);
+              var py = gy + (dist > 0.1 ? (dy / dist) * push : 0);
+              var dotR = 1.0 + 1.35 * k;
+              ctx.fillStyle = light
+                ? 'rgba(91, 69, 214, ' + (0.58 * strength).toFixed(3) + ')'
+                : 'rgba(216, 202, 255, ' + (0.78 * strength).toFixed(3) + ')';
+              ctx.beginPath();
+              ctx.arc(px, py, dotR, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+        }
+      }
+
+      requestAnimationFrame(tick);
+    }
+
+    requestAnimationFrame(tick);
+  })();
+</script>

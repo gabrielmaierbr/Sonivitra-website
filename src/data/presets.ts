@@ -120,6 +120,13 @@ export const WIDGET_PRESETS: PresetEntry[] = rawCatalog.widgets as PresetEntry[]
 export const ISLAND_PRESETS: PresetEntry[] = rawCatalog.islands as PresetEntry[];
 export const ALL_PRESETS: PresetEntry[] = [...WIDGET_PRESETS, ...ISLAND_PRESETS];
 
+export function getShowcasePresets(): PresetEntry[] {
+  const keys = ['padrao', 'aurora', 'vinil', 'letras', 'synthwave', 'papel'];
+  return keys
+    .map((k) => WIDGET_PRESETS.find((w) => w.key === k))
+    .filter((w): w is PresetEntry => Boolean(w));
+}
+
 export function getFeaturedPresets(): PresetEntry[] {
   const featuredKeys = [
     'padrao',

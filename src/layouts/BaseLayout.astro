@@ -1,5 +1,6 @@
 ---
 import '../styles/aurora.css';
+import AuroraBackground from '../components/AuroraBackground.astro';
 import Icon from '../components/Icon.astro';
 import {
   alternateLinks,
@@ -94,6 +95,7 @@ const navItems: Array<{ key: PageKey; label: string }> = [
   </head>
 
   <body>
+    <AuroraBackground />
     <a class="skip-link" href="#main-content">{t.skipToContent}</a>
 
     <header class="site-header">
