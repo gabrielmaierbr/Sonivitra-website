@@ -12,7 +12,8 @@
     "sync:presets": "node scripts/sync-presets.mjs"
   },
   "dependencies": {
-    "astro": "^5.7.0"
+    "astro": "^5.7.0",
+    "lenis": "^1.3.31"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4",
