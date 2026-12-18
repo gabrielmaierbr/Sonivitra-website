@@ -1,6 +1,6 @@
 # Sonivitra Website
 
-Official static website for [Sonivitra](https://github.com/gabrielmaierbr/Sonivitra): native music widgets, dynamic islands, synchronized lyrics and a real-time audio spectrum for Windows 11.
+Official static website for [Sonivitra](https://github.com/gabrielmaierbr/Sonivitra): native music widgets, dynamic islands, synchronized lyrics and a real-time audio spectrum for Windows 10 and 11.
 
 Live at **https://sonivitra.gmaier.com.br**.
 
@@ -66,7 +66,7 @@ src/styles/        Aurora design system
 
 ## Deployment
 
-`.github/workflows/deploy.yml` builds the site and publishes `dist/` to GitHub Pages on every push to `main`, on manual runs, and when a `release-published` repository dispatch arrives (so a new program release refreshes the download page).
+The site is hosted on **Cloudflare Pages**, built automatically from `main` using `npm run build` with output directory `dist/`. Security headers are configured via `public/_headers`.
 
 ## License
 
