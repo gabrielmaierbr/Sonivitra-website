@@ -68,21 +68,6 @@
     background: radial-gradient(circle, #e2d4ff 0%, transparent 72%);
   }
 
-  @media (prefers-color-scheme: light) {
-    :global(:root:not([data-theme="dark"])) .aurora-orb {
-      opacity: 0.34;
-    }
-    :global(:root:not([data-theme="dark"])) .aurora-orb-1 {
-      background: radial-gradient(circle, #cbbdff 0%, transparent 70%);
-    }
-    :global(:root:not([data-theme="dark"])) .aurora-orb-2 {
-      background: radial-gradient(circle, #c8d8ff 0%, transparent 72%);
-    }
-    :global(:root:not([data-theme="dark"])) .aurora-orb-3 {
-      background: radial-gradient(circle, #e2d4ff 0%, transparent 72%);
-    }
-  }
-
   .aurora-canvas {
     position: absolute;
     inset: 0;
@@ -138,13 +123,9 @@
     var targetActive = 0;
     var particles = [];
     var lightMode = false;
-    var lightQuery = window.matchMedia('(prefers-color-scheme: light)');
 
     function updateTheme() {
-      var attr = document.documentElement.getAttribute('data-theme');
-      if (attr === 'light') lightMode = true;
-      else if (attr === 'dark') lightMode = false;
-      else lightMode = lightQuery.matches;
+      lightMode = document.documentElement.getAttribute('data-theme') === 'light';
     }
 
     updateTheme();
@@ -153,9 +134,6 @@
         attributes: true,
         attributeFilter: ['data-theme'],
       });
-    }
-    if (lightQuery.addEventListener) {
-      lightQuery.addEventListener('change', updateTheme);
     }
 
     function applySize(nextW, nextH) {

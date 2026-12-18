@@ -42,7 +42,7 @@ const navItems: Array<{ key: PageKey; label: string }> = [
 ---
 
 <!doctype html>
-<html lang={HTML_LANG[locale]} data-locale={locale}>
+<html lang={HTML_LANG[locale]} data-locale={locale} data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -55,8 +55,7 @@ const navItems: Array<{ key: PageKey; label: string }> = [
       <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />
     ))}
 
-    <meta name="theme-color" content="#161722" media="(prefers-color-scheme: dark)" />
-    <meta name="theme-color" content="#ECEAF5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#161722" />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
@@ -323,9 +322,7 @@ const navItems: Array<{ key: PageKey; label: string }> = [
         if (themeBtn) {
           themeBtn.addEventListener('click', function () {
             var root = document.documentElement;
-            var current = root.getAttribute('data-theme');
-            var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
-            var isCurrentlyLight = current === 'light' || (!current && prefersLight);
+            var isCurrentlyLight = root.getAttribute('data-theme') === 'light';
             var next = isCurrentlyLight ? 'dark' : 'light';
             root.setAttribute('data-theme', next);
             try {

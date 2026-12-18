@@ -62,54 +62,6 @@
   --glow-surface-2: rgba(242, 158, 184, 0.035);
 }
 
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
-    color-scheme: light;
-    --bg-base: #eceaf5;
-    --bg-glow: #d8cefa;
-    --bg-low-glow: #dde2f8;
-    --panel: #f6f5fb;
-    --panel-translucent: rgba(246, 245, 251, 0.88);
-    --panel-stroke: rgba(0, 0, 0, 0.08);
-    --card: #ffffff;
-    --card-hover: #faf9fe;
-    --card-stroke: rgba(0, 0, 0, 0.07);
-    --divider: #eceaf3;
-    --control: #f3f2f8;
-    --control-hover: #ebeaf2;
-    --control-pressed: #e4e3ec;
-    --control-stroke: rgba(0, 0, 0, 0.10);
-    --subtle-hover: rgba(0, 0, 0, 0.04);
-    --text: rgba(0, 0, 0, 0.90);
-    --text-2: rgba(0, 0, 0, 0.64);
-    --text-3: rgba(0, 0, 0, 0.50);
-    --accent: #5b45d6;
-    --accent-hover: #4c37c4;
-    --accent-soft: rgba(91, 69, 214, 0.11);
-    --accent-border: rgba(91, 69, 214, 0.32);
-    --on-accent: #ffffff;
-    --selection: #e2dbfb;
-    --nav-selected: rgba(91, 69, 214, 0.16);
-    --nav-hover: rgba(91, 69, 214, 0.08);
-    --shadow-sm: 0 2px 8px rgba(24, 20, 56, 0.06);
-    --shadow-md: 0 12px 32px rgba(24, 20, 56, 0.10);
-    --shadow-lg: 0 24px 60px rgba(24, 20, 56, 0.14);
-    --code-bg: #efedf7;
-    --info-bg: rgba(91, 69, 214, 0.08);
-    --info-border: rgba(91, 69, 214, 0.24);
-    --warn-bg: rgba(180, 100, 20, 0.08);
-    --warn-border: rgba(180, 100, 20, 0.28);
-    --warn-text: #7b4208;
-    --ok-text: #16653c;
-    --glow-border-1: rgba(91, 69, 214, 0.88);
-    --glow-border-2: rgba(139, 92, 246, 0.56);
-    --glow-border-3: rgba(219, 98, 162, 0.34);
-    --glow-border-4: rgba(74, 156, 238, 0.14);
-    --glow-surface: rgba(91, 69, 214, 0.055);
-    --glow-surface-2: rgba(219, 98, 162, 0.025);
-  }
-}
-
 :root[data-theme="light"] {
   color-scheme: light;
   --bg-base: #eceaf5;
@@ -1249,15 +1201,6 @@ html.reveal-ready [data-reveal].is-visible {
 
 :root[data-theme="light"] .theme-icon-sun {
   display: block;
-}
-
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) .theme-icon-moon {
-    display: none;
-  }
-  :root:not([data-theme="dark"]) .theme-icon-sun {
-    display: block;
-  }
 }
 
 /* High contrast (Windows Forced Colors) */
