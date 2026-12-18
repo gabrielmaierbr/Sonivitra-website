@@ -83,6 +83,8 @@ const gp = t.guidePage;
     if (!links.length || !sections.length) return;
 
     var currentId = '';
+    var lockedId = '';
+    var lockUntil = 0;
     var rafId = 0;
 
     function setActive(id) {
@@ -99,8 +101,19 @@ const gp = t.guidePage;
       });
     }
 
+    function releaseLock() {
+      lockedId = '';
+      lockUntil = 0;
+    }
+
     function computeActive() {
       rafId = 0;
+      if (lockedId && performance.now() < lockUntil) {
+        setActive(lockedId);
+        return;
+      }
+      lockedId = '';
+
       var scrollBottom = window.scrollY + window.innerHeight;
       var docHeight = document.documentElement.scrollHeight;
       if (docHeight - scrollBottom < 48) {
@@ -108,11 +121,11 @@ const gp = t.guidePage;
         return;
       }
 
-      var threshold = 148;
+      var readingLine = Math.max(200, Math.min(Math.round(window.innerHeight * 0.34), 300));
       var activeId = sections[0].id;
       for (var i = 0; i < sections.length; i++) {
         var rect = sections[i].getBoundingClientRect();
-        if (rect.top <= threshold) {
+        if (rect.top <= readingLine) {
           activeId = sections[i].id;
         } else {
           break;
@@ -128,10 +141,16 @@ const gp = t.guidePage;
     links.forEach(function (link) {
       link.addEventListener('click', function () {
         var id = link.getAttribute('data-guide-target');
-        if (id) setActive(id);
+        if (id) {
+          lockedId = id;
+          lockUntil = performance.now() + 1300;
+          setActive(id);
+        }
       });
     });
 
+    window.addEventListener('wheel', releaseLock, { passive: true });
+    window.addEventListener('touchstart', releaseLock, { passive: true });
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', schedule, { passive: true });
     computeActive();
@@ -141,7 +160,7 @@ const gp = t.guidePage;
 <style>
   .guide-layout {
     display: grid;
-    grid-template-columns: 240px minmax(0, 1fr);
+    grid-template-columns: 256px minmax(0, 1fr);
     gap: 28px;
     align-items: start;
   }
@@ -153,16 +172,17 @@ const gp = t.guidePage;
   }
 
   .toc-inner {
-    padding: 18px;
+    padding: 16px 14px;
     min-width: 0;
   }
 
   .toc-title {
-    font-size: 0.78rem;
+    font-size: 0.74rem;
     text-transform: uppercase;
     letter-spacing: 0.08em;
     color: var(--text-3);
-    margin-bottom: 12px;
+    margin-bottom: 10px;
+    padding-inline: 6px;
   }
 
   .toc-list {
@@ -177,12 +197,15 @@ const gp = t.guidePage;
   .toc-link {
     position: relative;
     display: block;
-    padding: 8px 12px 8px 14px;
+    padding: 8px 10px 8px 14px;
     border-radius: 7px;
-    font-size: 0.88rem;
+    font-size: 0.82rem;
     font-weight: 500;
     color: var(--text-2);
     border: 1px solid transparent;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
     transition:
       background-color 180ms ease,
       color 180ms ease,
