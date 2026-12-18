@@ -1,6 +1,6 @@
 import rawCatalog from './presets-catalog.json';
 
-export type PresetGroup = 'generic' | 'os' | 'themes' | 'creative';
+export type PresetGroup = 'generic' | 'os' | 'themes' | 'creative' | 'catppuccin' | 'oled';
 export type PresetKind = 'widget' | 'island';
 
 export interface IslandSpec {
@@ -114,7 +114,14 @@ export interface PresetEntry {
   spec: PresetSpec;
 }
 
-export const GROUPS: readonly PresetGroup[] = ['generic', 'os', 'themes', 'creative'] as const;
+export const GROUPS: readonly PresetGroup[] = [
+  'generic',
+  'os',
+  'themes',
+  'creative',
+  'catppuccin',
+  'oled',
+] as const;
 
 export const WIDGET_PRESETS: PresetEntry[] = rawCatalog.widgets as PresetEntry[];
 export const ISLAND_PRESETS: PresetEntry[] = rawCatalog.islands as PresetEntry[];
@@ -129,20 +136,48 @@ export function getShowcasePresets(): PresetEntry[] {
 
 export function getFeaturedPresets(): PresetEntry[] {
   const featuredKeys = [
-    'padrao',
     'aurora',
-    'fluent11',
-    'vinil',
-    'letras',
+    'aero',
     'synthwave',
-    'catppuccin',
+    'totem',
+    'papel',
+    'oledesmeralda',
+    'vinil',
+    'ctplattepessego',
     'cassete',
-    'nord',
-    'material',
-    'bilhete',
+    'minimo',
+    'oledciano',
+    'rosepine',
+    'metrotile',
+    'botanico',
+    'materialpessego',
+    'oledouro',
+    'ctpmacchiatoamarelo',
     'dracula',
   ];
   return featuredKeys
     .map((k) => WIDGET_PRESETS.find((w) => w.key === k))
+    .filter((w): w is PresetEntry => Boolean(w));
+}
+
+export function getFeaturedIslands(): PresetEntry[] {
+  const islandKeys = [
+    'iadaptativa',
+    'isynthwave',
+    'ivinil',
+    'ifluentclaro',
+    'ioledrubi',
+    'ictpfrappeceu',
+    'iaquavidro',
+    'ictplatterosa',
+    'ioledbolha',
+    'iorigami',
+    'ibolha',
+    'izune',
+    'ictpmochacereja',
+    'imatcha',
+  ];
+  return islandKeys
+    .map((k) => ISLAND_PRESETS.find((w) => w.key === k))
     .filter((w): w is PresetEntry => Boolean(w));
 }

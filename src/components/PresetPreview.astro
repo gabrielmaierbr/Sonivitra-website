@@ -84,10 +84,10 @@ const islBg =
   isl?.color === 'black'
     ? '#0B0C12'
     : isl?.color === 'accent'
-      ? '#4B36A8'
+      ? s.colors.spectrum || s.colors.highlight || '#4B36A8'
       : s.colors.bg || '#1A162B';
 const islText = isl?.textColor || '#F6F4FF';
-const islAccent = isl?.highlightColor || s.colors.spectrum || defaultAccent;
+const islAccent = s.colors.spectrum || isl?.highlightColor || defaultAccent;
 const islBars = barHeights(isl?.spectrumBars ?? 6);
 ---
 
@@ -359,7 +359,10 @@ const islBars = barHeights(isl?.spectrumBars ?? 6);
       <!-- Spectrum -->
       {s.spectrum.visible && sw > 12 && sh > 6 && (
         <g fill={spectrumColor}>
-          {s.spectrum.style === 'curve' ? (
+          {s.spectrum.style === 'curve' ||
+          s.spectrum.style === 'wave' ||
+          s.spectrum.style === 'dual_ribbon' ||
+          s.spectrum.style === 'ridge_layers' ? (
             <path
               d={`M ${sx} ${sy + sh} ` +
                 specBars
@@ -375,6 +378,33 @@ const islBars = barHeights(isl?.spectrumBars ?? 6);
               stroke={spectrumColor}
               stroke-width="2"
             />
+          ) : s.spectrum.style === 'dots' || s.spectrum.style === 'lollipop' ? (
+            specBars.map((v, i) => {
+              const step = sw / specBars.length;
+              const cxDot = sx + i * step + step / 2;
+              const cyDot = sy + sh - Math.max(4, v * sh * 0.84);
+              const r = Math.min(Math.max(step * 0.28, 1.8), 4.2);
+              return (
+                <g>
+                  {s.spectrum.style === 'lollipop' && (
+                    <rect x={cxDot - 0.8} y={cyDot} width="1.6" height={sy + sh - cyDot} opacity="0.5" />
+                  )}
+                  <circle cx={cxDot} cy={cyDot} r={r} opacity={0.76 + v * 0.24} />
+                </g>
+              );
+            })
+          ) : s.spectrum.style === 'blocks' || s.spectrum.style === 'led_matrix' ? (
+            specBars.map((v, i) => {
+              const step = sw / specBars.length;
+              const bw = Math.max(2.5, step * 0.66);
+              const bx = sx + i * step + (step - bw) / 2;
+              const rows = Math.max(2, Math.min(6, Math.round(v * 6)));
+              const cellH = Math.max(2.5, (sh - 5 * 2) / 6);
+              return Array.from({ length: rows }).map((_, rIdx) => {
+                const by = sy + sh - (rIdx + 1) * (cellH + 1.8);
+                return <rect x={bx} y={by} width={bw} height={cellH} rx="1" opacity={0.58 + (rIdx / 6) * 0.42} />;
+              });
+            })
           ) : (
             specBars.map((v, i) => {
               const step = sw / specBars.length;
@@ -382,7 +412,7 @@ const islBars = barHeights(isl?.spectrumBars ?? 6);
               const bh = Math.max(3, v * sh * 0.9);
               const bx = sx + i * step + (step - bw) / 2;
               const by =
-                s.spectrum.style === 'mirrored'
+                s.spectrum.style === 'mirrored' || s.spectrum.style === 'reflection'
                   ? sy + (sh - bh) / 2
                   : sy + sh - bh;
               return <rect x={bx} y={by} width={bw} height={bh} rx={Math.min(bw / 2, 2.5)} opacity={0.72 + v * 0.28} />;

@@ -4,7 +4,7 @@ import DynamicIsland from './DynamicIsland.astro';
 import Icon from './Icon.astro';
 import PresetPreview from './PresetPreview.astro';
 import simboloImg from '../assets/simbolo-v4.png';
-import { getFeaturedPresets, getShowcasePresets } from '../data/presets';
+import { getFeaturedIslands, getFeaturedPresets, getShowcasePresets } from '../data/presets';
 import { formatBytes, formatDate, formatDownloadCount, getLatestRelease } from '../data/releases';
 import { getDictionary, routeFor, type Locale } from '../i18n';
 
@@ -18,6 +18,7 @@ const h = t.home;
 const latest = await getLatestRelease();
 const showcase = getShowcasePresets();
 const featured = getFeaturedPresets();
+const featuredIslands = getFeaturedIslands();
 const zipSize = latest.zipAsset ? formatBytes(latest.zipAsset.size, locale) : '~4 MB';
 const zipName = latest.zipAsset?.name ?? `Sonivitra-${latest.version}-windows-x64.zip`;
 const releaseDate = formatDate(latest.publishedAt, locale);
@@ -222,33 +223,65 @@ const psCommand = `Get-FileHash .\\${zipName} -Algorithm SHA256`;
     </div>
   </div>
 
-  <div class="marquee-wrap" aria-label={h.stylesTitle}>
-    <div class="marquee-track">
-      {[...featured, ...featured].map((preset, idx) => (
-        <a
-          class="marquee-card"
-          href={routeFor(locale, 'styles')}
-          tabindex={idx >= featured.length ? -1 : undefined}
-          aria-hidden={idx >= featured.length ? 'true' : undefined}
-        >
-          <div class="marquee-preview">
-            <img
-              src="/images/paisagem-aurora.svg"
-              alt=""
-              width="1600"
-              height="1000"
-              class="marquee-bg"
-              aria-hidden="true"
-              loading="lazy"
-              decoding="async"
-            />
-            <PresetPreview preset={preset} locale={locale} mode="widget" idPrefix={`mq${idx}`} />
-          </div>
-          <div class="marquee-foot">
-            <span>{preset.names[locale]}</span>
-          </div>
-        </a>
-      ))}
+  <div class="marquee-stack" aria-label={h.stylesTitle}>
+    <div class="marquee-wrap">
+      <div class="marquee-track">
+        {[...featured, ...featured].map((preset, idx) => (
+          <a
+            class="marquee-card"
+            href={routeFor(locale, 'styles')}
+            tabindex={idx >= featured.length ? -1 : undefined}
+            aria-hidden={idx >= featured.length ? 'true' : undefined}
+          >
+            <div class="marquee-preview">
+              <img
+                src="/images/paisagem-aurora.svg"
+                alt=""
+                width="1600"
+                height="1000"
+                class="marquee-bg"
+                aria-hidden="true"
+                loading="lazy"
+                decoding="async"
+              />
+              <PresetPreview preset={preset} locale={locale} mode="widget" idPrefix={`mqw${idx}`} />
+            </div>
+            <div class="marquee-foot">
+              <span>{preset.names[locale]}</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <div class="marquee-wrap">
+      <div class="marquee-track marquee-track-reverse">
+        {[...featuredIslands, ...featuredIslands].map((preset, idx) => (
+          <a
+            class="marquee-card marquee-card-island"
+            href={routeFor(locale, 'styles')}
+            tabindex={idx >= featuredIslands.length ? -1 : undefined}
+            aria-hidden={idx >= featuredIslands.length ? 'true' : undefined}
+          >
+            <div class="marquee-preview marquee-preview-island">
+              <img
+                src="/images/paisagem-aurora.svg"
+                alt=""
+                width="1600"
+                height="1000"
+                class="marquee-bg"
+                aria-hidden="true"
+                loading="lazy"
+                decoding="async"
+              />
+              <PresetPreview preset={preset} locale={locale} mode="island-collapsed" idPrefix={`mqi${idx}`} />
+            </div>
+            <div class="marquee-foot">
+              <span>{preset.names[locale]}</span>
+            </div>
+          </a>
+        ))}
+      </div>
     </div>
   </div>
 
@@ -874,10 +907,16 @@ const psCommand = `Get-FileHash .\\${zipName} -Algorithm SHA256`;
     opacity: 0.62;
   }
 
-  /* Marquee strip */
+  /* Marquee strip (two counter-scrolling rows: Widgets + Dynamic Islands) */
+  .marquee-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
   .marquee-wrap {
     overflow: hidden;
-    padding-block: 8px;
+    padding-block: 4px;
     mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
   }
@@ -886,7 +925,11 @@ const psCommand = `Get-FileHash .\\${zipName} -Algorithm SHA256`;
     display: flex;
     gap: 16px;
     width: max-content;
-    animation: marquee-scroll 48s linear infinite;
+    animation: marquee-scroll 76s linear infinite;
+  }
+
+  .marquee-track-reverse {
+    animation: marquee-scroll-reverse 64s linear infinite;
   }
 
   .marquee-wrap:hover .marquee-track,
@@ -897,6 +940,15 @@ const psCommand = `Get-FileHash .\\${zipName} -Algorithm SHA256`;
   @keyframes marquee-scroll {
     from { transform: translateX(0); }
     to { transform: translateX(-50%); }
+  }
+
+  @keyframes marquee-scroll-reverse {
+    from { transform: translateX(-50%); }
+    to { transform: translateX(0); }
+  }
+
+  .marquee-preview-island {
+    height: 126px;
   }
 
   .marquee-card {

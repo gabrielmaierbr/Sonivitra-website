@@ -105,7 +105,7 @@ export interface SiteDictionary {
     hoverHint: string;
     countLabel: string;
     emptyState: string;
-    groups: Record<'generic' | 'os' | 'themes' | 'creative', string>;
+    groups: Record<'generic' | 'os' | 'themes' | 'creative' | 'catppuccin' | 'oled', string>;
     howToImportTitle: string;
     howToImportText: string;
     howToImportLink: string;
