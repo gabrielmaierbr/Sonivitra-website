@@ -1436,6 +1436,20 @@ html.reveal-ready [data-reveal].is-visible {
 }
 
 @media (max-width: 760px) {
+  .site-header {
+    background: var(--panel);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .mobile-backdrop {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .mobile-drawer-surface {
+    background: var(--panel);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
   .grid-2,
   .grid-3,
   .grid-4 {

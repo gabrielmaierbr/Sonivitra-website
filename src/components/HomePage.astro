@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import DynamicIsland from './DynamicIsland.astro';
 import Icon from './Icon.astro';
+import LyricsShowcase from './LyricsShowcase.astro';
 import PresetPreview from './PresetPreview.astro';
 import simboloImg from '../assets/simbolo-v4.png';
 import {
@@ -162,61 +163,66 @@ const psCommand = `Get-FileHash .\\${zipName} -Algorithm SHA256`;
 
 <!-- 4. Synchronized lyrics & romanization -->
 <section class="section">
-  <div class="container lyrics-grid">
-    <div>
-      <h2 class="section-title" style="margin-bottom:22px;">{h.lyricsTitle}</h2>
+  <div class="container">
+    <div class="lyrics-grid">
+      <div>
+        <h2 class="section-title" style="margin-bottom:22px;">{h.lyricsTitle}</h2>
 
-      <div class="option-block">
-        {h.lyricsPoints.map((pt) => (
-          <div class="option-row lyrics-row">
-            <div>
-              <h3 class="row-title">{pt.title}</h3>
-              <p class="row-desc">{pt.text}</p>
+        <div class="option-block">
+          {h.lyricsPoints.map((pt) => (
+            <div class="option-row lyrics-row">
+              <div>
+                <h3 class="row-title">{pt.title}</h3>
+                <p class="row-desc">{pt.text}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        <div class="providers-strip">
+          <span class="providers-label">{h.lyricsProvidersLabel}</span>
+          <span class="badge badge-neutral">Better Lyrics</span>
+          <span class="badge badge-neutral">Unison</span>
+          <span class="badge badge-neutral">LRCLIB</span>
+        </div>
+      </div>
+
+      <div class="lyrics-visuals">
+        <div class="lyric-card">
+          <div class="lyric-card-label">
+            <Icon name="music" size={14} />
+            <span>{h.lyricsDemoSyllableLabel}</span>
+          </div>
+          <div class="karaoke-lines" aria-hidden="true">
+            <p class="kl-prev">{t.islandDemo.lyricPrev}</p>
+            <p class="kl-active">
+              <span class="kl-fill">{t.islandDemo.lyricLead}{t.islandDemo.lyricActive}</span>
+            </p>
+            <p class="kl-next">{t.islandDemo.lyricNext}</p>
+          </div>
+        </div>
+
+        <div class="lyric-card">
+          <div class="lyric-card-label">
+            <Icon name="globe" size={14} />
+            <span>{h.lyricsDemoRomanLabel}</span>
+          </div>
+          <div class="roman-lines">
+            <div class="rl-block">
+              <p class="rl-orig" lang="ja">今日という日が 静かに明けていく</p>
+              <p class="rl-rom">kyou to iu hi ga · shizuka ni akete iku</p>
+            </div>
+            <div class="rl-block rl-dim">
+              <p class="rl-orig" lang="ko">조용히 빛이 번져가</p>
+              <p class="rl-rom">joyonghi bichi beonjyeoga</p>
             </div>
           </div>
-        ))}
-      </div>
-
-      <div class="providers-strip">
-        <span class="providers-label">{h.lyricsProvidersLabel}</span>
-        <span class="badge badge-neutral">Better Lyrics</span>
-        <span class="badge badge-neutral">Unison</span>
-        <span class="badge badge-neutral">LRCLIB</span>
-      </div>
-    </div>
-
-    <div class="lyrics-visuals">
-      <div class="lyric-card">
-        <div class="lyric-card-label">
-          <Icon name="music" size={14} />
-          <span>{h.lyricsDemoSyllableLabel}</span>
-        </div>
-        <div class="karaoke-lines" aria-hidden="true">
-          <p class="kl-prev">{t.islandDemo.lyricPrev}</p>
-          <p class="kl-active">
-            <span class="kl-fill">{t.islandDemo.lyricLead}{t.islandDemo.lyricActive}</span>
-          </p>
-          <p class="kl-next">{t.islandDemo.lyricNext}</p>
-        </div>
-      </div>
-
-      <div class="lyric-card">
-        <div class="lyric-card-label">
-          <Icon name="globe" size={14} />
-          <span>{h.lyricsDemoRomanLabel}</span>
-        </div>
-        <div class="roman-lines">
-          <div class="rl-block">
-            <p class="rl-orig" lang="ja">今日という日が 静かに明けていく</p>
-            <p class="rl-rom">kyou to iu hi ga · shizuka ni akete iku</p>
-          </div>
-          <div class="rl-block rl-dim">
-            <p class="rl-orig" lang="ko">조용히 빛이 번져가</p>
-            <p class="rl-rom">joyonghi bichi beonjyeoga</p>
-          </div>
         </div>
       </div>
     </div>
+
+    <!-- Centered live examples: Dynamic Island (JP + spinning ring cover), Desktop Widget (ZH Light), Taskbar (Cyrillic Cyan) -->
+    <LyricsShowcase t={t} />
   </div>
 </section>
 

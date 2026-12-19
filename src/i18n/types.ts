@@ -76,6 +76,9 @@ export interface SiteDictionary {
     lyricsProvidersLabel: string;
     lyricsDemoSyllableLabel: string;
     lyricsDemoRomanLabel: string;
+    lyricsShowcaseIsland: string;
+    lyricsShowcaseDesktop: string;
+    lyricsShowcaseTaskbar: string;
     stylesTitle: string;
     stylesLead: string;
     stylesEditorTitle: string;

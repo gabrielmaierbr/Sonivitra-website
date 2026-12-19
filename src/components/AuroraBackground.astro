@@ -91,6 +91,18 @@
     to { transform: translate3d(55px, -40px, 0) scale(1.12); }
   }
 
+  @media (max-width: 760px), (hover: none) and (pointer: coarse) {
+    .aurora-orb {
+      filter: none;
+      animation: none;
+      will-change: auto;
+      opacity: 0.28;
+    }
+    .aurora-canvas {
+      display: none;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce), (forced-colors: active) {
     .aurora-orb {
       animation: none;
@@ -107,6 +119,8 @@
     if (!canvas) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     if (window.matchMedia('(forced-colors: active)').matches) return;
+    if (window.matchMedia('(hover: none) and (pointer: coarse)').matches) return;
+    if (window.innerWidth <= 760) return;
 
     var ctx = canvas.getContext('2d');
     if (!ctx) return;

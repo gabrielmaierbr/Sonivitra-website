@@ -76,7 +76,8 @@ const tracks = [
 
     <!-- Expanded widget content -->
     <div class="island-expanded">
-      <div class="island-exp-top">
+      <div class="island-expanded-inner">
+        <div class="island-exp-top">
         <div class="island-exp-cover" aria-hidden="true">
           <span class="exp-sun"></span>
           <span class="exp-ridge-far"></span>
@@ -115,12 +116,13 @@ const tracks = [
         </div>
       </div>
 
-      <div class="island-exp-progress">
-        <span class="isl-time" id="isl-elapsed">1:48</span>
-        <div class="isl-track" aria-hidden="true">
-          <div class="isl-fill"></div>
+        <div class="island-exp-progress">
+          <span class="isl-time" id="isl-elapsed">1:48</span>
+          <div class="isl-track" aria-hidden="true">
+            <div class="isl-fill"></div>
+          </div>
+          <span class="isl-time" id="isl-duration">3:12</span>
         </div>
-        <span class="isl-time" id="isl-duration">3:12</span>
       </div>
     </div>
   </div>
@@ -129,33 +131,33 @@ const tracks = [
 <style>
   .island-stage {
     position: relative;
-    z-index: 30;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    z-index: 35;
+    height: 60px;
     padding-top: 14px;
-    padding-bottom: 4px;
     padding-inline: 16px;
-    min-height: 58px;
   }
 
   .island-shell {
-    position: relative;
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
     width: min(312px, calc(100vw - 32px));
     background: #0d0e16;
     color: #ffffff;
     border: 1px solid rgba(198, 180, 255, 0.22);
     border-radius: 24px;
     box-shadow:
-      0 10px 30px rgba(0, 0, 0, 0.42),
+      0 10px 26px rgba(0, 0, 0, 0.42),
       0 0 0 1px rgba(255, 255, 255, 0.04) inset;
     overflow: hidden;
     cursor: pointer;
+    contain: layout style;
     transition:
-      width 380ms cubic-bezier(0.22, 1.25, 0.36, 1),
-      border-radius 340ms cubic-bezier(0.22, 1.25, 0.36, 1),
-      border-color 220ms ease,
-      box-shadow 260ms ease;
+      width 300ms cubic-bezier(0.22, 1.15, 0.36, 1),
+      border-radius 280ms cubic-bezier(0.22, 1.15, 0.36, 1),
+      border-color 200ms ease,
+      box-shadow 220ms ease;
   }
 
   .island-shell:hover,
@@ -165,8 +167,8 @@ const tracks = [
     border-radius: 22px;
     border-color: rgba(198, 180, 255, 0.44);
     box-shadow:
-      0 18px 44px rgba(0, 0, 0, 0.54),
-      0 0 28px rgba(139, 108, 255, 0.22);
+      0 16px 36px rgba(0, 0, 0, 0.52),
+      0 0 22px rgba(139, 108, 255, 0.2);
   }
 
   /* Collapsed pill */
@@ -286,21 +288,27 @@ const tracks = [
     opacity: 0.45;
   }
 
-  /* Expanded panel */
+  /* Expanded panel (grid-row transition avoids reflow lag) */
   .island-expanded {
-    max-height: 0;
+    display: grid;
+    grid-template-rows: 0fr;
     opacity: 0;
     padding: 0 16px;
     transition:
-      max-height 360ms cubic-bezier(0.22, 1.18, 0.36, 1),
-      opacity 220ms ease 60ms,
-      padding 320ms cubic-bezier(0.22, 1.18, 0.36, 1);
+      grid-template-rows 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 180ms ease 40ms,
+      padding 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .island-expanded-inner {
+    overflow: hidden;
+    min-height: 0;
   }
 
   .island-shell:hover .island-expanded,
   .island-shell:focus-within .island-expanded,
   .island-shell.is-open .island-expanded {
-    max-height: 168px;
+    grid-template-rows: 1fr;
     opacity: 1;
     padding: 15px 16px 14px;
   }
@@ -486,6 +494,31 @@ const tracks = [
   @keyframes isl-progress {
     0% { width: 32%; }
     100% { width: 88%; }
+  }
+
+  @media (max-width: 760px), (hover: none) and (pointer: coarse) {
+    .island-shell {
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.42);
+      transition:
+        width 220ms cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 180ms ease;
+    }
+    .island-shell:hover,
+    .island-shell:focus-within,
+    .island-shell.is-open {
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.5);
+    }
+    .island-expanded {
+      transition:
+        grid-template-rows 220ms cubic-bezier(0.22, 1, 0.36, 1),
+        opacity 150ms ease,
+        padding 200ms ease;
+    }
+    .lyric-sweep {
+      animation: none;
+      background: none;
+      color: #f3efff;
+    }
   }
 
   @media (max-width: 440px) {
