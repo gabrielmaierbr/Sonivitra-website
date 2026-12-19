@@ -125,16 +125,9 @@
     var ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    var RADIUS = 36;
-    var SPACING = 16;
-
     var w = 0;
     var h = 0;
     var dpr = 1;
-    var curX = -999;
-    var curY = -999;
-    var active = 0;
-    var targetActive = 0;
     var particles = [];
     var lightMode = false;
 
@@ -190,30 +183,15 @@
       requestAnimationFrame(fallbackResize);
     }
 
-    window.addEventListener(
-      'pointermove',
-      function (e) {
-        if (e.pointerType === 'touch') return;
-        curX = e.clientX;
-        curY = e.clientY;
-        targetActive = 1;
-      },
-      { passive: true }
-    );
-    document.addEventListener('pointerleave', function () {
-      targetActive = 0;
-    });
-
     var start = performance.now();
     function tick(now) {
       if (w > 0 && h > 0) {
         var t = (now - start) * 0.001;
         var light = lightMode;
 
-        active += (targetActive - active) * 0.18;
         ctx.clearRect(0, 0, w, h);
 
-        // 1. Subtle drifting ambient particles
+        // Subtle drifting ambient particles
         for (var i = 0; i < particles.length; i++) {
           var p = particles[i];
           p.x += p.vx;
@@ -230,58 +208,6 @@
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
           ctx.fill();
-        }
-
-        // 2. Centered cursor spotlight + reactive dot mesh locked to pointer tip
-        if (active > 0.01 && curX > -100) {
-          var grad = ctx.createRadialGradient(curX, curY, 1, curX, curY, RADIUS);
-          if (light) {
-            grad.addColorStop(0, 'rgba(91, 69, 214, ' + (0.16 * active).toFixed(3) + ')');
-            grad.addColorStop(0.65, 'rgba(91, 69, 214, ' + (0.06 * active).toFixed(3) + ')');
-            grad.addColorStop(1, 'rgba(91, 69, 214, 0)');
-          } else {
-            grad.addColorStop(0, 'rgba(198, 180, 255, ' + (0.24 * active).toFixed(3) + ')');
-            grad.addColorStop(0.6, 'rgba(130, 207, 255, ' + (0.10 * active).toFixed(3) + ')');
-            grad.addColorStop(1, 'rgba(198, 180, 255, 0)');
-          }
-          ctx.fillStyle = grad;
-          ctx.beginPath();
-          ctx.arc(curX, curY, RADIUS, 0, Math.PI * 2);
-          ctx.fill();
-
-          ctx.strokeStyle = light
-            ? 'rgba(91, 69, 214, ' + (0.15 * active).toFixed(3) + ')'
-            : 'rgba(198, 180, 255, ' + (0.20 * active).toFixed(3) + ')';
-          ctx.lineWidth = 1;
-          ctx.beginPath();
-          ctx.arc(curX, curY, RADIUS - 1, 0, Math.PI * 2);
-          ctx.stroke();
-
-          var minCol = Math.floor((curX - RADIUS) / SPACING);
-          var maxCol = Math.ceil((curX + RADIUS) / SPACING);
-          var minRow = Math.floor((curY - RADIUS) / SPACING);
-          var maxRow = Math.ceil((curY + RADIUS) / SPACING);
-
-          for (var col = minCol; col <= maxCol; col++) {
-            var gx = col * SPACING;
-            for (var row = minRow; row <= maxRow; row++) {
-              var gy = row * SPACING;
-              var dx = gx - curX;
-              var dy = gy - curY;
-              var dist = Math.hypot(dx, dy);
-              if (dist < RADIUS) {
-                var k = 1 - dist / RADIUS;
-                var strength = k * k * active;
-                var dotR = 0.95 + 1.25 * k;
-                ctx.fillStyle = light
-                  ? 'rgba(91, 69, 214, ' + (0.60 * strength).toFixed(3) + ')'
-                  : 'rgba(216, 202, 255, ' + (0.80 * strength).toFixed(3) + ')';
-                ctx.beginPath();
-                ctx.arc(gx, gy, dotR, 0, Math.PI * 2);
-                ctx.fill();
-              }
-            }
-          }
         }
       }
 
