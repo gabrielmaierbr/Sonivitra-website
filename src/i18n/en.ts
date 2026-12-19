@@ -85,10 +85,10 @@ export const en: SiteDictionary = {
       {
         icon: 'desktop',
         title: 'Desktop widgets',
-        text: 'Stay behind windows and remain visible with Win + D.',
+        text: 'Stay behind windows and remain visible even when you minimize everything.',
       },
       {
-        icon: 'sparkles',
+        icon: 'island',
         title: 'Dynamic islands',
         text: 'Pill, notch, or bubble across up to 8 spots per monitor.',
       },
@@ -110,7 +110,7 @@ export const en: SiteDictionary = {
       {
         icon: 'feather',
         title: 'Small and direct',
-        text: 'Around 4 MB. Just unzip and open, no installer needed.',
+        text: 'Around 8 MB. Just unzip and open, no installer needed.',
       },
       {
         icon: 'eye-off',
@@ -158,25 +158,21 @@ export const en: SiteDictionary = {
     stylesRsText: 'Export and import widgets or islands in a single .rs file',
     stylesCta: 'Open styles gallery',
     obsTitle: 'Native OBS Studio integration',
-    obsLead: 'Transparent windows ready for your stream — no plugins, no green screen, and completely out of your way.',
+    obsLead: 'Transparent windows without plugins, green screen, or cluttering your desktop.',
     obsPoints: [
       {
         title: 'True transparency, no plugins',
-        text: 'Captured straight through OBS "Window Capture", with no local server or extra add-ons.',
+        text: 'Direct OBS capture, with no local server or add-ons.',
       },
       {
         title: 'Up to 8 independent windows',
-        text: 'Start fresh, copy from any widget, or import a .rs file with its own stream scale and 30, 60, or 120 FPS.',
+        text: 'Create, copy, or import .rs styles at 30, 60, or 120 FPS.',
       },
       {
         title: 'Completely out of your way',
-        text: 'Hidden from Alt+Tab and the taskbar, never grabs clicks, and stays clean even behind other windows.',
+        text: 'Click-through, hidden from the taskbar and Alt+Tab.',
       },
     ],
-    obsPreviewTag: 'OBS Studio · Window Capture',
-    obsPreviewWindow: 'Sonivitra OBS - Live',
-    obsPreviewStep1: '1. Window Capture',
-    obsPreviewStep2: '2. Sonivitra OBS - Live',
     obsGuideCta: 'Read setup steps in guide',
     faqTitle: 'Quick answers',
     faq: [

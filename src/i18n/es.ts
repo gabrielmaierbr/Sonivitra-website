@@ -85,10 +85,10 @@ export const es: SiteDictionary = {
       {
         icon: 'desktop',
         title: 'Escritorio',
-        text: 'Queda detrás de las ventanas y visible incluso con Win + D.',
+        text: 'Queda detrás de las ventanas y visible incluso al minimizar todo.',
       },
       {
-        icon: 'sparkles',
+        icon: 'island',
         title: 'Islas dinámicas',
         text: 'Línea, notch o burbuja en hasta 8 posiciones por monitor.',
       },
@@ -110,7 +110,7 @@ export const es: SiteDictionary = {
       {
         icon: 'feather',
         title: 'Pequeño y directo',
-        text: 'Unos 4 MB. Solo descomprime y abre, sin instalador.',
+        text: 'Unos 8 MB. Solo descomprime y abre, sin instalador.',
       },
       {
         icon: 'eye-off',
@@ -158,25 +158,21 @@ export const es: SiteDictionary = {
     stylesRsText: 'Exporta e importa widgets o islas en un solo archivo .rs',
     stylesCta: 'Abrir galería de estilos',
     obsTitle: 'Integración nativa con OBS',
-    obsLead: 'Ventanas transparentes listas para tus directos — sin plugins, sin pantalla verde y fuera de tu escritorio.',
+    obsLead: 'Ventanas transparentes sin plugins, sin fondo verde y fuera de tu escritorio.',
     obsPoints: [
       {
         title: 'Transparencia real sin plugins',
-        text: 'Captura directa con la fuente "Captura de ventana" de OBS, sin servidor local ni complementos extra.',
+        text: 'Captura directa en OBS, sin servidor local ni extensiones.',
       },
       {
         title: 'Hasta 8 ventanas independientes',
-        text: 'Crea desde cero, copia un widget o importa un .rs, con escala propia y 30, 60 o 120 cuadros por segundo.',
+        text: 'Crea, copia o importa estilos .rs a 30, 60 o 120 FPS.',
       },
       {
         title: 'Fuera de tu camino',
-        text: 'No aparece en Alt+Tab ni en la barra de tareas, no recibe clics y sigue limpia detrás de otras ventanas.',
+        text: 'Sin clics, oculta de la barra de tareas y de Alt+Tab.',
       },
     ],
-    obsPreviewTag: 'OBS Studio · Captura de ventana',
-    obsPreviewWindow: 'Sonivitra OBS - Live',
-    obsPreviewStep1: '1. Captura de ventana',
-    obsPreviewStep2: '2. Sonivitra OBS - Live',
     obsGuideCta: 'Ver paso a paso en la guía',
     faqTitle: 'Preguntas rápidas',
     faq: [

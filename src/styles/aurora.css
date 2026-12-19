@@ -1424,9 +1424,10 @@ html.reveal-ready [data-reveal].is-visible {
   }
 }
 
-@media (max-width: 920px) {
+@media (max-width: 980px) {
   .main-nav,
   .donate-dropdown,
+  .header-github-btn,
   .header-download-btn {
     display: none;
   }

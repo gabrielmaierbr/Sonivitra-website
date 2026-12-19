@@ -85,10 +85,10 @@ export const pt: SiteDictionary = {
       {
         icon: 'desktop',
         title: 'Área de trabalho',
-        text: 'Fica atrás das janelas e visível mesmo com Win + D.',
+        text: 'Fica atrás das janelas e visível mesmo ao minimizar tudo.',
       },
       {
-        icon: 'sparkles',
+        icon: 'island',
         title: 'Ilhas dinâmicas',
         text: 'Linha, notch ou bolha em até 8 posições por monitor.',
       },
@@ -110,7 +110,7 @@ export const pt: SiteDictionary = {
       {
         icon: 'feather',
         title: 'Pequeno e direto',
-        text: 'Cerca de 4 MB. Basta extrair e abrir, sem instalador.',
+        text: 'Cerca de 8 MB. Basta extrair e abrir, sem instalador.',
       },
       {
         icon: 'eye-off',
@@ -158,25 +158,21 @@ export const pt: SiteDictionary = {
     stylesRsText: 'Exporte e importe widgets ou ilhas em um arquivo .rs',
     stylesCta: 'Abrir galeria de estilos',
     obsTitle: 'Integração nativa com o OBS',
-    obsLead: 'Janelas transparentes prontas para suas lives — sem plugins, sem fundo verde e fora da sua área de trabalho.',
+    obsLead: 'Janelas transparentes sem plugins, sem fundo verde e fora da sua área de trabalho.',
     obsPoints: [
       {
         title: 'Transparência real sem plugins',
-        text: 'Captura direta pela fonte "Captura de janela" do OBS, sem servidor local nem extensões extras.',
+        text: 'Captura direta pelo OBS, sem servidor local ou extensões.',
       },
       {
         title: 'Até 8 janelas independentes',
-        text: 'Crie do zero, copie de um widget ou importe um .rs, com tamanho próprio e 30, 60 ou 120 quadros por segundo.',
+        text: 'Crie, copie ou importe estilos .rs em 30, 60 ou 120 FPS.',
       },
       {
         title: 'Fora do seu caminho',
-        text: 'Não aparece no Alt+Tab nem na barra de tarefas, não recebe cliques e segue limpa atrás das outras janelas.',
+        text: 'Sem cliques, sem barra de tarefas e invisível no Alt+Tab.',
       },
     ],
-    obsPreviewTag: 'OBS Studio · Captura de janela',
-    obsPreviewWindow: 'Sonivitra OBS - Live',
-    obsPreviewStep1: '1. Captura de janela',
-    obsPreviewStep2: '2. Sonivitra OBS - Live',
     obsGuideCta: 'Ver passo a passo no guia',
     faqTitle: 'Perguntas rápidas',
     faq: [

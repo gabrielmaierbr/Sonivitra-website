@@ -5,7 +5,7 @@ import shieldSvg from '@phosphor-icons/core/assets/duotone/shield-check-duotone.
 import shieldOffSvg from '@phosphor-icons/core/assets/duotone/shield-slash-duotone.svg?raw';
 import musicSvg from '@phosphor-icons/core/assets/duotone/music-notes-duotone.svg?raw';
 import layersSvg from '@phosphor-icons/core/assets/duotone/stack-duotone.svg?raw';
-import islandSvg from '@phosphor-icons/core/assets/duotone/app-window-duotone.svg?raw';
+import islandSvg from '@phosphor-icons/core/assets/duotone/picture-in-picture-duotone.svg?raw';
 import desktopSvg from '@phosphor-icons/core/assets/duotone/monitor-duotone.svg?raw';
 import taskbarSvg from '@phosphor-icons/core/assets/duotone/browser-duotone.svg?raw';
 import cpuSvg from '@phosphor-icons/core/assets/duotone/cpu-duotone.svg?raw';

@@ -59,7 +59,7 @@ export interface SiteDictionary {
     highlights: Array<{
       icon:
         | 'desktop'
-        | 'sparkles'
+        | 'island'
         | 'layout'
         | 'gauge'
         | 'waveform'
@@ -89,10 +89,6 @@ export interface SiteDictionary {
     obsTitle: string;
     obsLead: string;
     obsPoints: Array<{ title: string; text: string }>;
-    obsPreviewTag: string;
-    obsPreviewWindow: string;
-    obsPreviewStep1: string;
-    obsPreviewStep2: string;
     obsGuideCta: string;
     faqTitle: string;
     faq: Array<{ q: string; a: string }>;
