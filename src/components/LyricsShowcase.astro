@@ -19,7 +19,6 @@ const ringBars = Array.from({ length: 20 }, (_, i) => ({
 <div class="lsc-stack" aria-label={h.lyricsTitle}>
   <!-- 1. Dynamic Island (Japanese + Romaji · OLED Sakura theme · spinning cover + cover ring spectrum · fixed reserved space) -->
   <div class="lsc-item lsc-item-island">
-    <span class="lsc-tag">{h.lyricsShowcaseIsland}</span>
     <div class="lsc-island-slot">
       <div
         class="lsc-island-shell"
@@ -73,7 +72,7 @@ const ringBars = Array.from({ length: 20 }, (_, i) => ({
                 <div class="lsc-isl-title" lang="ja">夜明けの星</div>
                 <div class="lsc-isl-artist">Sora</div>
                 <div class="lsc-isl-lyric-orig" lang="ja">
-                  夜明けの風が <span class="lsc-sakura-glow">静かに吹く</span>
+                  <span class="lsc-fx-glow">夜明けの風が 静かに吹く</span>
                 </div>
                 <div class="lsc-isl-lyric-rom">yoake no kaze ga · shizuka ni fuku</div>
               </div>
@@ -105,7 +104,6 @@ const ringBars = Array.from({ length: 20 }, (_, i) => ({
 
   <!-- 2. Desktop Widget (Chinese Mandarin + Pinyin · Warm Light Rosé/Latte theme · Coral-Amber Wash lyric effect) -->
   <div class="lsc-item">
-    <span class="lsc-tag">{h.lyricsShowcaseDesktop}</span>
     <div class="lsc-desktop-widget" role="region" aria-label={h.lyricsShowcaseDesktop}>
       <div class="lsc-dw-head">
         <div class="lsc-dw-cover" aria-hidden="true">
@@ -146,7 +144,6 @@ const ringBars = Array.from({ length: 20 }, (_, i) => ({
 
   <!-- 3. Taskbar Overlay (Cyrillic + Latin romanization · Deep Translucent Taskbar · Neon Cyan Spark lyric effect) -->
   <div class="lsc-item">
-    <span class="lsc-tag">{h.lyricsShowcaseTaskbar}</span>
     <div class="lsc-taskbar" role="region" aria-label={h.lyricsShowcaseTaskbar}>
       <div class="lsc-tb-apps" aria-hidden="true">
         <span class="lsc-tb-win"><Icon name="windows" size={13} /></span>
@@ -159,13 +156,16 @@ const ringBars = Array.from({ length: 20 }, (_, i) => ({
           <span class="lsc-tb-aurora"></span>
         </span>
 
-        <div class="lsc-tb-lines">
-          <div class="lsc-tb-top">
-            <span class="lsc-tb-song" lang="ru">Северный свет</span>
-            <span class="lsc-tb-sep" aria-hidden="true">·</span>
-            <span class="lsc-tb-lyric lsc-fx-spark" lang="ru">Тихий свет ведёт сквозь ночь</span>
-          </div>
-          <div class="lsc-tb-rom">tikhiy svet vedyot skvoz noch</div>
+        <div class="lsc-tb-track">
+          <span class="lsc-tb-song" lang="ru">Северный свет</span>
+          <span class="lsc-tb-artist" lang="ru">Мира</span>
+        </div>
+
+        <span class="lsc-tb-divider" aria-hidden="true"></span>
+
+        <div class="lsc-tb-lyrics">
+          <span class="lsc-tb-lyric lsc-fx-spark" lang="ru">Тихий свет ведёт сквозь ночь</span>
+          <span class="lsc-tb-rom">tikhiy svet vedyot skvoz noch</span>
         </div>
 
         <span class="lsc-tb-eq" aria-hidden="true">
@@ -217,7 +217,7 @@ const ringBars = Array.from({ length: 20 }, (_, i) => ({
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 24px;
+    gap: 28px;
     width: 100%;
   }
 
@@ -226,22 +226,13 @@ const ringBars = Array.from({ length: 20 }, (_, i) => ({
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 10px;
-  }
-
-  .lsc-tag {
-    font-size: 0.74rem;
-    font-weight: 600;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: var(--text-3);
   }
 
   /* 1. Dynamic Island reserved fixed-height slot (NEVER pushes siblings below on expand) */
   .lsc-island-slot {
     position: relative;
     width: 100%;
-    height: 184px;
+    height: 164px;
     display: flex;
     align-items: flex-start;
     justify-content: center;
@@ -249,7 +240,7 @@ const ringBars = Array.from({ length: 20 }, (_, i) => ({
 
   .lsc-island-shell {
     position: absolute;
-    top: 8px;
+    top: 4px;
     left: 50%;
     transform: translateX(-50%);
     width: min(352px, calc(100vw - 32px));
@@ -373,7 +364,8 @@ const ringBars = Array.from({ length: 20 }, (_, i) => ({
   }
 
   .lsc-fx-glow {
-    background: linear-gradient(90deg, #ffffff 0%, #ff7eb6 46%, rgba(255, 255, 255, 0.52) 58%, rgba(255, 255, 255, 0.52) 100%);
+    display: inline-block;
+    background: linear-gradient(90deg, #ffffff 0%, #ff7eb6 46%, rgba(255, 255, 255, 0.42) 56%, rgba(255, 255, 255, 0.42) 100%);
     background-size: 220% 100%;
     -webkit-background-clip: text;
     background-clip: text;
@@ -529,15 +521,13 @@ const ringBars = Array.from({ length: 20 }, (_, i) => ({
     margin-top: 6px;
     font-size: 0.84rem;
     font-weight: 650;
-    color: rgba(255, 255, 255, 0.88);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
 
-  .lsc-sakura-glow {
-    color: #ff7eb6;
-    text-shadow: 0 0 12px rgba(255, 126, 182, 0.82);
+  .lsc-isl-lyric-orig .lsc-fx-glow {
+    filter: drop-shadow(0 0 8px rgba(255, 126, 182, 0.34));
   }
 
   .lsc-isl-lyric-rom {
@@ -578,6 +568,7 @@ const ringBars = Array.from({ length: 20 }, (_, i) => ({
   .lsc-island-shell.is-paused .lsc-mini-ring,
   .lsc-island-shell.is-paused .lsc-ring-bar,
   .lsc-island-shell.is-paused .lsc-mini-eq i,
+  .lsc-island-shell.is-paused .lsc-fx-glow,
   .lsc-island-shell.is-paused .lsc-prog-fill {
     animation-play-state: paused;
   }
@@ -766,7 +757,7 @@ const ringBars = Array.from({ length: 20 }, (_, i) => ({
 
   /* 3. Taskbar Overlay (Cyrillic + Romanization · Deep Translucent Taskbar · Neon Cyan Spark effect) */
   .lsc-taskbar {
-    width: min(640px, 100%);
+    width: min(680px, 100%);
     min-height: 54px;
     padding: 6px 14px;
     border-radius: 12px;
@@ -830,7 +821,34 @@ const ringBars = Array.from({ length: 20 }, (_, i) => ({
     background: radial-gradient(circle at 70% 30%, rgba(164, 255, 246, 0.8), transparent 65%);
   }
 
-  .lsc-tb-lines {
+  .lsc-tb-track {
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 auto;
+    line-height: 1.22;
+  }
+
+  .lsc-tb-song {
+    font-size: 0.76rem;
+    font-weight: 700;
+    color: #f0f7ff;
+    white-space: nowrap;
+  }
+
+  .lsc-tb-artist {
+    font-size: 0.67rem;
+    color: rgba(240, 247, 255, 0.58);
+    white-space: nowrap;
+  }
+
+  .lsc-tb-divider {
+    width: 1px;
+    height: 24px;
+    background: rgba(255, 255, 255, 0.14);
+    flex: 0 0 1px;
+  }
+
+  .lsc-tb-lyrics {
     display: flex;
     flex-direction: column;
     min-width: 0;
@@ -838,32 +856,10 @@ const ringBars = Array.from({ length: 20 }, (_, i) => ({
     line-height: 1.22;
   }
 
-  .lsc-tb-top {
-    display: flex;
-    align-items: baseline;
-    gap: 6px;
-    min-width: 0;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .lsc-tb-song {
-    font-size: 0.73rem;
-    font-weight: 600;
-    color: rgba(240, 247, 255, 0.62);
-    flex: 0 0 auto;
-  }
-
-  .lsc-tb-sep {
-    font-size: 0.7rem;
-    color: rgba(240, 247, 255, 0.32);
-    flex: 0 0 auto;
-  }
-
   .lsc-tb-lyric {
     font-size: 0.8rem;
     font-weight: 700;
+    white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
@@ -972,12 +968,20 @@ const ringBars = Array.from({ length: 20 }, (_, i) => ({
     .lsc-fx-spark {
       animation: none;
       background-position: 20% 0;
+      filter: none;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .lsc-tb-track,
+    .lsc-tb-divider {
+      display: none;
     }
   }
 
   @media (max-width: 560px) {
     .lsc-island-slot {
-      height: 174px;
+      height: 158px;
     }
     .lsc-ring-stage {
       width: 70px;
@@ -997,8 +1001,6 @@ const ringBars = Array.from({ length: 20 }, (_, i) => ({
       gap: 10px;
     }
     .lsc-tb-apps,
-    .lsc-tb-song,
-    .lsc-tb-sep,
     .lsc-tb-eq {
       display: none;
     }
