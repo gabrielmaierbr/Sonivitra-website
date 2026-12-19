@@ -10,6 +10,10 @@ export const en: SiteDictionary = {
   nav: {
     styles: 'Styles',
     guide: 'Guide',
+    donate: 'Support',
+    donateMenuLabel: 'Support the project',
+    donateKofiDesc: 'One-time or monthly support',
+    donatePaypalDesc: 'Donate with PayPal',
     download: 'Download',
     changelog: 'Changelog',
     privacy: 'Privacy',
@@ -150,6 +154,27 @@ export const en: SiteDictionary = {
     stylesRsTitle: 'Share as .rs',
     stylesRsText: 'Export and import widgets or islands in a single .rs file',
     stylesCta: 'Open styles gallery',
+    obsTitle: 'Native OBS Studio integration',
+    obsLead: 'Transparent windows ready for your stream — no plugins, no green screen, and completely out of your way.',
+    obsPoints: [
+      {
+        title: 'True transparency, no plugins',
+        text: 'Captured straight through OBS "Window Capture", with no local server or extra add-ons.',
+      },
+      {
+        title: 'Up to 8 independent windows',
+        text: 'Start fresh, copy from any widget, or import a .rs file with its own stream scale and 30, 60, or 120 FPS.',
+      },
+      {
+        title: 'Completely out of your way',
+        text: 'Hidden from Alt+Tab and the taskbar, never grabs clicks, and stays clean even behind other windows.',
+      },
+    ],
+    obsPreviewTag: 'OBS Studio · Window Capture',
+    obsPreviewWindow: 'Sonivitra OBS - Live',
+    obsPreviewStep1: '1. Window Capture',
+    obsPreviewStep2: '2. Sonivitra OBS - Live',
+    obsGuideCta: 'Read setup steps in guide',
     faqTitle: 'Quick answers',
     faq: [
       {
@@ -257,6 +282,18 @@ export const en: SiteDictionary = {
         tip: 'Sits over open taskbar space without shifting icons and hides in fullscreen.',
       },
       {
+        id: 'obs',
+        title: 'OBS integration',
+        intro: 'Create transparent capture windows built specifically for OBS Studio under the OBS Integration tab.',
+        items: [
+          { label: 'How to create', text: 'Up to 8 independent windows: start from scratch, copy a widget or island, or import a .rs file.' },
+          { label: 'Adding to OBS', text: 'Add a "Window Capture" source in OBS and select "Sonivitra OBS - <window name>".' },
+          { label: 'Size & frame rate', text: 'Adjust stream scale (50% to 400%), pick 30, 60, or 120 FPS, and optionally hide when idle.' },
+          { label: 'Zero clutter', text: 'Stays off-screen, hidden from Alt+Tab and the taskbar, with playback buttons automatically omitted.' },
+        ],
+        tip: 'On HDR monitors, check "Force SDR" in the OBS source for exact colors. In games, use borderless windowed mode.',
+      },
+      {
         id: 'lyrics',
         title: 'Lyrics & romanization',
         intro: 'Off by default. Turn on under Settings › Lyrics.',
@@ -311,7 +348,7 @@ pub const UI_COLORS: &str = "cover";`,
       {
         title: 'Main experience (offline)',
         badge: '0 connections',
-        text: 'Audio, spectrum, song details, widgets, islands, and the editor run 100% on your PC.',
+        text: 'Audio, spectrum, song details, widgets, islands, OBS capture windows, and the editor run 100% on your PC.',
         details: [
           'Sound is never recorded or sent over the internet.',
           'Settings stay in simple files inside the app folder.',
@@ -372,6 +409,8 @@ pub const UI_COLORS: &str = "cover";`,
     ],
     contactTitle: 'Feedback & issues',
     contactText: 'Found a bug or want to suggest a style? Open an issue on GitHub.',
+    donateTitle: 'Support the project',
+    donateText: 'Sonivitra is free and open source. If you enjoy it, you can support ongoing development on Ko-fi or PayPal.',
   },
   notFound: {
     title: 'Page not found — Sonivitra',

@@ -36,6 +36,10 @@ import gaugeSvg from '@phosphor-icons/core/assets/duotone/gauge-duotone.svg?raw'
 import waveformSvg from '@phosphor-icons/core/assets/duotone/waveform-duotone.svg?raw';
 import featherSvg from '@phosphor-icons/core/assets/duotone/feather-duotone.svg?raw';
 import lockSvg from '@phosphor-icons/core/assets/duotone/lock-key-duotone.svg?raw';
+import heartSvg from '@phosphor-icons/core/assets/duotone/heart-duotone.svg?raw';
+import coffeeSvg from '@phosphor-icons/core/assets/duotone/coffee-duotone.svg?raw';
+import paypalSvg from '@phosphor-icons/core/assets/duotone/paypal-logo-duotone.svg?raw';
+import broadcastSvg from '@phosphor-icons/core/assets/duotone/broadcast-duotone.svg?raw';
 
 export type IconName =
   | 'download'
@@ -76,6 +80,10 @@ export type IconName =
   | 'waveform'
   | 'feather'
   | 'lock'
+  | 'heart'
+  | 'coffee'
+  | 'paypal'
+  | 'broadcast'
   | 'windows';
 
 function inner(svg: string): string {
@@ -131,6 +139,10 @@ export const ICONS: Record<IconName, IconEntry> = {
   waveform: ph(waveformSvg),
   feather: ph(featherSvg),
   lock: ph(lockSvg),
+  heart: ph(heartSvg),
+  coffee: ph(coffeeSvg),
+  paypal: ph(paypalSvg),
+  broadcast: ph(broadcastSvg),
   // Crisp Windows 11 4-pane grid mark
   windows: {
     viewBox: '0 0 24 24',

@@ -4,7 +4,12 @@ import DynamicIsland from './DynamicIsland.astro';
 import Icon from './Icon.astro';
 import PresetPreview from './PresetPreview.astro';
 import simboloImg from '../assets/simbolo-v4.png';
-import { getFeaturedIslands, getFeaturedPresets, getShowcasePresets } from '../data/presets';
+import {
+  WIDGET_PRESETS,
+  getFeaturedIslands,
+  getFeaturedPresets,
+  getShowcasePresets,
+} from '../data/presets';
 import { formatBytes, formatDate, formatDownloadCount, getLatestRelease } from '../data/releases';
 import { getDictionary, routeFor, type Locale } from '../i18n';
 
@@ -19,6 +24,7 @@ const latest = await getLatestRelease();
 const showcase = getShowcasePresets();
 const featured = getFeaturedPresets();
 const featuredIslands = getFeaturedIslands();
+const obsPreset = WIDGET_PRESETS.find((w) => w.key === 'aurora') ?? showcase[0];
 const zipSize = latest.zipAsset ? formatBytes(latest.zipAsset.size, locale) : '~4 MB';
 const zipName = latest.zipAsset?.name ?? `Sonivitra-${latest.version}-windows-x64.zip`;
 const releaseDate = formatDate(latest.publishedAt, locale);
@@ -313,7 +319,61 @@ const psCommand = `Get-FileHash .\\${zipName} -Algorithm SHA256`;
   </div>
 </section>
 
-<!-- 6. Quick FAQ -->
+<!-- 6. Native OBS Studio Integration -->
+<section class="section">
+  <div class="container obs-grid">
+    <div class="obs-copy">
+      <h2 class="section-title">{h.obsTitle}</h2>
+      <p class="section-lead" style="margin-bottom:22px;">{h.obsLead}</p>
+
+      <div class="option-block">
+        {h.obsPoints.map((pt) => (
+          <div class="option-row lyrics-row">
+            <div>
+              <h3 class="row-title">{pt.title}</h3>
+              <p class="row-desc">{pt.text}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="obs-visual">
+      <div class="panel obs-stage-card">
+        <div class="obs-stage-bar">
+          <span class="obs-stage-label">
+            <Icon name="broadcast" size={15} />
+            <span>{h.obsPreviewTag}</span>
+          </span>
+          <span class="badge mono">60 FPS</span>
+        </div>
+
+        <div class="obs-checker" aria-hidden="true">
+          <div class="obs-checker-pill mono">{h.obsPreviewWindow}</div>
+          {obsPreset && (
+            <div class="obs-widget-frame">
+              <PresetPreview preset={obsPreset} locale={locale} mode="widget" idPrefix="obs" hideControls={true} />
+            </div>
+          )}
+        </div>
+
+        <div class="obs-steps-strip">
+          <span class="badge badge-neutral">{h.obsPreviewStep1}</span>
+          <span class="badge badge-neutral mono">{h.obsPreviewStep2}</span>
+        </div>
+      </div>
+
+      <div class="actions-right" style="margin-top:16px;">
+        <a class="btn btn-secondary" href={routeFor(locale, 'guide')} data-scroll-target="obs">
+          <Icon name="book" size={16} />
+          <span>{h.obsGuideCta}</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Quick FAQ -->
 <section class="section">
   <div class="container">
     <div class="section-head">
@@ -1007,6 +1067,95 @@ const psCommand = `Get-FileHash .\\${zipName} -Algorithm SHA256`;
     font-weight: 600;
   }
 
+  /* OBS Studio section */
+  .obs-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 32px;
+    align-items: start;
+  }
+
+  .obs-copy,
+  .obs-visual {
+    min-width: 0;
+  }
+
+  .obs-stage-card {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+  }
+
+  .obs-stage-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .obs-stage-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  /* Subtle alpha checkerboard demonstrating true transparent OBS capture */
+  .obs-checker {
+    position: relative;
+    border-radius: 12px;
+    padding: 42px 18px 22px;
+    border: 1px solid var(--panel-stroke);
+    background-color: #12131e;
+    background-image:
+      linear-gradient(45deg, rgba(255, 255, 255, 0.045) 25%, transparent 25%),
+      linear-gradient(-45deg, rgba(255, 255, 255, 0.045) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.045) 75%),
+      linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.045) 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  .obs-checker-pill {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    padding: 3px 9px;
+    border-radius: 99px;
+    font-size: 0.7rem;
+    color: rgba(255, 255, 255, 0.78);
+    background: rgba(14, 15, 24, 0.82);
+    border: 1px solid rgba(198, 180, 255, 0.24);
+  }
+
+  .obs-widget-frame {
+    width: 100%;
+    max-width: 390px;
+  }
+
+  .obs-widget-frame :global(.preset-svg) {
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.45));
+  }
+
+  .obs-steps-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
   /* FAQ — smooth motion grid-row accordion */
   .faq-item {
     border-bottom: 1px solid var(--divider);
@@ -1380,7 +1529,8 @@ const psCommand = `Get-FileHash .\\${zipName} -Algorithm SHA256`;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       padding: 18px;
     }
-    .lyrics-grid {
+    .lyrics-grid,
+    .obs-grid {
       grid-template-columns: minmax(0, 1fr);
     }
     .tb-real-ring {

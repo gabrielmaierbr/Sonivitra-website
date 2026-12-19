@@ -10,6 +10,10 @@ export interface SiteDictionary {
   nav: {
     styles: string;
     guide: string;
+    donate: string;
+    donateMenuLabel: string;
+    donateKofiDesc: string;
+    donatePaypalDesc: string;
     download: string;
     changelog: string;
     privacy: string;
@@ -79,6 +83,14 @@ export interface SiteDictionary {
     stylesRsTitle: string;
     stylesRsText: string;
     stylesCta: string;
+    obsTitle: string;
+    obsLead: string;
+    obsPoints: Array<{ title: string; text: string }>;
+    obsPreviewTag: string;
+    obsPreviewWindow: string;
+    obsPreviewStep1: string;
+    obsPreviewStep2: string;
+    obsGuideCta: string;
     faqTitle: string;
     faq: Array<{ q: string; a: string }>;
     ctaTitle: string;
@@ -170,6 +182,8 @@ export interface SiteDictionary {
     }>;
     contactTitle: string;
     contactText: string;
+    donateTitle: string;
+    donateText: string;
   };
   notFound: {
     title: string;

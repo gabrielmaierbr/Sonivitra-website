@@ -7,6 +7,7 @@ interface Props {
   locale?: Locale;
   mode?: 'widget' | 'island-collapsed' | 'island-open';
   idPrefix?: string;
+  hideControls?: boolean;
 }
 
 const {
@@ -14,6 +15,7 @@ const {
   locale = 'pt',
   mode = preset.kind === 'island' ? 'island-collapsed' : 'widget',
   idPrefix = 'p',
+  hideControls = false,
 } = Astro.props;
 const demo = getDictionary(locale).islandDemo;
 const s = preset.spec;
@@ -451,8 +453,8 @@ const islBars = barHeights(isl?.spectrumBars ?? 6);
         </g>
       )}
 
-      <!-- Playback controls (rendered inline when not cover-only hover) -->
-      {s.uiControls === 'inline' && s.buttons.play && s.buttons.play[2] > 4 && (
+      <!-- Playback controls (rendered inline when not cover-only hover or OBS window) -->
+      {!hideControls && s.uiControls === 'inline' && s.buttons.play && s.buttons.play[2] > 4 && (
         <g fill={buttonsColor}>
           {s.buttons.prev && (
             <path

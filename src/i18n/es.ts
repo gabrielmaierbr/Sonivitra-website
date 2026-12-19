@@ -10,6 +10,10 @@ export const es: SiteDictionary = {
   nav: {
     styles: 'Estilos',
     guide: 'Guía',
+    donate: 'Apoyar',
+    donateMenuLabel: 'Apoyar el proyecto',
+    donateKofiDesc: 'Apoyo único o mensual',
+    donatePaypalDesc: 'Donar con PayPal',
     download: 'Descargar',
     changelog: 'Novedades',
     privacy: 'Privacidad',
@@ -150,6 +154,27 @@ export const es: SiteDictionary = {
     stylesRsTitle: 'Comparte en .rs',
     stylesRsText: 'Exporta e importa widgets o islas en un solo archivo .rs',
     stylesCta: 'Abrir galería de estilos',
+    obsTitle: 'Integración nativa con OBS',
+    obsLead: 'Ventanas transparentes listas para tus directos — sin plugins, sin pantalla verde y fuera de tu escritorio.',
+    obsPoints: [
+      {
+        title: 'Transparencia real sin plugins',
+        text: 'Captura directa con la fuente "Captura de ventana" de OBS, sin servidor local ni complementos extra.',
+      },
+      {
+        title: 'Hasta 8 ventanas independientes',
+        text: 'Crea desde cero, copia un widget o importa un .rs, con escala propia y 30, 60 o 120 cuadros por segundo.',
+      },
+      {
+        title: 'Fuera de tu camino',
+        text: 'No aparece en Alt+Tab ni en la barra de tareas, no recibe clics y sigue limpia detrás de otras ventanas.',
+      },
+    ],
+    obsPreviewTag: 'OBS Studio · Captura de ventana',
+    obsPreviewWindow: 'Sonivitra OBS - Live',
+    obsPreviewStep1: '1. Captura de ventana',
+    obsPreviewStep2: '2. Sonivitra OBS - Live',
+    obsGuideCta: 'Ver paso a paso en la guía',
     faqTitle: 'Preguntas rápidas',
     faq: [
       {
@@ -257,6 +282,18 @@ export const es: SiteDictionary = {
         tip: 'Queda sobre los huecos libres sin empujar iconos y se oculta en pantalla completa.',
       },
       {
+        id: 'obs',
+        title: 'Integración OBS',
+        intro: 'Crea ventanas transparentes pensadas para que OBS Studio las capture desde la pestaña Integración OBS.',
+        items: [
+          { label: 'Cómo crear', text: 'Hasta 8 ventanas independientes: empieza de cero, copia un widget o isla, o importa un archivo .rs.' },
+          { label: 'Cómo añadir a OBS', text: 'Añade la fuente "Captura de ventana" en OBS y elige "Sonivitra OBS - <nombre de la ventana>".' },
+          { label: 'Tamaño y fluidez', text: 'Ajusta la escala para la transmisión (del 50% al 400%), elige 30, 60 o 120 FPS y oculta sin música.' },
+          { label: 'Sin estorbar', text: 'Queda fuera del área visible, no sale en Alt+Tab ni en la barra de tareas y omite botones clicables.' },
+        ],
+        tip: 'En monitores HDR, marca "Forzar SDR" en la fuente de OBS para colores exactos. En juegos, usa ventana sin bordes.',
+      },
+      {
         id: 'letras',
         title: 'Letras y romanización',
         intro: 'Empiezan apagadas. Actívalas en Configuración › Letras.',
@@ -311,7 +348,7 @@ pub const UI_COLORS: &str = "cover";`,
       {
         title: 'Uso principal (sin internet)',
         badge: '0 conexiones',
-        text: 'Audio, espectro, datos de la canción, widgets, islas y editor funcionan 100% en tu PC.',
+        text: 'Audio, espectro, datos de la canción, widgets, islas, ventanas para OBS y editor funcionan 100% en tu PC.',
         details: [
           'El sonido nunca se graba ni se envía por internet.',
           'Tus ajustes se guardan en archivos simples dentro de la carpeta del programa.',
@@ -372,6 +409,8 @@ pub const UI_COLORS: &str = "cover";`,
     ],
     contactTitle: 'Comentarios e issues',
     contactText: '¿Un fallo o una idea de estilo? Abre un issue en GitHub.',
+    donateTitle: 'Apoya el proyecto',
+    donateText: 'Sonivitra es gratuito y de código abierto. Si te gusta, puedes apoyar su desarrollo en Ko-fi o PayPal.',
   },
   notFound: {
     title: 'Página no encontrada — Sonivitra',

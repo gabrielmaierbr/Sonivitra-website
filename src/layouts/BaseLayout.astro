@@ -180,6 +180,65 @@ const navItems: Array<{ key: PageKey; label: string }> = [
             <Icon name="sun" size={16} class="theme-icon-sun" />
           </button>
 
+          <div class="donate-dropdown" id="donate-dropdown">
+            <button
+              type="button"
+              class="header-donate-btn"
+              id="donate-trigger"
+              aria-haspopup="menu"
+              aria-expanded="false"
+              aria-controls="donate-menu"
+              aria-label={t.nav.donateMenuLabel}
+              title={t.nav.donateMenuLabel}
+            >
+              <span class="donate-heart" aria-hidden="true">
+                <Icon name="heart" size={15} />
+              </span>
+              <span>{t.nav.donate}</span>
+              <span class="donate-chev" aria-hidden="true">
+                <Icon name="chevron-down" size={12} />
+              </span>
+            </button>
+            <div class="donate-menu" id="donate-menu" role="menu" aria-label={t.nav.donateMenuLabel} hidden>
+              <a
+                class="donate-option"
+                role="menuitem"
+                href="https://ko-fi.com/gabrielmaierbr"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="donate-opt-icon donate-opt-kofi" aria-hidden="true">
+                  <Icon name="coffee" size={17} />
+                </span>
+                <span class="donate-opt-copy">
+                  <strong>Ko-fi</strong>
+                  <small>{t.nav.donateKofiDesc}</small>
+                </span>
+                <span class="donate-opt-ext" aria-hidden="true">
+                  <Icon name="external" size={14} />
+                </span>
+              </a>
+              <a
+                class="donate-option"
+                role="menuitem"
+                href="https://www.paypal.com/donate/?hosted_button_id=ZUAFT23XBN94E"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="donate-opt-icon donate-opt-paypal" aria-hidden="true">
+                  <Icon name="paypal" size={17} />
+                </span>
+                <span class="donate-opt-copy">
+                  <strong>PayPal</strong>
+                  <small>{t.nav.donatePaypalDesc}</small>
+                </span>
+                <span class="donate-opt-ext" aria-hidden="true">
+                  <Icon name="external" size={14} />
+                </span>
+              </a>
+            </div>
+          </div>
+
           <a
             class="header-download-btn"
             href={routeFor(locale, 'home')}
@@ -223,6 +282,26 @@ const navItems: Array<{ key: PageKey; label: string }> = [
                 {item.label}
               </a>
             ))}
+            <div class="mobile-donate-row">
+              <a
+                class="btn btn-secondary btn-sm mobile-donate-link"
+                href="https://ko-fi.com/gabrielmaierbr"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Icon name="coffee" size={15} />
+                <span>Ko-fi</span>
+              </a>
+              <a
+                class="btn btn-secondary btn-sm mobile-donate-link"
+                href="https://www.paypal.com/donate/?hosted_button_id=ZUAFT23XBN94E"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Icon name="paypal" size={15} />
+                <span>PayPal</span>
+              </a>
+            </div>
             <a
               class="btn btn-primary mobile-dl-btn"
               href={routeFor(locale, 'home')}
@@ -334,14 +413,28 @@ const navItems: Array<{ key: PageKey; label: string }> = [
         var langDrop = document.getElementById('lang-dropdown');
         var langBtn = document.getElementById('lang-trigger');
         var langMenu = document.getElementById('lang-menu');
+        var donateDrop = document.getElementById('donate-dropdown');
+        var donateBtn = document.getElementById('donate-trigger');
+        var donateMenu = document.getElementById('donate-menu');
+
+        var closeLang = function () {
+          if (!langDrop || !langBtn || !langMenu) return;
+          langDrop.classList.remove('is-open');
+          langMenu.hidden = true;
+          langBtn.setAttribute('aria-expanded', 'false');
+        };
+
+        var closeDonate = function () {
+          if (!donateDrop || !donateBtn || !donateMenu) return;
+          donateDrop.classList.remove('is-open');
+          donateMenu.hidden = true;
+          donateBtn.setAttribute('aria-expanded', 'false');
+        };
+
         if (langDrop && langBtn && langMenu) {
-          var closeLang = function () {
-            langDrop.classList.remove('is-open');
-            langMenu.hidden = true;
-            langBtn.setAttribute('aria-expanded', 'false');
-          };
           langBtn.addEventListener('click', function (e) {
             e.stopPropagation();
+            closeDonate();
             var open = langDrop.classList.toggle('is-open');
             langMenu.hidden = !open;
             langBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -355,6 +448,27 @@ const navItems: Array<{ key: PageKey; label: string }> = [
             if (e.key === 'Escape' && langDrop.classList.contains('is-open')) {
               closeLang();
               langBtn.focus();
+            }
+          });
+        }
+
+        if (donateDrop && donateBtn && donateMenu) {
+          donateBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            closeLang();
+            var open = donateDrop.classList.toggle('is-open');
+            donateMenu.hidden = !open;
+            donateBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          });
+          document.addEventListener('click', function (e) {
+            if (donateDrop.classList.contains('is-open') && !donateDrop.contains(e.target)) {
+              closeDonate();
+            }
+          });
+          document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && donateDrop.classList.contains('is-open')) {
+              closeDonate();
+              donateBtn.focus();
             }
           });
         }
